@@ -58,6 +58,28 @@ def bare_form(a):
     return a
 
 
+def strip_indef(a):
+    """Bare pronoun/adverb inside -то / -нибудь / -либо / кое- forms, including mid-preposition кое с кем."""
+    if not a:
+        return a
+    s = a.strip()
+    n = norm(s)
+    # кое с кем, кое о чём, кое у кого, кое от кого
+    if n.startswith("кое "):
+        return s.split()[-1]
+    # кое-что, кое-кто, кое-как, кое-куда, кое-какой
+    low = s.lower()
+    if low.startswith("кое-"):
+        return s[4:]
+    # leading preposition, then a hyphenated indefinite (о чём-нибудь, с кем-то)
+    bare = bare_form(s)
+    blow = bare.lower()
+    for suf in ("-нибудь", "-либо", "-то"):
+        if blow.endswith(suf):
+            return bare[:len(bare) - len(suf)]
+    return bare
+
+
 def is_cyr(s):
     return bool(CYR.search(s or ""))
 
@@ -173,14 +195,19 @@ for e in EX:
         forms.add(norm(t))
     # listed multi-word adverbs as whole tokens
     forms |= {norm(x) for x in ADVERBS}
-    candidates = {norm(a), norm(bare_form(a))}
+    # also accept declined indefinites: кем-то is instrumental of кто + -то;
+    # кое с кем is mid-preposition кое- + кем
+    for t in list(toks):
+        forms |= lemma_forms(strip_indef(t))
+        forms.add(norm(strip_indef(t)))
+    candidates = {norm(a), norm(bare_form(a)), norm(strip_indef(a))}
     if candidates & forms:
         checked += 1
     else:
         # last chance: any parse of the answer (or the form after a preposition)
         # has a normal_form in toks
         ok = False
-        for piece in (a, bare_form(a)):
+        for piece in (a, bare_form(a), strip_indef(a)):
             for p in M.parse(piece):
                 if any(norm(p.normal_form) == norm(t) for t in toks):
                     ok = True

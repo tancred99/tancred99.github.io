@@ -73,6 +73,11 @@
    "topic": "дом, который я купил; друг, которого я видел"
   },
   {
+   "id": "LI",
+   "title": "Indefinite pronouns: -то, -нибудь, кое-",
+   "topic": "кто-то звонит; купи что-нибудь; я купил кое-что"
+  },
+  {
    "n": 10,
    "id": "L10",
    "title": "Adjective agreement",
@@ -7701,6 +7706,757 @@
       "помогать: to help",
       "держит кур: keeps hens"
      ]
+    }
+   ]
+  },
+  "LI": {
+   "id": "LI",
+   "title": "Indefinite pronouns: -то, -нибудь, кое-",
+   "goal": "By the end you'll choose -то (specific but unknown), -нибудь (any / unspecified) or кое- (I know but won’t say), decline кто-то / что-то / какой-то / чей-то, and split кое- around a preposition: Кто-то звонит. Купи что-нибудь. Я купил кое-что. Он говорит кое с кем.",
+   "minutes": "20–25 min to read, then 40 exercises",
+   "sections": [
+    {
+     "h": "Step 1 · Someone, anyone, I won’t say who",
+     "open": true,
+     "html": "<p>Russian builds its <b>indefinite pronouns</b> and <b>indefinite adverbs</b> (<span lang=\"ru\" class=\"r\">неопределённые местоимения</span> and <span lang=\"ru\" class=\"r\">неопределённые наречия</span>) by taking a question word — <span lang=\"ru\" class=\"r\">кто, что, где, куда, когда…</span> — and adding a suffix: <span lang=\"ru\" class=\"r\">-то</span>, <span lang=\"ru\" class=\"r\">-нибудь</span>, <span lang=\"ru\" class=\"r\">-либо</span>, or the prefix <span lang=\"ru\" class=\"r\">кое-</span>.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Suffix</th><th>Meaning</th><th>Typical use</th><th>Example</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">-то</span></td><td>a <b>specific</b> person, thing, place or time, but the speaker does not know (or has forgotten) which</td><td>statements about a real event, especially in the past or present</td><td><span lang=\"ru\" class=\"r\">Кто-то звонит.</span> Somebody is ringing (a real person, identity unknown).</td></tr><tr><td><span lang=\"ru\" class=\"r\">-нибудь</span></td><td><b>any</b> person, thing, place or time — unspecified, not picked out</td><td>questions, imperatives, <span lang=\"ru\" class=\"r\">давай</span>, <span lang=\"ru\" class=\"r\">хочу</span>, conditions (<span lang=\"ru\" class=\"r\">если</span>), the future when nothing is fixed yet</td><td><span lang=\"ru\" class=\"r\">Купи что-нибудь к чаю.</span> Buy something (anything suitable) to go with the tea.</td></tr><tr><td><span lang=\"ru\" class=\"r\">кое-</span></td><td>the speaker <b>knows</b> who, what or where, but <b>will not say</b></td><td>hints, understatement, “a certain…”</td><td><span lang=\"ru\" class=\"r\">Я купил кое-что.</span> I bought a certain something (I know what; I’m not telling).</td></tr><tr><td><span lang=\"ru\" class=\"r\">-либо</span></td><td>same idea as <span lang=\"ru\" class=\"r\">-нибудь</span>, but more formal or written</td><td>official style, careful speech; you can usually treat it as a formal twin of <span lang=\"ru\" class=\"r\">-нибудь</span></td><td><span lang=\"ru\" class=\"r\">кто-либо</span> = formal <span lang=\"ru\" class=\"r\">кто-нибудь</span></td></tr></tbody></table></div><p>These are not the same as the negative series <span lang=\"ru\" class=\"r\">никто, ничто, никогда, нигде</span>. After <span lang=\"ru\" class=\"r\">не</span> you need the negative word, not an indefinite: <span lang=\"ru\" class=\"r\">Никто не звонил</span> — nobody rang. Never <span lang=\"ru\" class=\"r\">*не кто-нибудь</span>.</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Кто-то оставил тебе записку.</span><span class=\"g\">Somebody left you a note. (a specific person, identity unknown)</span></li><li><span lang=\"ru\" class=\"r\">Тебе кто-нибудь звонил?</span><span class=\"g\">Did anybody ring you? (we don’t even know whether anyone did)</span></li><li><span lang=\"ru\" class=\"r\">Я купил кое-что к ужину.</span><span class=\"g\">I bought a certain something for dinner. (I know what; I’m not saying)</span></li><li><span lang=\"ru\" class=\"r\">Никто не звонил вечером.</span><span class=\"g\">Nobody rang in the evening.</span></li></ul><p class=\"tip\"><b>German hook.</b> <span lang=\"ru\" class=\"r\">-то</span> is closest to <i>jemand / etwas / irgendwo</i> used of a concrete but unidentified thing: <i>jemand hat angerufen, ich habe etwas gehört</i>. <span lang=\"ru\" class=\"r\">-нибудь</span> is closer to <i>irgendjemand / irgendetwas / irgendwo / irgendwann</i> in questions and offers: <i>hat irgendjemand angerufen? kauf irgendwas zum Tee</i>. <span lang=\"ru\" class=\"r\">кое-</span> has no one-word German match — it is “a certain person / thing I know but won’t name” (a bit like <i>jemand Bestimmtes</i> or <i>gewisses etwas</i>).</p>"
+    },
+    {
+     "h": "Step 2 · The full family",
+     "open": false,
+     "html": "<p>The same four markers attach to the whole question-word family. Learn the row, then the choice of column becomes the only decision.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Question word</th><th><span lang=\"ru\" class=\"r\">-то</span></th><th><span lang=\"ru\" class=\"r\">-нибудь</span></th><th><span lang=\"ru\" class=\"r\">-либо</span> (formal)</th><th><span lang=\"ru\" class=\"r\">кое-</span></th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">кто</span> (who)</td><td><span lang=\"ru\" class=\"r\">кто-то</span></td><td><span lang=\"ru\" class=\"r\">кто-нибудь</span></td><td><span lang=\"ru\" class=\"r\">кто-либо</span></td><td><span lang=\"ru\" class=\"r\">кое-кто</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">что</span> (what)</td><td><span lang=\"ru\" class=\"r\">что-то</span></td><td><span lang=\"ru\" class=\"r\">что-нибудь</span></td><td><span lang=\"ru\" class=\"r\">что-либо</span></td><td><span lang=\"ru\" class=\"r\">кое-что</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">где</span> (where, location)</td><td><span lang=\"ru\" class=\"r\">где-то</span></td><td><span lang=\"ru\" class=\"r\">где-нибудь</span></td><td><span lang=\"ru\" class=\"r\">где-либо</span></td><td><span lang=\"ru\" class=\"r\">кое-где</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">куда</span> (where to)</td><td><span lang=\"ru\" class=\"r\">куда-то</span></td><td><span lang=\"ru\" class=\"r\">куда-нибудь</span></td><td><span lang=\"ru\" class=\"r\">куда-либо</span></td><td><span lang=\"ru\" class=\"r\">кое-куда</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">откуда</span> (where from)</td><td><span lang=\"ru\" class=\"r\">откуда-то</span></td><td><span lang=\"ru\" class=\"r\">откуда-нибудь</span></td><td><span lang=\"ru\" class=\"r\">откуда-либо</span></td><td><span lang=\"ru\" class=\"r\">кое-откуда</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">когда</span> (when)</td><td><span lang=\"ru\" class=\"r\">когда-то</span></td><td><span lang=\"ru\" class=\"r\">когда-нибудь</span></td><td><span lang=\"ru\" class=\"r\">когда-либо</span></td><td><span lang=\"ru\" class=\"r\">кое-когда</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">как</span> (how)</td><td><span lang=\"ru\" class=\"r\">как-то</span></td><td><span lang=\"ru\" class=\"r\">как-нибудь</span></td><td><span lang=\"ru\" class=\"r\">как-либо</span></td><td><span lang=\"ru\" class=\"r\">кое-как</span> †</td></tr><tr><td><span lang=\"ru\" class=\"r\">какой</span> (what kind / which)</td><td><span lang=\"ru\" class=\"r\">какой-то</span></td><td><span lang=\"ru\" class=\"r\">какой-нибудь</span></td><td><span lang=\"ru\" class=\"r\">какой-либо</span></td><td><span lang=\"ru\" class=\"r\">кое-какой</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">чей</span> (whose)</td><td><span lang=\"ru\" class=\"r\">чей-то</span></td><td><span lang=\"ru\" class=\"r\">чей-нибудь</span></td><td><span lang=\"ru\" class=\"r\">чей-либо</span></td><td><span lang=\"ru\" class=\"r\">кое-чей</span> (rare)</td></tr><tr><td><span lang=\"ru\" class=\"r\">почему</span> (why)</td><td><span lang=\"ru\" class=\"r\">почему-то</span></td><td>rare</td><td>—</td><td>—</td></tr><tr><td><span lang=\"ru\" class=\"r\">зачем</span> (what for)</td><td><span lang=\"ru\" class=\"r\">зачем-то</span></td><td>rare</td><td>—</td><td>—</td></tr><tr><td><span lang=\"ru\" class=\"r\">сколько</span> (how many)</td><td><span lang=\"ru\" class=\"r\">сколько-то</span></td><td><span lang=\"ru\" class=\"r\">сколько-нибудь</span></td><td><span lang=\"ru\" class=\"r\">сколько-либо</span></td><td>—</td></tr></tbody></table></div></div><p>† <span lang=\"ru\" class=\"r\">кое-как</span> does <b>not</b> mean “in a certain way I won’t describe.” It is an idiom: <b>sloppily, in a slapdash way</b>. See the exceptions box in Step 8.</p><p><span lang=\"ru\" class=\"r\">почему-то</span> (“for some reason”) is very common; <span lang=\"ru\" class=\"r\">почему-нибудь</span> is rare. The same is true of <span lang=\"ru\" class=\"r\">зачем-то</span>. For “whose,” <span lang=\"ru\" class=\"r\">чей-то</span> is the everyday form; <span lang=\"ru\" class=\"r\">чей-нибудь</span> is less frequent than <span lang=\"ru\" class=\"r\">чей-либо</span> in careful style, but all three exist.</p><p class=\"tip\"><b>Hyphen.</b> The suffix is always written with a hyphen: <span lang=\"ru\" class=\"r\">кто-то</span>, <span lang=\"ru\" class=\"r\">что-нибудь</span>, <span lang=\"ru\" class=\"r\">какой-либо</span>. <span lang=\"ru\" class=\"r\">кое-</span> is also hyphenated (<span lang=\"ru\" class=\"r\">кое-кто</span>, <span lang=\"ru\" class=\"r\">кое-что</span>), except when a preposition splits it — Step 7.</p>"
+    },
+    {
+     "h": "Step 3 · The decision guide: -то or -нибудь?",
+     "open": false,
+     "html": "<p>This is the core of the lesson. The question word gives you the row; this guide gives you the column.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Choose</th><th>When</th><th>Examples</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">-то</span></td><td>You are <b>stating</b> that a real, specific event happened (or is happening), but you do not know — or have forgotten — the exact person, thing, place or time.</td><td><span lang=\"ru\" class=\"r\">Кто-то звонит.</span> · <span lang=\"ru\" class=\"r\">Я что-то слышал.</span> · <span lang=\"ru\" class=\"r\">Мы едем куда-то, но я не знаю куда.</span> · <span lang=\"ru\" class=\"r\">Я когда-то был в Париже.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">-нибудь</span></td><td>Nothing has been picked out yet. Typical frames: <b>questions</b>, <b>imperatives</b>, <span lang=\"ru\" class=\"r\">давай / давайте</span>, <span lang=\"ru\" class=\"r\">хочу</span>, <span lang=\"ru\" class=\"r\">если</span> (conditions), and an open <b>future</b>.</td><td><span lang=\"ru\" class=\"r\">Тебе кто-нибудь звонил?</span> · <span lang=\"ru\" class=\"r\">Купи что-нибудь.</span> · <span lang=\"ru\" class=\"r\">Давай куда-нибудь пойдём.</span> · <span lang=\"ru\" class=\"r\">Я хочу куда-нибудь поехать.</span> · <span lang=\"ru\" class=\"r\">Если кто-нибудь позвонит…</span> · <span lang=\"ru\" class=\"r\">Ты когда-нибудь был в России?</span></td></tr></tbody></table></div><p>A compact pair to memorise:</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Мне кто-нибудь звонил вечером?</span><span class=\"g\">Did anybody ring me in the evening? (we don’t know whether anyone did)</span></li><li><span lang=\"ru\" class=\"r\">Да, кто-то звонил, но он не представился.</span><span class=\"g\">Yes, somebody rang, but he didn’t introduce himself. (a specific person, still unnamed)</span></li><li><span lang=\"ru\" class=\"r\">Ты когда-нибудь был в России?</span><span class=\"g\">Have you ever been to Russia?</span></li><li><span lang=\"ru\" class=\"r\">Я когда-то был в Париже.</span><span class=\"g\">I was in Paris once / at some point (in the past).</span></li><li><span lang=\"ru\" class=\"r\">Давай что-нибудь купим к чаю.</span><span class=\"g\">Let’s buy something to go with the tea.</span></li><li><span lang=\"ru\" class=\"r\">Я что-то услышал, но не помню что.</span><span class=\"g\">I heard something, but I don’t remember what.</span></li></ul><p class=\"tip\"><b>Quick test.</b> If you could add “a particular one, I just don’t know which,” use <span lang=\"ru\" class=\"r\">-то</span>. If you could add “any one will do / did anyone at all?,” use <span lang=\"ru\" class=\"r\">-нибудь</span>. German: <i>jemand hat angerufen</i> → <span lang=\"ru\" class=\"r\">кто-то звонил</span>; <i>hat irgendjemand angerufen?</i> → <span lang=\"ru\" class=\"r\">кто-нибудь звонил?</span>.</p><p><span lang=\"ru\" class=\"r\">когда-то</span> in a statement often simply means <b>once, formerly, at some past time</b>, not “at an unknown clock time.” <span lang=\"ru\" class=\"r\">когда-нибудь</span> in a question is the usual way to say <b>ever</b>.</p>"
+    },
+    {
+     "h": "Step 4 · Как склоняется кто-то и что-то",
+     "open": false,
+     "html": "<p><span lang=\"ru\" class=\"r\">кто-то / кто-нибудь / кто-либо</span> decline like <span lang=\"ru\" class=\"r\">кто</span>; <span lang=\"ru\" class=\"r\">что-то / что-нибудь / что-либо</span> decline like <span lang=\"ru\" class=\"r\">что</span>. The suffix stays at the end and never changes. A preposition stays in front.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Case <span lang=\"ru\" class=\"r\">(падеж)</span></th><th><span lang=\"ru\" class=\"r\">кто-то</span></th><th><span lang=\"ru\" class=\"r\">кто-нибудь</span></th><th><span lang=\"ru\" class=\"r\">что-то</span></th><th><span lang=\"ru\" class=\"r\">что-нибудь</span></th></tr></thead><tbody><tr><td>nominative <span lang=\"ru\" class=\"r\">(именительный)</span></td><td><span lang=\"ru\" class=\"r\">кто-то</span></td><td><span lang=\"ru\" class=\"r\">кто-нибудь</span></td><td><span lang=\"ru\" class=\"r\">что-то</span></td><td><span lang=\"ru\" class=\"r\">что-нибудь</span></td></tr><tr><td>genitive <span lang=\"ru\" class=\"r\">(родительный)</span></td><td><span lang=\"ru\" class=\"r\">кого-то</span></td><td><span lang=\"ru\" class=\"r\">кого-нибудь</span></td><td><span lang=\"ru\" class=\"r\">чего-то</span></td><td><span lang=\"ru\" class=\"r\">чего-нибудь</span></td></tr><tr><td>dative <span lang=\"ru\" class=\"r\">(дательный)</span></td><td><span lang=\"ru\" class=\"r\">кому-то</span></td><td><span lang=\"ru\" class=\"r\">кому-нибудь</span></td><td><span lang=\"ru\" class=\"r\">чему-то</span></td><td><span lang=\"ru\" class=\"r\">чему-нибудь</span></td></tr><tr><td>accusative <span lang=\"ru\" class=\"r\">(винительный)</span></td><td><span lang=\"ru\" class=\"r\">кого-то</span></td><td><span lang=\"ru\" class=\"r\">кого-нибудь</span></td><td><span lang=\"ru\" class=\"r\">что-то</span></td><td><span lang=\"ru\" class=\"r\">что-нибудь</span></td></tr><tr><td>instrumental <span lang=\"ru\" class=\"r\">(творительный)</span></td><td><span lang=\"ru\" class=\"r\">кем-то</span></td><td><span lang=\"ru\" class=\"r\">кем-нибудь</span></td><td><span lang=\"ru\" class=\"r\">чем-то</span></td><td><span lang=\"ru\" class=\"r\">чем-нибудь</span></td></tr><tr><td>prepositional <span lang=\"ru\" class=\"r\">(предложный)</span></td><td><span lang=\"ru\" class=\"r\">о ком-то</span></td><td><span lang=\"ru\" class=\"r\">о ком-нибудь</span></td><td><span lang=\"ru\" class=\"r\">о чём-то</span></td><td><span lang=\"ru\" class=\"r\">о чём-нибудь</span></td></tr></tbody></table></div></div><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Ты кого-нибудь видел сегодня?</span><span class=\"g\">Did you see anybody today? (видеть кого?)</span></li><li><span lang=\"ru\" class=\"r\">Я кого-то видел у церкви.</span><span class=\"g\">I saw somebody by the church.</span></li><li><span lang=\"ru\" class=\"r\">Он разговаривает с кем-то.</span><span class=\"g\">He is talking with somebody. (с + instrumental)</span></li><li><span lang=\"ru\" class=\"r\">Ты уже с кем-нибудь познакомился в Москве?</span><span class=\"g\">Have you already met anybody in Moscow?</span></li><li><span lang=\"ru\" class=\"r\">Расскажи мне о чём-нибудь хорошем.</span><span class=\"g\">Tell me about something nice. (о + prepositional)</span></li></ul><p class=\"tip\"><b>Remember the ё.</b> The prepositional of <span lang=\"ru\" class=\"r\">что</span> is <span lang=\"ru\" class=\"r\">о чём</span>, so: <span lang=\"ru\" class=\"r\">о чём-то</span>, <span lang=\"ru\" class=\"r\">о чём-нибудь</span>. The instrumental is <span lang=\"ru\" class=\"r\">чем-то / чем-нибудь</span> (no ё). Same split you know from <span lang=\"ru\" class=\"r\">о чём?</span> vs <span lang=\"ru\" class=\"r\">с чем?</span>.</p>"
+    },
+    {
+     "h": "Step 5 · какой-то, какой-нибудь and чей-то",
+     "open": false,
+     "html": "<p><span lang=\"ru\" class=\"r\">какой-то</span> and <span lang=\"ru\" class=\"r\">какой-нибудь</span> are <b>indefinite adjectives</b>: they agree with the noun in gender, number and case, exactly like <span lang=\"ru\" class=\"r\">какой</span>. Put the suffix on after you have declined <span lang=\"ru\" class=\"r\">какой</span>.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th></th><th>Masc.</th><th>Neut.</th><th>Fem.</th><th>Plural</th></tr></thead><tbody><tr><td>nominative</td><td><span lang=\"ru\" class=\"r\">какой-то</span></td><td><span lang=\"ru\" class=\"r\">какое-то</span></td><td><span lang=\"ru\" class=\"r\">какая-то</span></td><td><span lang=\"ru\" class=\"r\">какие-то</span></td></tr><tr><td>genitive</td><td><span lang=\"ru\" class=\"r\">какого-то</span></td><td><span lang=\"ru\" class=\"r\">какого-то</span></td><td><span lang=\"ru\" class=\"r\">какой-то</span></td><td><span lang=\"ru\" class=\"r\">каких-то</span></td></tr><tr><td>dative</td><td><span lang=\"ru\" class=\"r\">какому-то</span></td><td><span lang=\"ru\" class=\"r\">какому-то</span></td><td><span lang=\"ru\" class=\"r\">какой-то</span></td><td><span lang=\"ru\" class=\"r\">каким-то</span></td></tr><tr><td>accusative (things)</td><td><span lang=\"ru\" class=\"r\">какой-то</span></td><td><span lang=\"ru\" class=\"r\">какое-то</span></td><td><span lang=\"ru\" class=\"r\">какую-то</span></td><td><span lang=\"ru\" class=\"r\">какие-то</span></td></tr><tr><td>accusative (people, animals)</td><td><span lang=\"ru\" class=\"r\">какого-то</span></td><td><span lang=\"ru\" class=\"r\">какое-то</span></td><td><span lang=\"ru\" class=\"r\">какую-то</span></td><td><span lang=\"ru\" class=\"r\">каких-то</span></td></tr><tr><td>instrumental</td><td><span lang=\"ru\" class=\"r\">каким-то</span></td><td><span lang=\"ru\" class=\"r\">каким-то</span></td><td><span lang=\"ru\" class=\"r\">какой-то</span></td><td><span lang=\"ru\" class=\"r\">какими-то</span></td></tr><tr><td>prepositional</td><td><span lang=\"ru\" class=\"r\">каком-то</span></td><td><span lang=\"ru\" class=\"r\">каком-то</span></td><td><span lang=\"ru\" class=\"r\">какой-то</span></td><td><span lang=\"ru\" class=\"r\">каких-то</span></td></tr></tbody></table></div></div><p>The <span lang=\"ru\" class=\"r\">-нибудь</span> column is the same endings plus <span lang=\"ru\" class=\"r\">-нибудь</span>: <span lang=\"ru\" class=\"r\">какую-нибудь книгу</span>, <span lang=\"ru\" class=\"r\">каким-нибудь человеком</span>, <span lang=\"ru\" class=\"r\">о каких-нибудь реформах</span>. The decision guide is unchanged: a specific unidentified book is <span lang=\"ru\" class=\"r\">какую-то книгу</span>; “any book will do” is <span lang=\"ru\" class=\"r\">какую-нибудь книгу</span>.</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Тебе звонила какая-то женщина.</span><span class=\"g\">Some (unidentified) woman rang you.</span></li><li><span lang=\"ru\" class=\"r\">Он оставил какую-то книгу.</span><span class=\"g\">He left some book (a particular one, I don’t know which).</span></li><li><span lang=\"ru\" class=\"r\">Давай посмотрим какой-нибудь фильм.</span><span class=\"g\">Let’s watch some film (any film).</span></li><li><span lang=\"ru\" class=\"r\">Давай поедем в какую-нибудь страну.</span><span class=\"g\">Let’s go to some country.</span></li><li><span lang=\"ru\" class=\"r\">Говорили о каких-то реформах.</span><span class=\"g\">They talked about some reforms.</span></li></ul><p><span lang=\"ru\" class=\"r\">чей-то</span> (“somebody’s”) declines like <span lang=\"ru\" class=\"r\">чей</span> / <span lang=\"ru\" class=\"r\">мой</span>:</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Case</th><th>Masc.</th><th>Neut.</th><th>Fem.</th><th>Plural</th></tr></thead><tbody><tr><td>nominative</td><td><span lang=\"ru\" class=\"r\">чей-то</span></td><td><span lang=\"ru\" class=\"r\">чьё-то</span></td><td><span lang=\"ru\" class=\"r\">чья-то</span></td><td><span lang=\"ru\" class=\"r\">чьи-то</span></td></tr><tr><td>genitive</td><td><span lang=\"ru\" class=\"r\">чьего-то</span></td><td><span lang=\"ru\" class=\"r\">чьего-то</span></td><td><span lang=\"ru\" class=\"r\">чьей-то</span></td><td><span lang=\"ru\" class=\"r\">чьих-то</span></td></tr><tr><td>dative</td><td><span lang=\"ru\" class=\"r\">чьему-то</span></td><td><span lang=\"ru\" class=\"r\">чьему-то</span></td><td><span lang=\"ru\" class=\"r\">чьей-то</span></td><td><span lang=\"ru\" class=\"r\">чьим-то</span></td></tr><tr><td>accusative (things / people)</td><td><span lang=\"ru\" class=\"r\">чей-то</span> / <span lang=\"ru\" class=\"r\">чьего-то</span></td><td><span lang=\"ru\" class=\"r\">чьё-то</span></td><td><span lang=\"ru\" class=\"r\">чью-то</span></td><td><span lang=\"ru\" class=\"r\">чьи-то</span> / <span lang=\"ru\" class=\"r\">чьих-то</span></td></tr><tr><td>instrumental</td><td><span lang=\"ru\" class=\"r\">чьим-то</span></td><td><span lang=\"ru\" class=\"r\">чьим-то</span></td><td><span lang=\"ru\" class=\"r\">чьей-то</span></td><td><span lang=\"ru\" class=\"r\">чьими-то</span></td></tr><tr><td>prepositional</td><td><span lang=\"ru\" class=\"r\">чьём-то</span></td><td><span lang=\"ru\" class=\"r\">чьём-то</span></td><td><span lang=\"ru\" class=\"r\">чьей-то</span></td><td><span lang=\"ru\" class=\"r\">чьих-то</span></td></tr></tbody></table></div><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Пальто лежит под чьим-то плащом.</span><span class=\"g\">The coat is lying under somebody’s raincoat. (под + instrumental)</span></li></ul>"
+    },
+    {
+     "h": "Step 6 · The adverb series",
+     "open": false,
+     "html": "<p>The place, time and manner words do not decline. The only choices are the column (<span lang=\"ru\" class=\"r\">-то / -нибудь / кое-</span>) and the right question word.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Ask</th><th>Pick this row</th><th>Don’t confuse with</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">где?</span> (location: where is it?)</td><td><span lang=\"ru\" class=\"r\">где-то / где-нибудь / кое-где</span></td><td><span lang=\"ru\" class=\"r\">куда-то</span> is motion towards</td></tr><tr><td><span lang=\"ru\" class=\"r\">куда?</span> (direction: where to?)</td><td><span lang=\"ru\" class=\"r\">куда-то / куда-нибудь / кое-куда</span></td><td><span lang=\"ru\" class=\"r\">где-то</span> is a location, not a destination</td></tr><tr><td><span lang=\"ru\" class=\"r\">откуда?</span> (source: where from?)</td><td><span lang=\"ru\" class=\"r\">откуда-то / откуда-нибудь / кое-откуда</span></td><td></td></tr><tr><td><span lang=\"ru\" class=\"r\">когда?</span> (time)</td><td><span lang=\"ru\" class=\"r\">когда-то / когда-нибудь / кое-когда</span></td><td><span lang=\"ru\" class=\"r\">когда-то</span> often = “once, formerly”</td></tr><tr><td><span lang=\"ru\" class=\"r\">как?</span> (manner)</td><td><span lang=\"ru\" class=\"r\">как-то / как-нибудь</span>; see exceptions for <span lang=\"ru\" class=\"r\">кое-как</span> and <span lang=\"ru\" class=\"r\">как-то раз</span></td><td></td></tr><tr><td><span lang=\"ru\" class=\"r\">почему?</span> (reason)</td><td><span lang=\"ru\" class=\"r\">почему-то</span> is the everyday form (“for some reason”)</td><td><span lang=\"ru\" class=\"r\">почему-нибудь</span> is rare</td></tr></tbody></table></div><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Мой телефон лежит где-то в комнате.</span><span class=\"g\">My phone is lying somewhere in the room. (где?, a specific unknown place)</span></li><li><span lang=\"ru\" class=\"r\">Ты куда-нибудь ездил в Беларуси?</span><span class=\"g\">Did you go anywhere in Belarus? (куда? — a verb of motion)</span></li><li><span lang=\"ru\" class=\"r\">Давай куда-нибудь пойдём после работы.</span><span class=\"g\">Let’s go somewhere after work.</span></li><li><span lang=\"ru\" class=\"r\">Мы едем куда-то, но я не знаю куда.</span><span class=\"g\">We’re going somewhere, but I don’t know where.</span></li><li><span lang=\"ru\" class=\"r\">Он почему-то молчит.</span><span class=\"g\">For some reason he is silent.</span></li><li><span lang=\"ru\" class=\"r\">Я когда-то был в Париже.</span><span class=\"g\">I was in Paris once.</span></li></ul><p class=\"tip\"><b>German:</b> <i>irgendwo</i> (location) vs <i>irgendwohin</i> (direction) vs <i>irgendwoher</i> (source) is the same three-way split as <span lang=\"ru\" class=\"r\">где-то / куда-то / откуда-то</span>. <i>irgendwann</i> in a question is <span lang=\"ru\" class=\"r\">когда-нибудь</span>; “once, formerly” is <span lang=\"ru\" class=\"r\">когда-то</span>.</p>"
+    },
+    {
+     "h": "Step 7 · кое-: I know, but I won’t say",
+     "open": false,
+     "html": "<p><span lang=\"ru\" class=\"r\">кое-кто, кое-что, кое-где, кое-куда</span> mean “a certain person / thing / place — I know which, I’m not telling.” That is a different meaning from both <span lang=\"ru\" class=\"r\">-то</span> and <span lang=\"ru\" class=\"r\">-нибудь</span>.</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Я купил кое-что к ужину.</span><span class=\"g\">I bought a certain something for dinner. (I know what.)</span></li><li><span lang=\"ru\" class=\"r\">Мы ездили кое-куда на выходные.</span><span class=\"g\">We went to a certain place for the weekend. (I know where; I’m not saying.)</span></li><li><span lang=\"ru\" class=\"r\">Кое-кто из коллег уже знает.</span><span class=\"g\">A certain someone among the colleagues already knows.</span></li></ul><p><b>The mid-preposition rule.</b> When <span lang=\"ru\" class=\"r\">кое-</span> meets a preposition, the preposition <b>splits</b> the word and sits in the middle: <span lang=\"ru\" class=\"r\">кое с кем</span>, <span lang=\"ru\" class=\"r\">кое о чём</span>, <span lang=\"ru\" class=\"r\">кое у кого</span>, <span lang=\"ru\" class=\"r\">кое к кому</span>. Do not write <span lang=\"ru\" class=\"r\">*с кое-кем</span> or <span lang=\"ru\" class=\"r\">*у кое-кого</span>.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Without a preposition</th><th>With a preposition (split)</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">кое-кто</span></td><td><span lang=\"ru\" class=\"r\">кое у кого</span>, <span lang=\"ru\" class=\"r\">кое с кем</span>, <span lang=\"ru\" class=\"r\">кое к кому</span>, <span lang=\"ru\" class=\"r\">кое о ком</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">кое-что</span></td><td><span lang=\"ru\" class=\"r\">кое о чём</span>, <span lang=\"ru\" class=\"r\">кое с чем</span>, <span lang=\"ru\" class=\"r\">кое в чём</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">кое-где</span></td><td>usually no preposition (already an adverb)</td></tr><tr><td><span lang=\"ru\" class=\"r\">кое-какой</span></td><td><span lang=\"ru\" class=\"r\">кое с каким</span>, <span lang=\"ru\" class=\"r\">кое в каком</span> (rare in everyday speech)</td></tr></tbody></table></div></div><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Он разговаривает кое с кем из офиса.</span><span class=\"g\">He is talking with a certain person from the office. (I know who.)</span></li><li><span lang=\"ru\" class=\"r\">Я взял деньги кое у кого.</span><span class=\"g\">I borrowed money from a certain person. (not *у кое-кого)</span></li><li><span lang=\"ru\" class=\"r\">Мы говорили кое о чём важном.</span><span class=\"g\">We talked about a certain important thing.</span></li></ul><p><span lang=\"ru\" class=\"r\">-либо</span> is the formal twin of <span lang=\"ru\" class=\"r\">-нибудь</span>: <span lang=\"ru\" class=\"r\">кто-либо, что-либо, какой-либо, когда-либо</span>. In this course you can read it and treat it as <span lang=\"ru\" class=\"r\">-нибудь</span> in a more official register. It declines the same way: <span lang=\"ru\" class=\"r\">кого-либо, чем-либо, о чём-либо</span>.</p>"
+    },
+    {
+     "h": "Step 8 · Exceptions and traps",
+     "open": false,
+     "html": "<p>A short box to check before you lock in a form.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Trap</th><th>Right form</th><th>Why</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">*не кто-нибудь / *не что-то</span> after a negation</td><td><span lang=\"ru\" class=\"r\">Никто не звонил.</span> · <span lang=\"ru\" class=\"r\">Я ничего не слышал.</span> · <span lang=\"ru\" class=\"r\">Я никогда не был в Париже.</span></td><td>Negation takes the <span lang=\"ru\" class=\"r\">ни-</span> series (<span lang=\"ru\" class=\"r\">никто, ничто, никогда, нигде, никакой</span>), usually with a genitive after <span lang=\"ru\" class=\"r\">не</span> for <span lang=\"ru\" class=\"r\">ничто</span> → <span lang=\"ru\" class=\"r\">ничего</span>. Do not combine <span lang=\"ru\" class=\"r\">не</span> with <span lang=\"ru\" class=\"r\">-то / -нибудь</span>.</td></tr><tr><td><span lang=\"ru\" class=\"r\">кое-как</span> ≠ “in a certain way”</td><td><span lang=\"ru\" class=\"r\">Он сделал работу кое-как.</span></td><td>Idiom: <b>sloppily, in a slapdash way</b>. The “I know but won’t say” meaning of <span lang=\"ru\" class=\"r\">кое-</span> is lost here.</td></tr><tr><td><span lang=\"ru\" class=\"r\">как-то</span> can mean “once / one time”</td><td><span lang=\"ru\" class=\"r\">Как-то раз мы ездили в Брест.</span> · <span lang=\"ru\" class=\"r\">Я как-то был в театре.</span></td><td><span lang=\"ru\" class=\"r\">как-то</span> is also “somehow.” <span lang=\"ru\" class=\"r\">Как-то раз</span> is a set phrase for “once, one day.” <span lang=\"ru\" class=\"r\">как-нибудь</span> is “somehow / sometime (any old way, or at some later point).”</td></tr><tr><td><span lang=\"ru\" class=\"r\">когда-то</span> is often just “once, formerly”</td><td><span lang=\"ru\" class=\"r\">Я когда-то был в Париже.</span></td><td>Not “at an unknown hour.” <span lang=\"ru\" class=\"r\">когда-нибудь</span> in a question is “ever.”</td></tr><tr><td><span lang=\"ru\" class=\"r\">почему-то</span> is the everyday “for some reason”</td><td><span lang=\"ru\" class=\"r\">Он почему-то молчит.</span></td><td><span lang=\"ru\" class=\"r\">почему-нибудь</span> and <span lang=\"ru\" class=\"r\">зачем-нибудь</span> are rare. Prefer <span lang=\"ru\" class=\"r\">почему-то</span> / <span lang=\"ru\" class=\"r\">зачем-то</span>.</td></tr><tr><td>Writing <span lang=\"ru\" class=\"r\">*с кое-кем</span>, <span lang=\"ru\" class=\"r\">*у кое-кого</span></td><td><span lang=\"ru\" class=\"r\">кое с кем</span>, <span lang=\"ru\" class=\"r\">кое у кого</span>, <span lang=\"ru\" class=\"r\">кое о чём</span></td><td>The preposition splits <span lang=\"ru\" class=\"r\">кое-</span> and the pronoun. The pronoun still declines.</td></tr><tr><td><span lang=\"ru\" class=\"r\">где-то</span> vs <span lang=\"ru\" class=\"r\">куда-то</span></td><td><span lang=\"ru\" class=\"r\">лежит где-то</span> · <span lang=\"ru\" class=\"r\">едем куда-то</span></td><td><span lang=\"ru\" class=\"r\">где</span> is location; <span lang=\"ru\" class=\"r\">куда</span> is destination; <span lang=\"ru\" class=\"r\">откуда</span> is source. The verb tells you which row to use.</td></tr></tbody></table></div></div><p class=\"tip\"><b>German reminders.</b> <i>niemand hat angerufen</i> = <span lang=\"ru\" class=\"r\">никто не звонил</span>, never *nicht irgendjemand. <i>irgendwo / irgendwohin / irgendwoher</i> = <span lang=\"ru\" class=\"r\">где-то / куда-то / откуда-то</span>. There is no German shortcut for the mid-preposition split of <span lang=\"ru\" class=\"r\">кое-</span>: you just have to write <span lang=\"ru\" class=\"r\">кое с кем</span>, not *mit кое-кем.</p>"
+    },
+    {
+     "h": "Step 9 · Summary",
+     "open": false,
+     "html": "<p class=\"sum\">The family is <span lang=\"ru\" class=\"r\">кто, что, где, куда, откуда, когда, как, какой, чей, почему, сколько, зачем</span> plus <span lang=\"ru\" class=\"r\">-то, -нибудь, -либо</span> or <span lang=\"ru\" class=\"r\">кое-</span>.</p><p class=\"sum\"><span lang=\"ru\" class=\"r\">-то</span> = a specific but unknown person, thing, place or time (statements, especially past and present). <span lang=\"ru\" class=\"r\">-нибудь</span> = any / unspecified (questions, imperatives, <span lang=\"ru\" class=\"r\">давай</span>, <span lang=\"ru\" class=\"r\">хочу</span>, <span lang=\"ru\" class=\"r\">если</span>, open future). <span lang=\"ru\" class=\"r\">кое-</span> = I know, but I won’t say. <span lang=\"ru\" class=\"r\">-либо</span> is a formal <span lang=\"ru\" class=\"r\">-нибудь</span>.</p><p class=\"sum\">Decline <span lang=\"ru\" class=\"r\">кто- / что-</span> like <span lang=\"ru\" class=\"r\">кто / что</span>, and <span lang=\"ru\" class=\"r\">какой-то / чей-то</span> like <span lang=\"ru\" class=\"r\">какой / чей</span>. The suffix stays at the end. Prepositions stay in front — except they <b>split</b> <span lang=\"ru\" class=\"r\">кое-</span>: <span lang=\"ru\" class=\"r\">кое с кем, кое о чём, кое у кого</span>.</p><p class=\"sum\">Watch the traps: <span lang=\"ru\" class=\"r\">никто / ничего</span> after negation; <span lang=\"ru\" class=\"r\">кое-как</span> = sloppily; <span lang=\"ru\" class=\"r\">как-то раз</span> = once; <span lang=\"ru\" class=\"r\">когда-то</span> = once, formerly; <span lang=\"ru\" class=\"r\">почему-то</span> is the usual “for some reason”; <span lang=\"ru\" class=\"r\">где / куда / откуда</span> are not interchangeable.</p><p class=\"sum\">German hooks: <i>jemand / etwas</i> ≈ <span lang=\"ru\" class=\"r\">-то</span>; <i>irgendjemand / irgendetwas / irgendwo / irgendwann</i> ≈ <span lang=\"ru\" class=\"r\">-нибудь</span>; <i>nirgendwohin</i> vs <i>irgendwo</i> = <span lang=\"ru\" class=\"r\">куда</span> vs <span lang=\"ru\" class=\"r\">где</span>; <span lang=\"ru\" class=\"r\">кое-</span> has no single German word.</p>"
+    }
+   ],
+   "parts": {
+    "A": "A · -то or -нибудь? The decision",
+    "B": "B · Endings: кто, что, какой, чей",
+    "C": "C · Adverbs, кое-, and the traps"
+   },
+   "practice": {
+    "title": "Now use it: write to your tutor",
+    "text": "Answer in chat: Did anybody ring you this week? Did you go anywhere, buy anything, or meet anyone? Write 5 sentences: one with -то (a specific but unknown person or thing), one question or давай / хочу with -нибудь, one declined form (кого-то, чем-нибудь, о чём-то, какую-нибудь…), one with кое- (including a split preposition if you can: кое с кем, кое о чём), and one trap (никто / ничего, кое-как, когда-то vs когда-нибудь, or где-то vs куда-то).",
+    "examples": [
+     "Кто-то оставил мне записку.",
+     "Ты когда-нибудь был в России?",
+     "Давай куда-нибудь пойдём.",
+     "Я купил кое-что к ужину.",
+     "Он разговаривает кое с кем."
+    ]
+   },
+   "exercises": [
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "кто-то",
+     "s": "Смотри! ___ оставил тебе записку. — Это, наверное, Маша.",
+     "base": "кто-то",
+     "a": "Кто-то",
+     "d": [
+      "Кто-нибудь",
+      "Кто-либо",
+      "Кое-кто"
+     ],
+     "ex": "A concrete event: there was a specific person, even if we don’t know who. German: jemand hat…, not irgendjemand. (Steps 1 and 3)",
+     "translation": "Look! Someone left you a note. — That’s probably Masha.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "кто-то",
+     "s": "Слышишь! ___ звонит. — Может быть, это мой коллега.",
+     "base": "кто-то",
+     "a": "Кто-то",
+     "d": [
+      "Кто-нибудь",
+      "Никто",
+      "Кое-кто"
+     ],
+     "ex": "A specific event happening now: a real person, just unidentified. кто́-то, not кто́-нибудь. (Steps 1 and 3)",
+     "translation": "Listen! Someone is ringing. — Maybe it’s my colleague.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "что-то",
+     "s": "Я слышал ___, но не помню точно, что.",
+     "base": "что-то",
+     "a": "что-то",
+     "d": [
+      "что-нибудь",
+      "кое-что",
+      "ничего"
+     ],
+     "ex": "Past statement about a specific (if forgotten) thing. German: ich habe etwas gehört. (Steps 1 and 3)",
+     "translation": "I heard something, but I don’t remember exactly what.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "что-нибудь",
+     "s": "Купи ___ к чаю.",
+     "base": "что-нибудь",
+     "a": "что-нибудь",
+     "d": [
+      "что-то",
+      "кое-что",
+      "ничего"
+     ],
+     "ex": "An imperative: any suitable thing will do. German: kauf irgendetwas. Imperatives, suggestions and дава́й almost always take -нибудь. (Step 3)",
+     "translation": "Buy something to go with the tea.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "кто-нибудь",
+     "s": "Мне ___ звонил вечером?",
+     "base": "кто-нибудь",
+     "a": "кто-нибудь",
+     "d": [
+      "кто-то",
+      "кое-кто",
+      "никто"
+     ],
+     "ex": "A yes/no question: we don’t know whether anyone rang at all. German: hat irgendjemand…? (Step 3)",
+     "translation": "Did anybody ring me in the evening?",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "кто-то",
+     "s": "Да, ___ звонил, но он не представился.",
+     "base": "кто-то",
+     "a": "кто-то",
+     "d": [
+      "кто-нибудь",
+      "кое-кто",
+      "никто"
+     ],
+     "ex": "Now it’s a past statement: a specific person did ring, we just don’t know who. The pair кто́-нибудь? / да, кто́-то is the classic contrast. (Step 3)",
+     "translation": "Yes, somebody rang, but he didn’t introduce himself.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "когда-нибудь",
+     "s": "Ты ___ был в России?",
+     "base": "когда-нибудь",
+     "a": "когда-нибудь",
+     "d": [
+      "когда-то",
+      "кое-когда",
+      "никогда"
+     ],
+     "ex": "A question: “ever / at any time.” German: warst du irgendwann / jemals…? когда́-нибудь in questions ≈ “ever.” (Steps 3 and 6)",
+     "translation": "Have you ever been to Russia?",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "когда-то",
+     "s": "Я ___ был в Париже.",
+     "base": "когда-то",
+     "a": "когда-то",
+     "d": [
+      "когда-нибудь",
+      "кое-когда",
+      "никогда"
+     ],
+     "ex": "A past statement: a specific (if vague) time, often just “once, formerly.” German: ich war einmal / damals… (Steps 3, 6 and 8)",
+     "translation": "I was in Paris once (at some point).",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "что-нибудь",
+     "s": "Давай ___ купим к чаю.",
+     "base": "что-нибудь",
+     "a": "что-нибудь",
+     "d": [
+      "что-то",
+      "кое-что",
+      "ничего"
+     ],
+     "ex": "дава́й is a suggestion, so -нибудь. Same rule as the imperative. (Step 3)",
+     "translation": "Let’s buy something to go with the tea.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "куда-нибудь",
+     "s": "Я хочу ___ поехать на выходные.",
+     "base": "куда-нибудь",
+     "a": "куда-нибудь",
+     "d": [
+      "куда-то",
+      "кое-куда",
+      "никуда"
+     ],
+     "ex": "хоте́ть + an unspecified destination → -нибудь. German: ich will irgendwohin fahren. (Steps 3 and 6)",
+     "translation": "I want to go somewhere for the weekend.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "куда-то",
+     "s": "Мы едем ___, но я не знаю куда.",
+     "base": "куда-то",
+     "a": "куда-то",
+     "d": [
+      "куда-нибудь",
+      "кое-куда",
+      "никуда"
+     ],
+     "ex": "A present statement about a specific trip whose destination is unknown to the speaker. куда́-то, not куда́-нибудь. (Steps 3 and 6)",
+     "translation": "We’re going somewhere, but I don’t know where.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef",
+     "w": "куда-нибудь",
+     "s": "Давай ___ пойдём после работы.",
+     "base": "куда-нибудь",
+     "a": "куда-нибудь",
+     "d": [
+      "куда-то",
+      "кое-куда",
+      "никуда"
+     ],
+     "ex": "Suggestion: any place will do. дава́й + -нибудь. (Steps 3 and 6)",
+     "translation": "Let’s go somewhere after work.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef_decl",
+     "w": "кто-нибудь",
+     "s": "Ты ___ видел сегодня на ферме?",
+     "base": "кто-нибудь",
+     "a": "кого-нибудь",
+     "d": [
+      "кого-то",
+      "кое-кого",
+      "никого"
+     ],
+     "ex": "Question + animate accusative of кто. ви́деть кого́? кто declines, the suffix -нибудь stays put. (Steps 3 and 4)",
+     "translation": "Did you see anybody at the farm today?",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · -то or -нибудь? The decision",
+     "k": "indef_decl",
+     "w": "кто-то",
+     "s": "Я ___ видел у церкви, но не знаю, кто это был.",
+     "base": "кто-то",
+     "a": "кого-то",
+     "d": [
+      "кого-нибудь",
+      "кое-кого",
+      "никого"
+     ],
+     "ex": "Past statement: a specific person was there. Accusative of кто-то is кого́-то. (Steps 3 and 4)",
+     "translation": "I saw somebody by the church, but I don’t know who it was.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef",
+     "w": "кто-нибудь",
+     "s": "Мне ___ звонил?",
+     "base": "кто-нибудь",
+     "a": "кто-нибудь",
+     "d": [
+      "кто-то",
+      "кое-кто",
+      "никто"
+     ],
+     "ex": "Existence question → -нибудь. Nominative: кто́ is the subject of звони́л. (Step 3)",
+     "translation": "Did anybody ring me?",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "какой-то",
+     "s": "Да, тебе звонила ___ женщина.",
+     "base": "какой-то",
+     "a": "какая-то",
+     "d": [
+      "какая-нибудь",
+      "кое-какая",
+      "никакая"
+     ],
+     "ex": "A specific unidentified woman: какой-то agrees with же́нщина (feminine nominative) → кака́я-то. The suffix -то stays at the end. (Step 5)",
+     "translation": "Yes, some woman rang you.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef",
+     "w": "что-нибудь",
+     "s": "Он просил мне ___ передать?",
+     "base": "что-нибудь",
+     "a": "что-нибудь",
+     "d": [
+      "что-то",
+      "кое-что",
+      "ничего"
+     ],
+     "ex": "Question → -нибудь. переда́ть что? Accusative of что is still что. (Steps 3 and 4)",
+     "translation": "Did he ask you to pass anything on to me?",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "какой-то",
+     "s": "Да, он оставил записку и ___ книгу.",
+     "base": "какой-то",
+     "a": "какую-то",
+     "d": [
+      "какую-нибудь",
+      "какой-то",
+      "кое-какую"
+     ],
+     "ex": "A specific book, identity unknown. кни́га is feminine accusative → каку́ю-то кни́гу. Agree, then add -то. (Step 5)",
+     "translation": "Yes, he left a note and some book.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "кто-то",
+     "s": "Он разговаривает с ___.",
+     "base": "кто-то",
+     "a": "кем-то",
+     "d": [
+      "кем-нибудь",
+      "кое с кем",
+      "кем-либо"
+     ],
+     "ex": "Present statement: a specific person. разгова́ривать с кем? Instrumental of кто → кем-то. кое с кем would mean “with a person I know but won’t name.” (Steps 3, 4 and 7)",
+     "translation": "He is talking with somebody.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef",
+     "w": "что-нибудь",
+     "s": "Ты ___ знаешь о новой программе правительства?",
+     "base": "что-нибудь",
+     "a": "что-нибудь",
+     "d": [
+      "что-то",
+      "кое-что",
+      "ничего"
+     ],
+     "ex": "Question → -нибудь. знать что? (Step 3)",
+     "translation": "Do you know anything about the government’s new programme?",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "какой-то",
+     "s": "Да, говорили о ___ реформах.",
+     "base": "какой-то",
+     "a": "каких-то",
+     "d": [
+      "каких-нибудь",
+      "какими-то",
+      "кое-каких"
+     ],
+     "ex": "Specific unidentified reforms. о + prepositional plural: о каки́х-то рефо́рмах. (Step 5)",
+     "translation": "Yes, they talked about some reforms.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "что-нибудь",
+     "s": "Расскажи мне о ___.",
+     "base": "что-нибудь",
+     "a": "чём-нибудь",
+     "d": [
+      "чём-то",
+      "кое о чём",
+      "что-нибудь"
+     ],
+     "ex": "Imperative → -нибудь. расска́зывать о чём? Prepositional of что → чём-нибудь. The preposition stays in front. (Steps 3 and 4)",
+     "translation": "Tell me about something.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "что-нибудь",
+     "s": "О ___ хорошем.",
+     "base": "что-нибудь",
+     "a": "чём-нибудь",
+     "d": [
+      "чём-то",
+      "кое о чём",
+      "чему-нибудь"
+     ],
+     "ex": "Still a suggestion, so -нибудь. о + prepositional: о чём-нибудь хоро́шем. Prepositional is о чём (ё), not о чем. (Step 4)",
+     "translation": "About something nice.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef",
+     "w": "кто-нибудь",
+     "s": "___ видел моё пальто?",
+     "base": "кто-нибудь",
+     "a": "Кто-нибудь",
+     "d": [
+      "Кто-то",
+      "Кое-кто",
+      "Никто"
+     ],
+     "ex": "Question → -нибудь. Nominative subject. (Step 3)",
+     "translation": "Has anybody seen my coat?",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "чей-то",
+     "s": "Да, оно лежит под ___ плащом.",
+     "base": "чей-то",
+     "a": "чьим-то",
+     "d": [
+      "чьим-нибудь",
+      "чей-то",
+      "чьего-то"
+     ],
+     "ex": "A specific unknown owner. под + instrumental. чей agrees with плащ (masculine) → чьим-то плащо́м. (Step 5)",
+     "translation": "Yes, it’s lying under somebody’s raincoat.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "кто-нибудь",
+     "s": "Ты уже с ___ познакомился в Москве?",
+     "base": "кто-нибудь",
+     "a": "кем-нибудь",
+     "d": [
+      "кем-то",
+      "кое с кем",
+      "кому-нибудь"
+     ],
+     "ex": "Question → -нибудь. познако́миться с кем? Instrumental of кто → кем-нибудь. (Steps 3 and 4)",
+     "translation": "Have you already met anybody in Moscow?",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "какой-нибудь",
+     "s": "Давай посмотрим ___ фильм сегодня вечером.",
+     "base": "какой-нибудь",
+     "a": "какой-нибудь",
+     "d": [
+      "какой-то",
+      "кое-какой",
+      "никакой"
+     ],
+     "ex": "Suggestion: any film will do. фильм is masculine accusative (inanimate) → како́й-нибудь. (Steps 3 and 5)",
+     "translation": "Let’s watch some film this evening.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef_decl",
+     "w": "какой-нибудь",
+     "s": "Давай поедем в ___ страну.",
+     "base": "какой-нибудь",
+     "a": "какую-нибудь",
+     "d": [
+      "какую-то",
+      "какой-нибудь",
+      "кое-какую"
+     ],
+     "ex": "Suggestion + feminine accusative (в + destination): в каку́ю-нибудь страну́, not в какой-нибудь. (Steps 3 and 5)",
+     "translation": "Let’s go to some country.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef",
+     "w": "кто-нибудь",
+     "s": "Если ___ позвонит, скажи, что меня нет.",
+     "base": "кто-нибудь",
+     "a": "кто-нибудь",
+     "d": [
+      "кто-то",
+      "кое-кто",
+      "никто"
+     ],
+     "ex": "Conditions (е́сли…) take -нибудь: we don’t know whether anyone will ring. (Step 3)",
+     "translation": "If anybody rings, say I’m not in.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · Endings: кто, что, какой, чей",
+     "k": "indef",
+     "w": "что-то",
+     "s": "Я читал ___ интересное о Беларуси.",
+     "base": "что-то",
+     "a": "что-то",
+     "d": [
+      "что-нибудь",
+      "кое-что",
+      "ничего"
+     ],
+     "ex": "Past statement: a specific (if vaguely remembered) thing. что-то интере́сное (neuter adjective agreeing with что). (Steps 3 and 4)",
+     "translation": "I read something interesting about Belarus.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef",
+     "w": "куда-нибудь",
+     "s": "Ты ___ ездил в Беларуси?",
+     "base": "куда-нибудь",
+     "a": "куда-нибудь",
+     "d": [
+      "куда-то",
+      "кое-куда",
+      "где-нибудь"
+     ],
+     "ex": "Question + motion (куда́?, not где?). е́здить куда́? куда́-нибудь, not где́-нибудь. (Steps 3, 6 and 8)",
+     "translation": "Did you go anywhere in Belarus?",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef",
+     "w": "где-то",
+     "s": "Мой телефон лежит ___ в комнате.",
+     "base": "где-то",
+     "a": "где-то",
+     "d": [
+      "где-нибудь",
+      "кое-где",
+      "куда-то"
+     ],
+     "ex": "Present statement + location (где?, not куда?): a specific unknown place. куда́-то would be “to somewhere.” (Steps 3, 6 and 8)",
+     "translation": "My phone is lying somewhere in the room.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef",
+     "w": "откуда-то",
+     "s": "Он приехал ___, кажется из Минска.",
+     "base": "откуда-то",
+     "a": "откуда-то",
+     "d": [
+      "откуда-нибудь",
+      "кое-откуда",
+      "куда-то"
+     ],
+     "ex": "A specific origin, not fully known. отку́да-нибудь would fit a question or a suggestion. (Steps 3 and 6)",
+     "translation": "He arrived from somewhere — from Minsk, I think.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef",
+     "w": "кое-что",
+     "s": "Я купил ___ к ужину. (I know what, but I’m not saying.)",
+     "base": "кое-что",
+     "a": "кое-что",
+     "d": [
+      "что-то",
+      "что-нибудь",
+      "ничего"
+     ],
+     "ex": "кое- marks “I know, I won’t tell,” not “I don’t know.” ко́е-что, not что-то and not что-нибудь. (Steps 1 and 7)",
+     "translation": "I bought a certain something for dinner. (I know what, but I’m not saying.)",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef",
+     "w": "кое-куда",
+     "s": "Мы ездили ___ на выходные. (We know where; we’re not saying.)",
+     "base": "кое-куда",
+     "a": "кое-куда",
+     "d": [
+      "куда-то",
+      "куда-нибудь",
+      "никуда"
+     ],
+     "ex": "A known-but-unstated destination takes кое-куда, not куда-то. (Steps 6 and 7)",
+     "translation": "We went to a certain place for the weekend. (We know where; we’re not saying.)",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef_decl",
+     "w": "кое-кто",
+     "s": "Он разговаривает ___ из офиса.",
+     "base": "кое-кто",
+     "a": "кое с кем",
+     "d": [
+      "с кем-то",
+      "с кем-нибудь",
+      "с кое-кем"
+     ],
+     "ex": "A known-but-unstated person, plus a preposition: the preposition splits кое-. Never *с кое-кем. The pronoun is still instrumental (кем). (Steps 7 and 8)",
+     "translation": "He is talking with a certain person from the office. (I know who.)",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef",
+     "w": "почему-то",
+     "s": "Он ___ молчит.",
+     "base": "почему-то",
+     "a": "почему-то",
+     "d": [
+      "почему-нибудь",
+      "зачем-то",
+      "как-то"
+     ],
+     "ex": "почему-то is the everyday “for some reason.” почему-нибудь is rare and not used here. (Steps 6 and 8)",
+     "translation": "For some reason he is silent.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef_trap",
+     "w": "кое-как",
+     "s": "Он сделал работу ___. (sloppily)",
+     "base": "кое-как",
+     "a": "кое-как",
+     "d": [
+      "как-то",
+      "как-нибудь",
+      "кое-что"
+     ],
+     "ex": "кое-как is an idiom meaning “sloppily,” not “in a certain way I won’t describe.” (Step 8)",
+     "translation": "He did the work sloppily / in a slapdash way.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef_trap",
+     "w": "никто",
+     "s": "___ не звонил вчера.",
+     "base": "никто",
+     "a": "Никто",
+     "d": [
+      "Кто-нибудь",
+      "Кто-то",
+      "Кое-кто"
+     ],
+     "ex": "After negation use the ни- series: никто не звонил. Never *не кто-нибудь or *кто-то не in this meaning. The verb still has не. (Steps 1 and 8)",
+     "translation": "Nobody rang yesterday.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · Adverbs, кое-, and the traps",
+     "k": "indef_trap",
+     "w": "как-нибудь",
+     "s": "Сделай домашнюю работу ___, не сегодня.",
+     "base": "как-нибудь",
+     "a": "как-нибудь",
+     "d": [
+      "как-то",
+      "кое-как",
+      "когда-нибудь"
+     ],
+     "ex": "как-нибудь here is “sometime / in some way, later.” как-то would be “somehow (in a particular way)” or “once.” кое-как would mean “sloppily.” (Steps 6 and 8)",
+     "translation": "Do the homework sometime / some way or other — not today.",
+     "glosses": []
     }
    ]
   }

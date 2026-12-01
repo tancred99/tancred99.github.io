@@ -38641,5 +38641,949 @@
   ],
   "src": "bank",
   "id": 1980
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "В коридоре ___ стоит — пойди посмотри, кто это.",
+  "base": "кто-то",
+  "a": "кто-то",
+  "alt": [],
+  "d": [
+   "кто-нибудь",
+   "кое-кто",
+   "никто"
+  ],
+  "ex": "A concrete event happening now: a specific person, identity unknown. German: jemand steht da.",
+  "translation": "Somebody is standing in the corridor — go and see who it is.",
+  "glosses": [
+   "коридор: corridor"
+  ],
+  "src": "bank",
+  "id": 1981
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "На столе лежит ___, но я не разобрал, что именно.",
+  "base": "что-то",
+  "a": "что-то",
+  "alt": [],
+  "d": [
+   "что-нибудь",
+   "кое-что",
+   "ничего"
+  ],
+  "ex": "Past/present statement: a specific thing is there, the speaker just didn’t catch what. (Lesson LI, Step 3)",
+  "translation": "Something is lying on the table, but I didn’t make out exactly what.",
+  "glosses": [],
+  "src": "bank",
+  "id": 1982
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Принеси ___ из холодильника, пожалуйста.",
+  "base": "что-нибудь",
+  "a": "что-нибудь",
+  "alt": [],
+  "d": [
+   "что-то",
+   "кое-что",
+   "ничего"
+  ],
+  "ex": "Imperative: any suitable thing will do. German: bring irgendetwas. (Step 3)",
+  "translation": "Bring something from the fridge, please.",
+  "glosses": [
+   "холодильник: fridge"
+  ],
+  "src": "bank",
+  "id": 1983
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Вы ___ видели мои ключи сегодня?",
+  "base": "кто-нибудь",
+  "a": "кто-нибудь",
+  "alt": [],
+  "d": [
+   "кто-то",
+   "кое-кто",
+   "никто"
+  ],
+  "ex": "A yes/no question about existence: we don’t know whether anyone saw them. (Step 3)",
+  "translation": "Has anybody seen my keys today?",
+  "glosses": [],
+  "src": "bank",
+  "id": 1984
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Да, ___ спрашивал о тебе утром, но не назвался.",
+  "base": "кто-то",
+  "a": "кто-то",
+  "alt": [],
+  "d": [
+   "кто-нибудь",
+   "кое-кто",
+   "никто"
+  ],
+  "ex": "Past statement after a question: a specific person did ask, identity still unknown. (Step 3)",
+  "translation": "Yes, somebody asked about you in the morning, but didn’t give a name.",
+  "glosses": [
+   "назваться: to give one’s name"
+  ],
+  "src": "bank",
+  "id": 1985
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Ты ___ бывал в Минске?",
+  "base": "когда-нибудь",
+  "a": "когда-нибудь",
+  "alt": [],
+  "d": [
+   "когда-то",
+   "кое-когда",
+   "никогда"
+  ],
+  "ex": "Question: “ever / at any time.” когда-нибудь ≈ ever. German: warst du irgendwann…? (Steps 3 and 6)",
+  "translation": "Have you ever been to Minsk?",
+  "glosses": [
+   "бывать: to be (from time to time)"
+  ],
+  "src": "bank",
+  "id": 1986
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Мой дед ___ работал на этой ферме.",
+  "base": "когда-то",
+  "a": "когда-то",
+  "alt": [],
+  "d": [
+   "когда-нибудь",
+   "кое-когда",
+   "никогда"
+  ],
+  "ex": "Past statement: once, formerly. когда-то often just means “at some past time.” (Steps 3, 6 and 8)",
+  "translation": "My grandfather once worked on this farm.",
+  "glosses": [
+   "дед: grandfather"
+  ],
+  "src": "bank",
+  "id": 1987
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Давайте ___ закажем к обеду.",
+  "base": "что-нибудь",
+  "a": "что-нибудь",
+  "alt": [],
+  "d": [
+   "что-то",
+   "кое-что",
+   "ничего"
+  ],
+  "ex": "давайте is a suggestion, so -нибудь. Same rule as давай and the imperative. (Step 3)",
+  "translation": "Let’s order something for lunch.",
+  "glosses": [
+   "заказать: to order"
+  ],
+  "src": "bank",
+  "id": 1988
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Хочешь ___ сходить в музей после службы?",
+  "base": "куда-нибудь",
+  "a": "куда-нибудь",
+  "alt": [],
+  "d": [
+   "куда-то",
+   "кое-куда",
+   "никуда"
+  ],
+  "ex": "хотеть + an unspecified destination → -нибудь. Motion: куда, not где. (Steps 3 and 6)",
+  "translation": "Do you want to go somewhere — to the museum — after the service?",
+  "glosses": [
+   "служба: church service"
+  ],
+  "src": "bank",
+  "id": 1989
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Они уехали ___, и никто не знает куда.",
+  "base": "куда-то",
+  "a": "куда-то",
+  "alt": [],
+  "d": [
+   "куда-нибудь",
+   "кое-куда",
+   "никуда"
+  ],
+  "ex": "Statement: a specific trip whose destination is unknown to the speaker. (Steps 3 and 6)",
+  "translation": "They left for somewhere, and nobody knows where.",
+  "glosses": [],
+  "src": "bank",
+  "id": 1990
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Если ___ спросит, скажи, что я на ферме.",
+  "base": "кто-нибудь",
+  "a": "кто-нибудь",
+  "alt": [],
+  "d": [
+   "кто-то",
+   "кое-кто",
+   "никто"
+  ],
+  "ex": "Conditions (если…) take -нибудь: we don’t know whether anyone will ask. (Step 3)",
+  "translation": "If anybody asks, say I’m at the farm.",
+  "glosses": [],
+  "src": "bank",
+  "id": 1991
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Я хочу ___ почитать перед сном.",
+  "base": "что-нибудь",
+  "a": "что-нибудь",
+  "alt": [],
+  "d": [
+   "что-то",
+   "кое-что",
+   "ничего"
+  ],
+  "ex": "хотеть + an unspecified thing → -нибудь. (Step 3)",
+  "translation": "I want to read something before sleep.",
+  "glosses": [],
+  "src": "bank",
+  "id": 1992
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Ты ___ встретил в храме сегодня?",
+  "base": "кто-нибудь",
+  "a": "кого-нибудь",
+  "alt": [],
+  "d": [
+   "кого-то",
+   "кое-кого",
+   "никого"
+  ],
+  "ex": "Question + animate accusative of кто. встретить кого? The suffix -нибудь stays at the end. (Step 4)",
+  "translation": "Did you meet anybody at the church today?",
+  "glosses": [
+   "встретить: to meet"
+  ],
+  "src": "bank",
+  "id": 1993
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Я ___ встретил около сарая, но не рассмотрел лица.",
+  "base": "кто-то",
+  "a": "кого-то",
+  "alt": [],
+  "d": [
+   "кого-нибудь",
+   "кое-кого",
+   "никого"
+  ],
+  "ex": "Past statement: a specific person. Accusative of кто-то is кого-то. (Steps 3 and 4)",
+  "translation": "I met somebody near the barn, but didn’t catch the face.",
+  "glosses": [
+   "сарай: barn",
+   "рассмотреть: to make out"
+  ],
+  "src": "bank",
+  "id": 1994
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Батюшка после службы говорил с ___.",
+  "base": "кто-то",
+  "a": "кем-то",
+  "alt": [],
+  "d": [
+   "кем-нибудь",
+   "кое с кем",
+   "кому-то"
+  ],
+  "ex": "Statement: a specific person. говорить с кем? Instrumental of кто → кем-то. (Step 4)",
+  "translation": "After the service the priest was talking with somebody.",
+  "glosses": [
+   "батюшка: priest"
+  ],
+  "src": "bank",
+  "id": 1995
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Позвони ___ из коллег, если будет время.",
+  "base": "кто-нибудь",
+  "a": "кому-нибудь",
+  "alt": [],
+  "d": [
+   "кому-то",
+   "кое-кому",
+   "кем-нибудь"
+  ],
+  "ex": "Imperative / open future → -нибудь. позвонить кому? Dative of кто → кому-нибудь. (Steps 3 and 4)",
+  "translation": "Ring any one of the colleagues, if you have time.",
+  "glosses": [
+   "позвонить: to ring, to call"
+  ],
+  "src": "bank",
+  "id": 1996
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Давай поговорим о ___.",
+  "base": "что-нибудь",
+  "a": "чём-нибудь",
+  "alt": [],
+  "d": [
+   "чём-то",
+   "кое о чём",
+   "чему-нибудь"
+  ],
+  "ex": "Suggestion → -нибудь. о + prepositional of что → о чём-нибудь (ё). (Step 4)",
+  "translation": "Let’s talk about something.",
+  "glosses": [],
+  "src": "bank",
+  "id": 1997
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Я всё утро думаю о ___, но забыл, о чём.",
+  "base": "что-то",
+  "a": "чём-то",
+  "alt": [],
+  "d": [
+   "чём-нибудь",
+   "кое о чём",
+   "чему-то"
+  ],
+  "ex": "Statement: a specific (if forgotten) thing. о чём-то. Prepositional takes ё. (Step 4)",
+  "translation": "I’ve been thinking about something all morning, but I’ve forgotten about what.",
+  "glosses": [],
+  "src": "bank",
+  "id": 1998
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Он хочет рассказать эту историю ___.",
+  "base": "кто-нибудь",
+  "a": "кому-нибудь",
+  "alt": [],
+  "d": [
+   "кому-то",
+   "кем-нибудь",
+   "кое-кому"
+  ],
+  "ex": "хотеть + an unspecified listener. рассказать кому? Dative → кому-нибудь. (Steps 3 and 4)",
+  "translation": "He wants to tell this story to somebody (anybody).",
+  "glosses": [
+   "рассказать: to tell"
+  ],
+  "src": "bank",
+  "id": 1999
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "На подоконнике лежала ___ тетрадь.",
+  "base": "какой-то",
+  "a": "какая-то",
+  "alt": [],
+  "d": [
+   "какая-нибудь",
+   "кое-какая",
+   "никакая"
+  ],
+  "ex": "A specific unidentified notebook. тетрадь is feminine nominative → какая-то. (Step 5)",
+  "translation": "Some notebook was lying on the windowsill.",
+  "glosses": [
+   "подоконник: windowsill",
+   "тетрадь: notebook"
+  ],
+  "src": "bank",
+  "id": 2000
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Возьми ___ ручку из ящика — любую.",
+  "base": "какой-нибудь",
+  "a": "какую-нибудь",
+  "alt": [],
+  "d": [
+   "какую-то",
+   "какой-нибудь",
+   "кое-какую"
+  ],
+  "ex": "Imperative: any pen will do. ручка is feminine accusative → какую-нибудь. (Steps 3 and 5)",
+  "translation": "Take some pen from the drawer — any one.",
+  "glosses": [
+   "ручка: pen",
+   "ящик: drawer"
+  ],
+  "src": "bank",
+  "id": 2001
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Они живут в ___ деревне под Брестом.",
+  "base": "какой-то",
+  "a": "какой-то",
+  "alt": [],
+  "d": [
+   "какой-нибудь",
+   "какую-то",
+   "кое-какой"
+  ],
+  "ex": "A specific unidentified village. в + prepositional, деревня is feminine → в какой-то деревне. (Step 5)",
+  "translation": "They live in some village near Brest.",
+  "glosses": [
+   "деревня: village"
+  ],
+  "src": "bank",
+  "id": 2002
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Давайте послушаем ___ подкаст по дороге.",
+  "base": "какой-нибудь",
+  "a": "какой-нибудь",
+  "alt": [],
+  "d": [
+   "какой-то",
+   "кое-какой",
+   "никакой"
+  ],
+  "ex": "Suggestion: any podcast will do. подкаст is masculine accusative (inanimate) → какой-нибудь. (Steps 3 and 5)",
+  "translation": "Let’s listen to some podcast on the way.",
+  "glosses": [
+   "подкаст: podcast"
+  ],
+  "src": "bank",
+  "id": 2003
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Это ___ сумка, не моя.",
+  "base": "чей-то",
+  "a": "чья-то",
+  "alt": [],
+  "d": [
+   "чья-нибудь",
+   "чьё-то",
+   "никакая"
+  ],
+  "ex": "A specific unknown owner. сумка is feminine nominative → чья-то. чей-то declines like чей / мой. (Step 5)",
+  "translation": "This is somebody’s bag, not mine.",
+  "glosses": [
+   "сумка: bag"
+  ],
+  "src": "bank",
+  "id": 2004
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Кот сидит на ___ стуле в гостиной.",
+  "base": "чей-то",
+  "a": "чьём-то",
+  "alt": [],
+  "d": [
+   "чьём-нибудь",
+   "чьем-то",
+   "чей-то"
+  ],
+  "ex": "A specific unknown owner. на + prepositional, стул is masculine → на чьём-то стуле. (Step 5)",
+  "translation": "The cat is sitting on somebody’s chair in the living room.",
+  "glosses": [
+   "стул: chair",
+   "гостиная: living room"
+  ],
+  "src": "bank",
+  "id": 2005
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Документы лежат ___ в шкафу, я сейчас найду.",
+  "base": "где-то",
+  "a": "где-то",
+  "alt": [],
+  "d": [
+   "где-нибудь",
+   "кое-где",
+   "куда-то"
+  ],
+  "ex": "Statement + location (где?, not куда?): a specific unknown place. (Steps 6 and 8)",
+  "translation": "The documents are lying somewhere in the wardrobe; I’ll find them in a moment.",
+  "glosses": [
+   "шкаф: wardrobe"
+  ],
+  "src": "bank",
+  "id": 2006
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Ты ___ заезжал к родителям в этом году?",
+  "base": "куда-нибудь",
+  "a": "куда-нибудь",
+  "alt": [],
+  "d": [
+   "куда-то",
+   "кое-куда",
+   "где-нибудь"
+  ],
+  "ex": "Question + motion (куда?, not где?). заезжать куда? (Steps 3, 6 and 8)",
+  "translation": "Did you drop in on your parents anywhere this year? / Did you go by your parents’ at all this year?",
+  "glosses": [
+   "заезжать: to drop in"
+  ],
+  "src": "bank",
+  "id": 2007
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Этот трактор приехал ___, не из нашего села.",
+  "base": "откуда-то",
+  "a": "откуда-то",
+  "alt": [],
+  "d": [
+   "откуда-нибудь",
+   "кое-откуда",
+   "куда-то"
+  ],
+  "ex": "Statement: a specific unknown source. откуда-то, not куда-то. (Step 6)",
+  "translation": "This tractor arrived from somewhere, not from our village.",
+  "glosses": [
+   "село: village"
+  ],
+  "src": "bank",
+  "id": 2008
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Я хочу тебе ___ показать — сюрприз.",
+  "base": "кое-что",
+  "a": "кое-что",
+  "alt": [],
+  "d": [
+   "что-то",
+   "что-нибудь",
+   "ничего"
+  ],
+  "ex": "кое- = I know what, but I’m not saying (here: a surprise). Not что-то (unknown) and not что-нибудь (anything). (Steps 1 and 7)",
+  "translation": "I want to show you a certain something — a surprise.",
+  "glosses": [
+   "сюрприз: surprise"
+  ],
+  "src": "bank",
+  "id": 2009
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "По дороге в Минск мы заедем ___ — ты знаешь куда.",
+  "base": "кое-куда",
+  "a": "кое-куда",
+  "alt": [],
+  "d": [
+   "куда-то",
+   "куда-нибудь",
+   "никуда"
+  ],
+  "ex": "A known-but-unstated destination: кое-куда, not куда-то. (Steps 6 and 7)",
+  "translation": "On the way to Minsk we’ll drop in somewhere — you know where.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2010
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Она узнала эту новость ___.",
+  "base": "кое-кто",
+  "a": "кое у кого",
+  "alt": [],
+  "d": [
+   "у кого-то",
+   "у кого-нибудь",
+   "у кое-кого"
+  ],
+  "ex": "A known-but-unstated source, plus a preposition: the preposition splits кое-. Never *у кое-кого. узнать у кого? (Steps 7 and 8)",
+  "translation": "She found out this news from a certain person. (I know who.)",
+  "glosses": [
+   "узнать: to find out"
+  ],
+  "src": "bank",
+  "id": 2011
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "После созвона они ещё спорили ___.",
+  "base": "кое-что",
+  "a": "кое о чём",
+  "alt": [],
+  "d": [
+   "о чём-то",
+   "о чём-нибудь",
+   "о кое-чём"
+  ],
+  "ex": "A known-but-unstated topic. о + prepositional splits кое-: кое о чём, not *о кое-чём. (Steps 7 and 8)",
+  "translation": "After the call they were still arguing about a certain thing.",
+  "glosses": [
+   "созвон: a call",
+   "спорить: to argue"
+  ],
+  "src": "bank",
+  "id": 2012
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Соседка ___ не открывает дверь уже два дня.",
+  "base": "почему-то",
+  "a": "почему-то",
+  "alt": [],
+  "d": [
+   "почему-нибудь",
+   "зачем-то",
+   "как-то"
+  ],
+  "ex": "почему-то is the everyday “for some reason.” почему-нибудь is rare. (Steps 6 and 8)",
+  "translation": "For some reason the neighbour hasn’t opened the door for two days.",
+  "glosses": [
+   "соседка: neighbour (f.)"
+  ],
+  "src": "bank",
+  "id": 2013
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Он починил забор ___ , и на следующий день тот снова упал.",
+  "base": "кое-как",
+  "a": "кое-как",
+  "alt": [],
+  "d": [
+   "как-то",
+   "как-нибудь",
+   "кое-что"
+  ],
+  "ex": "кое-как is an idiom: sloppily, in a slapdash way — not “in a certain way I won’t describe.” (Step 8)",
+  "translation": "He mended the fence sloppily, and the next day it fell down again.",
+  "glosses": [
+   "починить: to mend",
+   "забор: fence"
+  ],
+  "src": "bank",
+  "id": 2014
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "___ не пришёл на созвон вчера.",
+  "base": "никто",
+  "a": "Никто",
+  "alt": [],
+  "d": [
+   "Кто-нибудь",
+   "Кто-то",
+   "Кое-кто"
+  ],
+  "ex": "After negation use the ни- series: никто не пришёл. Never *не кто-нибудь. (Steps 1 and 8)",
+  "translation": "Nobody came to the call yesterday.",
+  "glosses": [
+   "созвон: a call"
+  ],
+  "src": "bank",
+  "id": 2015
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Давай сделаем презентацию ___ на следующей неделе, не сегодня.",
+  "base": "как-нибудь",
+  "a": "как-нибудь",
+  "alt": [],
+  "d": [
+   "как-то",
+   "кое-как",
+   "когда-нибудь"
+  ],
+  "ex": "как-нибудь here is “sometime / in some way, later.” кое-как would mean “sloppily.” как-то would be “somehow / once.” (Steps 6 and 8)",
+  "translation": "Let’s do the presentation sometime next week, not today.",
+  "glosses": [
+   "презентация: presentation"
+  ],
+  "src": "bank",
+  "id": 2016
+ },
+ {
+  "level": "B1-C1",
+  "cat": "kakoy",
+  "sub": "genitive (из / у / для / без): какого / какой / каких",
+  "s": "Из ___ магазина ты вышел?",
+  "base": "какой",
+  "a": "какого",
+  "alt": [],
+  "d": [
+   "какой",
+   "каких",
+   "какому"
+  ],
+  "ex": "Из takes the genitive. Магазин is masculine → из какого магазина.",
+  "translation": "Which shop did you come out of?",
+  "glosses": [],
+  "src": "bank",
+  "id": 2017
+ },
+ {
+  "level": "B1-C1",
+  "cat": "kakoy",
+  "sub": "genitive (из / у / для / без): какого / какой / каких",
+  "s": "Без ___ сумки она не выходит из дома?",
+  "base": "какой",
+  "a": "какой",
+  "alt": [],
+  "d": [
+   "какого",
+   "какая",
+   "какую"
+  ],
+  "ex": "Без takes the genitive. Сумка is feminine → без какой сумки.",
+  "translation": "Without which bag does she not leave the house?",
+  "glosses": [
+   "сумка: bag"
+  ],
+  "src": "bank",
+  "id": 2018
+ },
+ {
+  "level": "B1-C1",
+  "cat": "kakoy",
+  "sub": "dative (к / по): какому / какой / каким",
+  "s": "К ___ озеру вы едете?",
+  "base": "какой",
+  "a": "какому",
+  "alt": [],
+  "d": [
+   "какое",
+   "какой",
+   "каким"
+  ],
+  "ex": "К takes the dative. Озеро is neuter → к какому озеру.",
+  "translation": "Which lake are you going to?",
+  "glosses": [
+   "озеро: lake"
+  ],
+  "src": "bank",
+  "id": 2019
+ },
+ {
+  "level": "A1-A2",
+  "cat": "kakoy",
+  "sub": "prepositional (в / на / о): каком / какой / каких",
+  "s": "На ___ стуле сидит кот?",
+  "base": "какой",
+  "a": "каком",
+  "alt": [],
+  "d": [
+   "какой",
+   "каких",
+   "какого"
+  ],
+  "ex": "Где? на + prepositional. Стул is masculine → на каком стуле.",
+  "translation": "Which chair is the cat sitting on?",
+  "glosses": [],
+  "src": "bank",
+  "id": 2020
+ },
+ {
+  "level": "A1-A2",
+  "cat": "kakoy",
+  "sub": "prepositional (в / на / о): каком / какой / каких",
+  "s": "О ___ фильме вы говорите?",
+  "base": "какой",
+  "a": "каком",
+  "alt": [],
+  "d": [
+   "какой",
+   "каких",
+   "какого"
+  ],
+  "ex": "О takes the prepositional. Фильм is masculine → о каком фильме.",
+  "translation": "Which film are you talking about?",
+  "glosses": [],
+  "src": "bank",
+  "id": 2021
+ },
+ {
+  "level": "B1-C1",
+  "cat": "kakoy",
+  "sub": "instrumental (с / чем?): каким / какой / какими",
+  "s": "С ___ подругой она живёт в Минске?",
+  "base": "какой",
+  "a": "какой",
+  "alt": [],
+  "d": [
+   "каким",
+   "какая",
+   "какую"
+  ],
+  "ex": "С takes the instrumental. Подруга is feminine → с какой подругой.",
+  "translation": "Which (female) friend does she live with in Minsk?",
+  "glosses": [],
+  "src": "bank",
+  "id": 2022
+ },
+ {
+  "level": "A1-A2",
+  "cat": "kakoy",
+  "sub": "accusative (things): какой / какую / какое / какие",
+  "s": "___ молоко ты купил?",
+  "base": "какой",
+  "a": "Какое",
+  "alt": [],
+  "d": [
+   "Какой",
+   "Какую",
+   "Какого"
+  ],
+  "ex": "Молоко is neuter inanimate accusative (= nominative) → какое молоко.",
+  "translation": "Which milk did you buy?",
+  "glosses": [],
+  "src": "bank",
+  "id": 2023
+ },
+ {
+  "level": "B1-C1",
+  "cat": "kakoy",
+  "sub": "genitive (из / у / для / без): какого / какой / каких",
+  "s": "Для ___ гостей вы накрыли стол?",
+  "base": "какой",
+  "a": "каких",
+  "alt": [],
+  "d": [
+   "какого",
+   "какие",
+   "какой"
+  ],
+  "ex": "Для takes the genitive. Гости is plural (animate, but genitive is каких either way) → для каких гостей.",
+  "translation": "For which guests did you set the table?",
+  "glosses": [
+   "накрыть стол: to set the table"
+  ],
+  "src": "bank",
+  "id": 2024
+ },
+ {
+  "level": "B1-C1",
+  "cat": "kakoy",
+  "sub": "instrumental (с / чем?): каким / какой / какими",
+  "s": "Между ___ домами находится сад?",
+  "base": "какой",
+  "a": "какими",
+  "alt": [],
+  "d": [
+   "каким",
+   "какие",
+   "какой"
+  ],
+  "ex": "Между takes the instrumental. Дома is plural → между какими домами.",
+  "translation": "Between which houses is the garden?",
+  "glosses": [],
+  "src": "bank",
+  "id": 2025
+ },
+ {
+  "level": "B1-C1",
+  "cat": "kakoy",
+  "sub": "dative (к / по): какому / какой / каким",
+  "s": "По ___ улицам вы гуляли вчера?",
+  "base": "какой",
+  "a": "каким",
+  "alt": [],
+  "d": [
+   "какому",
+   "какие",
+   "какой"
+  ],
+  "ex": "По takes the dative. Улицы is plural → по каким улицам.",
+  "translation": "Along which streets did you walk yesterday?",
+  "glosses": [
+   "гулять: to walk, to stroll"
+  ],
+  "src": "bank",
+  "id": 2026
  }
 ]

@@ -217,6 +217,23 @@
   "pos": "phrase"
  },
  {
+  "ru": "печенье",
+  "en": "cookie(s), biscuit(s)",
+  "theme": "At the grocery store",
+  "pos": "noun",
+  "g": "n",
+  "kind": "food",
+  "mass": true
+ },
+ {
+  "ru": "конфета",
+  "en": "sweet, piece of candy",
+  "theme": "At the grocery store",
+  "pos": "noun",
+  "g": "f",
+  "kind": "food"
+ },
+ {
   "ru": "касса",
   "en": "checkout, till",
   "theme": "At the checkout",
@@ -937,6 +954,15 @@
   "note": "На ужин = for dinner. Пригласили на ужин."
  },
  {
+  "ru": "еда",
+  "en": "food",
+  "theme": "At the restaurant",
+  "pos": "noun",
+  "g": "f",
+  "kind": "food",
+  "mass": true
+ },
+ {
   "ru": "граница",
   "en": "border",
   "theme": "At the border",
@@ -1618,6 +1644,54 @@
   "g": "m",
   "kind": "place",
   "pp": "в"
+ },
+ {
+  "ru": "страна",
+  "en": "country",
+  "theme": "Travel",
+  "pos": "noun",
+  "g": "f",
+  "kind": "place",
+  "pp": "в"
+ },
+ {
+  "ru": "Россия",
+  "en": "Russia",
+  "theme": "Travel",
+  "pos": "noun",
+  "g": "f",
+  "kind": "place",
+  "pp": "в",
+  "mass": true,
+  "noArt": true,
+  "skip": [
+   "dat",
+   "ins"
+  ]
+ },
+ {
+  "ru": "Париж",
+  "en": "Paris",
+  "theme": "Travel",
+  "pos": "noun",
+  "g": "m",
+  "kind": "place",
+  "pp": "в",
+  "mass": true,
+  "noArt": true,
+  "skip": [
+   "dat",
+   "ins"
+  ]
+ },
+ {
+  "ru": "экскурсия",
+  "en": "excursion, guided tour",
+  "theme": "Travel",
+  "pos": "noun",
+  "g": "f",
+  "kind": "event",
+  "pp": "на"
  },
  {
   "ru": "комната",
@@ -2342,6 +2416,38 @@
   "g": "n",
   "kind": "place",
   "pp": "в"
+ },
+ {
+  "ru": "книга",
+  "en": "book",
+  "theme": "Around the house",
+  "pos": "noun",
+  "g": "f",
+  "kind": "thing"
+ },
+ {
+  "ru": "телевизор",
+  "en": "television set",
+  "theme": "Around the house",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing"
+ },
+ {
+  "ru": "плащ",
+  "en": "raincoat, cloak",
+  "theme": "Around the house",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing"
+ },
+ {
+  "ru": "записка",
+  "en": "note (a short written message)",
+  "theme": "Around the house",
+  "pos": "noun",
+  "g": "f",
+  "kind": "thing"
  },
  {
   "ru": "ферма",
@@ -5231,6 +5337,56 @@
   }
  },
  {
+  "ru": "День благодарения",
+  "en": "Thanksgiving",
+  "theme": "In town and daily life",
+  "pos": "phrase"
+ },
+ {
+  "ru": "девушка",
+  "en": "young woman, girl",
+  "theme": "In town and daily life",
+  "pos": "noun",
+  "g": "f",
+  "kind": "person",
+  "anim": true,
+  "forms": {
+   "gpl": "девушек"
+  }
+ },
+ {
+  "ru": "тема",
+  "en": "topic, theme",
+  "theme": "In town and daily life",
+  "pos": "noun",
+  "g": "f",
+  "kind": "thing"
+ },
+ {
+  "ru": "Давайте.",
+  "en": "Let's. / Come on, let's…",
+  "theme": "In town and daily life",
+  "pos": "phrase"
+ },
+ {
+  "ru": "Давайте повторим.",
+  "en": "Let's go over that again.",
+  "theme": "In town and daily life",
+  "pos": "phrase"
+ },
+ {
+  "ru": "Давайте обсудим.",
+  "en": "Let's discuss it.",
+  "theme": "In town and daily life",
+  "pos": "phrase"
+ },
+ {
+  "ru": "Удачи с подкастом!",
+  "en": "Good luck with the podcast!",
+  "theme": "In town and daily life",
+  "pos": "phrase"
+ },
+ {
   "ru": "фильм",
   "en": "film, movie",
   "theme": "Films, music and food",
@@ -5314,5 +5470,38 @@
   "pos": "noun",
   "g": "f",
   "kind": "thing"
+ },
+ {
+  "ru": "пицца",
+  "en": "pizza",
+  "theme": "Films, music and food",
+  "pos": "noun",
+  "g": "f",
+  "kind": "food"
+ },
+ {
+  "ru": "сериал",
+  "en": "TV series, show",
+  "theme": "Films, music and food",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing"
+ },
+ {
+  "ru": "подкаст",
+  "en": "podcast",
+  "theme": "Films, music and food",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing"
+ },
+ {
+  "ru": "артист",
+  "en": "artist, performer, actor",
+  "theme": "Films, music and food",
+  "pos": "noun",
+  "g": "m",
+  "kind": "person",
+  "anim": true
  }
 ]

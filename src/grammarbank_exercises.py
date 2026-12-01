@@ -2277,6 +2277,7 @@ def build():
     build_topup_bank()
     build_l8_bank()
     build_kotoryy_bank()
+    build_indef_bank()
 
 
 def build_l9_bank():
@@ -2898,6 +2899,245 @@ def build_kotoryy_bank():
         "She wants to learn, so this is a skill she doesn’t have yet: не умеет. не может would be “isn’t able / isn’t allowed right now.”",
         "She doesn’t know how to drive a tractor, though she very much wants to learn.",
         ["водить: to drive", "научиться: to learn how"])
+
+
+def build_indef_bank():
+    """Indefinite pronouns/adverbs with -то / -нибудь / кое-, plus a short какой review.
+    Append-only: called last from build(), so ids start at 1981. Do not regenerate kakoy_exercises.py.
+    """
+    A, B, C = "A1-A2", "B1-C1", "cases"
+    SUB = "indefinite pronouns: -то / -нибудь / кое-"
+
+    rows = [
+        # contrast: -то vs -нибудь
+        (B, "В коридоре ___ стоит — пойди посмотри, кто это.", "кто-то", "кто-то",
+         ["кто-нибудь", "кое-кто", "никто"],
+         "A concrete event happening now: a specific person, identity unknown. German: jemand steht da.",
+         "Somebody is standing in the corridor — go and see who it is.",
+         ["коридор: corridor"]),
+        (B, "На столе лежит ___, но я не разобрал, что именно.", "что-то", "что-то",
+         ["что-нибудь", "кое-что", "ничего"],
+         "Past/present statement: a specific thing is there, the speaker just didn’t catch what. (Lesson LI, Step 3)",
+         "Something is lying on the table, but I didn’t make out exactly what.",
+         []),
+        (B, "Принеси ___ из холодильника, пожалуйста.", "что-нибудь", "что-нибудь",
+         ["что-то", "кое-что", "ничего"],
+         "Imperative: any suitable thing will do. German: bring irgendetwas. (Step 3)",
+         "Bring something from the fridge, please.",
+         ["холодильник: fridge"]),
+        (B, "Вы ___ видели мои ключи сегодня?", "кто-нибудь", "кто-нибудь",
+         ["кто-то", "кое-кто", "никто"],
+         "A yes/no question about existence: we don’t know whether anyone saw them. (Step 3)",
+         "Has anybody seen my keys today?",
+         []),
+        (B, "Да, ___ спрашивал о тебе утром, но не назвался.", "кто-то", "кто-то",
+         ["кто-нибудь", "кое-кто", "никто"],
+         "Past statement after a question: a specific person did ask, identity still unknown. (Step 3)",
+         "Yes, somebody asked about you in the morning, but didn’t give a name.",
+         ["назваться: to give one’s name"]),
+        (B, "Ты ___ бывал в Минске?", "когда-нибудь", "когда-нибудь",
+         ["когда-то", "кое-когда", "никогда"],
+         "Question: “ever / at any time.” когда-нибудь ≈ ever. German: warst du irgendwann…? (Steps 3 and 6)",
+         "Have you ever been to Minsk?",
+         ["бывать: to be (from time to time)"]),
+        (B, "Мой дед ___ работал на этой ферме.", "когда-то", "когда-то",
+         ["когда-нибудь", "кое-когда", "никогда"],
+         "Past statement: once, formerly. когда-то often just means “at some past time.” (Steps 3, 6 and 8)",
+         "My grandfather once worked on this farm.",
+         ["дед: grandfather"]),
+        (B, "Давайте ___ закажем к обеду.", "что-нибудь", "что-нибудь",
+         ["что-то", "кое-что", "ничего"],
+         "давайте is a suggestion, so -нибудь. Same rule as давай and the imperative. (Step 3)",
+         "Let’s order something for lunch.",
+         ["заказать: to order"]),
+        (B, "Хочешь ___ сходить в музей после службы?", "куда-нибудь", "куда-нибудь",
+         ["куда-то", "кое-куда", "никуда"],
+         "хотеть + an unspecified destination → -нибудь. Motion: куда, not где. (Steps 3 and 6)",
+         "Do you want to go somewhere — to the museum — after the service?",
+         ["служба: church service"]),
+        (B, "Они уехали ___, и никто не знает куда.", "куда-то", "куда-то",
+         ["куда-нибудь", "кое-куда", "никуда"],
+         "Statement: a specific trip whose destination is unknown to the speaker. (Steps 3 and 6)",
+         "They left for somewhere, and nobody knows where.",
+         []),
+        (B, "Если ___ спросит, скажи, что я на ферме.", "кто-нибудь", "кто-нибудь",
+         ["кто-то", "кое-кто", "никто"],
+         "Conditions (если…) take -нибудь: we don’t know whether anyone will ask. (Step 3)",
+         "If anybody asks, say I’m at the farm.",
+         []),
+        (B, "Я хочу ___ почитать перед сном.", "что-нибудь", "что-нибудь",
+         ["что-то", "кое-что", "ничего"],
+         "хотеть + an unspecified thing → -нибудь. (Step 3)",
+         "I want to read something before sleep.",
+         []),
+        # declension of кто- / что-
+        (B, "Ты ___ встретил в храме сегодня?", "кто-нибудь", "кого-нибудь",
+         ["кого-то", "кое-кого", "никого"],
+         "Question + animate accusative of кто. встретить кого? The suffix -нибудь stays at the end. (Step 4)",
+         "Did you meet anybody at the church today?",
+         ["встретить: to meet"]),
+        (B, "Я ___ встретил около сарая, но не рассмотрел лица.", "кто-то", "кого-то",
+         ["кого-нибудь", "кое-кого", "никого"],
+         "Past statement: a specific person. Accusative of кто-то is кого-то. (Steps 3 and 4)",
+         "I met somebody near the barn, but didn’t catch the face.",
+         ["сарай: barn", "рассмотреть: to make out"]),
+        (B, "Батюшка после службы говорил с ___.", "кто-то", "кем-то",
+         ["кем-нибудь", "кое с кем", "кому-то"],
+         "Statement: a specific person. говорить с кем? Instrumental of кто → кем-то. (Step 4)",
+         "After the service the priest was talking with somebody.",
+         ["батюшка: priest"]),
+        (B, "Позвони ___ из коллег, если будет время.", "кто-нибудь", "кому-нибудь",
+         ["кому-то", "кое-кому", "кем-нибудь"],
+         "Imperative / open future → -нибудь. позвонить кому? Dative of кто → кому-нибудь. (Steps 3 and 4)",
+         "Ring any one of the colleagues, if you have time.",
+         ["позвонить: to ring, to call"]),
+        (B, "Давай поговорим о ___.", "что-нибудь", "чём-нибудь",
+         ["чём-то", "кое о чём", "чему-нибудь"],
+         "Suggestion → -нибудь. о + prepositional of что → о чём-нибудь (ё). (Step 4)",
+         "Let’s talk about something.",
+         []),
+        (B, "Я всё утро думаю о ___, но забыл, о чём.", "что-то", "чём-то",
+         ["чём-нибудь", "кое о чём", "чему-то"],
+         "Statement: a specific (if forgotten) thing. о чём-то. Prepositional takes ё. (Step 4)",
+         "I’ve been thinking about something all morning, but I’ve forgotten about what.",
+         []),
+        (B, "Он хочет рассказать эту историю ___.", "кто-нибудь", "кому-нибудь",
+         ["кому-то", "кем-нибудь", "кое-кому"],
+         "хотеть + an unspecified listener. рассказать кому? Dative → кому-нибудь. (Steps 3 and 4)",
+         "He wants to tell this story to somebody (anybody).",
+         ["рассказать: to tell"]),
+        # какой-то / чей-то
+        (B, "На подоконнике лежала ___ тетрадь.", "какой-то", "какая-то",
+         ["какая-нибудь", "кое-какая", "никакая"],
+         "A specific unidentified notebook. тетрадь is feminine nominative → какая-то. (Step 5)",
+         "Some notebook was lying on the windowsill.",
+         ["подоконник: windowsill", "тетрадь: notebook"]),
+        (B, "Возьми ___ ручку из ящика — любую.", "какой-нибудь", "какую-нибудь",
+         ["какую-то", "какой-нибудь", "кое-какую"],
+         "Imperative: any pen will do. ручка is feminine accusative → какую-нибудь. (Steps 3 and 5)",
+         "Take some pen from the drawer — any one.",
+         ["ручка: pen", "ящик: drawer"]),
+        (B, "Они живут в ___ деревне под Брестом.", "какой-то", "какой-то",
+         ["какой-нибудь", "какую-то", "кое-какой"],
+         "A specific unidentified village. в + prepositional, деревня is feminine → в какой-то деревне. (Step 5)",
+         "They live in some village near Brest.",
+         ["деревня: village"]),
+        (B, "Давайте послушаем ___ подкаст по дороге.", "какой-нибудь", "какой-нибудь",
+         ["какой-то", "кое-какой", "никакой"],
+         "Suggestion: any podcast will do. подкаст is masculine accusative (inanimate) → какой-нибудь. (Steps 3 and 5)",
+         "Let’s listen to some podcast on the way.",
+         ["подкаст: podcast"]),
+        (B, "Это ___ сумка, не моя.", "чей-то", "чья-то",
+         ["чья-нибудь", "чьё-то", "никакая"],
+         "A specific unknown owner. сумка is feminine nominative → чья-то. чей-то declines like чей / мой. (Step 5)",
+         "This is somebody’s bag, not mine.",
+         ["сумка: bag"]),
+        (B, "Кот сидит на ___ стуле в гостиной.", "чей-то", "чьём-то",
+         ["чьём-нибудь", "чьем-то", "чей-то"],
+         "A specific unknown owner. на + prepositional, стул is masculine → на чьём-то стуле. (Step 5)",
+         "The cat is sitting on somebody’s chair in the living room.",
+         ["стул: chair", "гостиная: living room"]),
+        # adverbs
+        (B, "Документы лежат ___ в шкафу, я сейчас найду.", "где-то", "где-то",
+         ["где-нибудь", "кое-где", "куда-то"],
+         "Statement + location (где?, not куда?): a specific unknown place. (Steps 6 and 8)",
+         "The documents are lying somewhere in the wardrobe; I’ll find them in a moment.",
+         ["шкаф: wardrobe"]),
+        (B, "Ты ___ заезжал к родителям в этом году?", "куда-нибудь", "куда-нибудь",
+         ["куда-то", "кое-куда", "где-нибудь"],
+         "Question + motion (куда?, not где?). заезжать куда? (Steps 3, 6 and 8)",
+         "Did you drop in on your parents anywhere this year? / Did you go by your parents’ at all this year?",
+         ["заезжать: to drop in"]),
+        (B, "Этот трактор приехал ___, не из нашего села.", "откуда-то", "откуда-то",
+         ["откуда-нибудь", "кое-откуда", "куда-то"],
+         "Statement: a specific unknown source. откуда-то, not куда-то. (Step 6)",
+         "This tractor arrived from somewhere, not from our village.",
+         ["село: village"]),
+        # кое- and traps
+        (B, "Я хочу тебе ___ показать — сюрприз.", "кое-что", "кое-что",
+         ["что-то", "что-нибудь", "ничего"],
+         "кое- = I know what, but I’m not saying (here: a surprise). Not что-то (unknown) and not что-нибудь (anything). (Steps 1 and 7)",
+         "I want to show you a certain something — a surprise.",
+         ["сюрприз: surprise"]),
+        (B, "По дороге в Минск мы заедем ___ — ты знаешь куда.", "кое-куда", "кое-куда",
+         ["куда-то", "куда-нибудь", "никуда"],
+         "A known-but-unstated destination: кое-куда, not куда-то. (Steps 6 and 7)",
+         "On the way to Minsk we’ll drop in somewhere — you know where.",
+         []),
+        (B, "Она узнала эту новость ___.", "кое-кто", "кое у кого",
+         ["у кого-то", "у кого-нибудь", "у кое-кого"],
+         "A known-but-unstated source, plus a preposition: the preposition splits кое-. Never *у кое-кого. узнать у кого? (Steps 7 and 8)",
+         "She found out this news from a certain person. (I know who.)",
+         ["узнать: to find out"]),
+        (B, "После созвона они ещё спорили ___.", "кое-что", "кое о чём",
+         ["о чём-то", "о чём-нибудь", "о кое-чём"],
+         "A known-but-unstated topic. о + prepositional splits кое-: кое о чём, not *о кое-чём. (Steps 7 and 8)",
+         "After the call they were still arguing about a certain thing.",
+         ["созвон: a call", "спорить: to argue"]),
+        (B, "Соседка ___ не открывает дверь уже два дня.", "почему-то", "почему-то",
+         ["почему-нибудь", "зачем-то", "как-то"],
+         "почему-то is the everyday “for some reason.” почему-нибудь is rare. (Steps 6 and 8)",
+         "For some reason the neighbour hasn’t opened the door for two days.",
+         ["соседка: neighbour (f.)"]),
+        (B, "Он починил забор ___ , и на следующий день тот снова упал.", "кое-как", "кое-как",
+         ["как-то", "как-нибудь", "кое-что"],
+         "кое-как is an idiom: sloppily, in a slapdash way — not “in a certain way I won’t describe.” (Step 8)",
+         "He mended the fence sloppily, and the next day it fell down again.",
+         ["починить: to mend", "забор: fence"]),
+        (B, "___ не пришёл на созвон вчера.", "никто", "Никто",
+         ["Кто-нибудь", "Кто-то", "Кое-кто"],
+         "After negation use the ни- series: никто не пришёл. Never *не кто-нибудь. (Steps 1 and 8)",
+         "Nobody came to the call yesterday.",
+         ["созвон: a call"]),
+        (B, "Давай сделаем презентацию ___ на следующей неделе, не сегодня.", "как-нибудь", "как-нибудь",
+         ["как-то", "кое-как", "когда-нибудь"],
+         "как-нибудь here is “sometime / in some way, later.” кое-как would mean “sloppily.” как-то would be “somehow / once.” (Steps 6 and 8)",
+         "Let’s do the presentation sometime next week, not today.",
+         ["презентация: presentation"]),
+    ]
+    for level, s, base, a, d, ex, tr, gl in rows:
+        add(level, C, SUB, s, base, a, d, ex, tr, gl)
+    assert len(rows) >= 28, len(rows)
+
+    # ---- какой review (existing какой subs only; do not regenerate kakoy_exercises.py) ----
+    Fk = {"m":{"N":"какой","A":"какой","AA":"какого","G":"какого","D":"какому","I":"каким","P":"каком"},
+          "n":{"N":"какое","A":"какое","G":"какого","D":"какому","I":"каким","P":"каком"},
+          "f":{"N":"какая","A":"какую","AA":"какую","G":"какой","D":"какой","I":"какой","P":"какой"},
+          "p":{"N":"какие","A":"какие","AA":"каких","G":"каких","D":"каким","I":"какими","P":"каких"}}
+    SUBk = {"N":"nominative: какой / какая / какое / какие",
+            "A":"accusative (things): какой / какую / какое / какие",
+            "AA":"accusative (people, animals): какого / какую / каких",
+            "P":"prepositional (в / на / о): каком / какой / каких",
+            "G":"genitive (из / у / для / без): какого / какой / каких",
+            "D":"dative (к / по): какому / какой / каким",
+            "I":"instrumental (с / чем?): каким / какой / какими"}
+    LVk = {"N":A,"A":A,"P":A,"AA":B,"G":B,"D":B,"I":B}
+    ORDERk = ["m","f","n","p"]; CASESk = ["N","A","G","D","I","P"]
+    def kdist(g_, c_, a_):
+        cc = "A" if c_ == "AA" else c_
+        same_case = [Fk[x].get(c_, Fk[x][cc]) for x in ORDERk if x != g_]
+        same_gen = [Fk[g_][k] for k in CASESk if k != cc]
+        out = []
+        for pair in zip(same_case + [None]*6, same_gen):
+            for o in pair:
+                if o and o != a_ and o not in out:
+                    out.append(o)
+        return out[:3]
+    rows_k = [
+        ("m","G","Из ___ магазина ты вышел?","Which shop did you come out of?","Из takes the genitive. Магазин is masculine → из какого магазина.",[]),
+        ("f","G","Без ___ сумки она не выходит из дома?","Without which bag does she not leave the house?","Без takes the genitive. Сумка is feminine → без какой сумки.",["сумка: bag"]),
+        ("n","D","К ___ озеру вы едете?","Which lake are you going to?","К takes the dative. Озеро is neuter → к какому озеру.",["озеро: lake"]),
+        ("m","P","На ___ стуле сидит кот?","Which chair is the cat sitting on?","Где? на + prepositional. Стул is masculine → на каком стуле.",[]),
+        ("m","P","О ___ фильме вы говорите?","Which film are you talking about?","О takes the prepositional. Фильм is masculine → о каком фильме.",[]),
+        ("f","I","С ___ подругой она живёт в Минске?","Which (female) friend does she live with in Minsk?","С takes the instrumental. Подруга is feminine → с какой подругой.",[]),
+        ("n","A","___ молоко ты купил?","Which milk did you buy?","Молоко is neuter inanimate accusative (= nominative) → какое молоко.",[]),
+        ("p","G","Для ___ гостей вы накрыли стол?","For which guests did you set the table?","Для takes the genitive. Гости is plural (animate, but genitive is каких either way) → для каких гостей.",["накрыть стол: to set the table"]),
+        ("p","I","Между ___ домами находится сад?","Between which houses is the garden?","Между takes the instrumental. Дома is plural → между какими домами.",[]),
+        ("p","D","По ___ улицам вы гуляли вчера?","Along which streets did you walk yesterday?","По takes the dative. Улицы is plural → по каким улицам.",["гулять: to walk, to stroll"]),
+    ]
+    for g_, c_, s, tr, ex, gl in rows_k:
+        a_ = Fk[g_][c_]
+        add(LVk[c_], "kakoy", SUBk[c_], s, "какой", a_, kdist(g_, c_, a_), ex, tr, gl)
 
 
 def _poss_forms(stem):
