@@ -2278,6 +2278,7 @@ def build():
     build_l8_bank()
     build_kotoryy_bank()
     build_indef_bank()
+    build_set6_bank()
 
 
 def build_l9_bank():
@@ -2363,7 +2364,7 @@ def build_l9_bank():
         ("У дочери цвет ___ как у мамы.", "глаз", "глаз", ["глазов", "глаза", "глазу"], "Цвет (the colour of) + genitive plural. Глаз → глаз (zero ending).", "My daughter's eye colour is like her mother's."),
         ("Я уже десять ___ говорил ему про забор.", "раз", "раз", ["разов", "раза", "разы"], "After 10: genitive plural. Раз → раз (no ending).", "I've told him about the fence ten times already."),
         ("В нашем приходе двадцать ___.", "семья", "семей", ["семьёв", "семьи", "семью"], "After 20: genitive plural. Семья → семей.", "There are twenty families in our parish.", ),
-        ("На созвоне было двенадцать ___.", "человек", "человек", ["людей", "человеков", "люди"], "After a number, человек stays человек: двенадцать человек. После много → людей.", "There were twelve people on the call."),
+        ("На созвоне было двенадцать ___.", "человек", "человек", ["людей", "человеков", "люди"], "After a number, человек stays человек: двенадцать человек. After много / мало: usually людей. After сколько / несколько: both are correct, человек when counting.", "There were twelve people on the call."),
         ("На площади в Джексоне было много ___.", "люди", "людей", ["люди", "людям", "человеков"], "Много + genitive plural: людей. After a number it would be человек.", "There were a lot of people on the square in Jackson."),
         ("Сколько ___ ты работаешь программистом?", "год", "лет", ["годов", "года", "годы"], "Сколько + genitive plural, and for год that's лет. Годов is only for decades.", "How many years have you worked as a programmer?"),
         ("На кухне не хватает ___ для гостей.", "стул", "стульев", ["стулов", "стулья", "стула"], "Не хватает + genitive plural. Стул → стулья → стульев.", "There aren't enough chairs in the kitchen for the guests."),
@@ -6537,5 +6538,55 @@ def main():
             print("  %s: %d -> %d%s" % (sub, b, a, flag))
 
 
+def build_set6_bank():
+    """Tutor notes set 6 top-up: в/на in time expressions, the ни- split (ни о чём),
+    сколько человек, and the genitive wish Хорошего вечера.
+    Append-only: called last from build(), so ids start at 2027. All items go into existing pools.
+    """
+    A, B = "A1-A2", "B1-C1"
+    VN = "в или на?"
+    IND = "indefinite pronouns: -то / -нибудь / кое-"
+    GP = "genitive plural"
+    GEN = "genitive"
+    YW = "Year and month take в + prepositional; week takes на + prepositional: "
+    NI = "A preposition sits in the middle of a ни- pronoun, just like кое-: "
+    CH = " After a number: человек. After много / мало: usually людей."
+    rows = [
+        # --- в / на with time expressions (5) ---
+        (A, "home", VN, "Мы ездили в Беларусь ___ прошлом году.", "в / на", "в", ["на", "за", "к"],
+         YW + "в прошлом году.", "We went to Belarus last year.", []),
+        (A, "home", VN, "___ следующем месяце приедут мои родственники.", "в / на", "В", ["На", "За", "К"],
+         YW + "в следующем месяце.", "My relatives will come next month.", []),
+        (A, "home", VN, "___ этой неделе мы много готовим к Рождеству.", "в / на", "На", ["В", "За", "К"],
+         YW + "на этой неделе.", "This week we are doing a lot of cooking for Christmas.", ["готовить: to cook"]),
+        (A, "home", VN, "___ следующей неделе у нас будет встреча.", "в / на", "На", ["В", "За", "О"],
+         YW + "на следующей неделе. Compare в следующем месяце (month → в).", "Next week we will have a meeting.", []),
+        (A, "home", VN, "___ декабре все родственники приедут домой.", "в / на", "В", ["На", "За", "По"],
+         "Months take в + prepositional: в декабре.", "In December all the relatives will come home.", ["родственники: relatives"]),
+        # --- ни- split (3) ---
+        (B, "cases", IND, "— О чём ты думаешь? — ___.", "ничто", "Ни о чём", ["О ничём", "Ничего", "Ни о ком"],
+         NI + "ни о чём, not *о ничём.", "“What are you thinking about?” “Nothing.”", []),
+        (B, "cases", IND, "Я ___ не говорил об этом, это секрет.", "никто", "ни с кем", ["с никем", "никому", "никого"],
+         NI + "говорить с кем? → ни с кем, not *с никем. не stays before the verb.", "I haven't talked about this with anyone; it's a secret.", []),
+        (B, "cases", IND, "У меня ___ нет новостей.", "никто", "ни от кого", ["от никого", "никто", "никому"],
+         NI + "новости от кого? → ни от кого, not *от никого.", "I have no news from anyone.", []),
+        # --- сколько человек (2) ---
+        (B, "cases", GP, "— Сколько ___ будет на Рождество? — Тридцать человек.", "человек", "человек", ["людей", "человеков", "люди"],
+         "After сколько both человек and людей are correct; when you are counting people, человек is the usual choice: Сколько человек будет? — Тридцать человек." + CH,
+         "“How many people will there be at Christmas?” “Thirty people.”", ["Рождество: Christmas"], {"alt": ["людей"]}),
+        (B, "cases", GP, "На Рождество у нас будет тридцать ___.", "человек", "человек", ["людей", "человеков", "люди"],
+         "After a number, человек stays человек: тридцать человек. After много / мало: usually людей. After сколько / несколько: both.",
+         "There will be thirty people at our Christmas.", []),
+        # --- genitive wish (1) ---
+        (B, "cases", GEN, "— ___ вечера! — И тебе!", "хороший", "Хорошего", ["Хороший", "Хорошем", "Хорошую"],
+         "Wishes are in the genitive, short for Желаю хорошего вечера (желать + genitive): Хорошего вечера! — И тебе! Like Удачи! and Счастливого пути!",
+         "“Have a good evening!” “Same to you!”", []),
+    ]
+    for r in rows:
+        lv, cat, sub, snt, base, a, d, ex, tr, gl = r[:10]
+        add(lv, cat, sub, snt, base, a, d, ex, tr, gl, alt=(r[10].get("alt") if len(r) > 10 else None))
+
+
 if __name__ == "__main__":
     main()
+

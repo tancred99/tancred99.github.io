@@ -58,14 +58,16 @@ def bare_form(a):
     return a
 
 
+NEG_PRON = {"ничто": "что", "никто": "кто"}
+
 def strip_indef(a):
-    """Bare pronoun/adverb inside -то / -нибудь / -либо / кое- forms, including mid-preposition кое с кем."""
+    """Bare pronoun/adverb inside -то / -нибудь / -либо / кое- forms, including mid-preposition кое с кем and ни о чём."""
     if not a:
         return a
     s = a.strip()
     n = norm(s)
-    # кое с кем, кое о чём, кое у кого, кое от кого
-    if n.startswith("кое "):
+    # кое с кем, кое о чём, кое у кого, кое от кого; same split for ни-: ни о чём, ни с кем
+    if n.startswith("кое ") or n.startswith("ни "):
         return s.split()[-1]
     # кое-что, кое-кто, кое-как, кое-куда, кое-какой
     low = s.lower()
@@ -199,6 +201,8 @@ for e in EX:
     # кое с кем is mid-preposition кое- + кем
     for t in list(toks):
         forms |= lemma_forms(strip_indef(t))
+        if norm(t) in NEG_PRON:
+            forms |= lemma_forms(NEG_PRON[norm(t)])
         forms.add(norm(strip_indef(t)))
     candidates = {norm(a), norm(bare_form(a)), norm(strip_indef(a))}
     if candidates & forms:

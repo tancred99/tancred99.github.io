@@ -786,6 +786,22 @@
   "mass": true
  },
  {
+  "ru": "баранина",
+  "en": "lamb (meat)",
+  "theme": "At the restaurant",
+  "pos": "noun",
+  "g": "f",
+  "kind": "food",
+  "mass": true
+ },
+ {
+  "ru": "грузинский",
+  "en": "Georgian (from Georgia)",
+  "theme": "At the restaurant",
+  "pos": "adj",
+  "note": "грузинское вино = Georgian wine; 3 бутылки грузинского вина = 3 bottles of Georgian wine."
+ },
+ {
   "ru": "стакан",
   "en": "glass",
   "theme": "At the restaurant",
@@ -1675,6 +1691,21 @@
   "theme": "Travel",
   "pos": "noun",
   "g": "m",
+  "kind": "place",
+  "pp": "в",
+  "mass": true,
+  "noArt": true,
+  "skip": [
+   "dat",
+   "ins"
+  ]
+ },
+ {
+  "ru": "Варшава",
+  "en": "Warsaw",
+  "theme": "Travel",
+  "pos": "noun",
+  "g": "f",
   "kind": "place",
   "pp": "в",
   "mass": true,
@@ -4832,6 +4863,25 @@
   }
  },
  {
+  "ru": "родственники",
+  "en": "relatives",
+  "theme": "Family",
+  "pos": "noun",
+  "g": "pl",
+  "kind": "person",
+  "anim": true,
+  "enp": "relatives",
+  "note": "Usually plural: Все родственники приедут домой на Рождество.",
+  "forms": {
+   "gen": "родственников",
+   "dat": "родственникам",
+   "acc": "родственников",
+   "ins": "родственниками",
+   "prep": "родственниках",
+   "gpl": "родственников"
+  }
+ },
+ {
   "ru": "человек",
   "en": "person, human",
   "theme": "Family",
@@ -4840,7 +4890,7 @@
   "kind": "person",
   "anim": true,
   "enp": "people",
-  "note": "Irregular: человек → люди. After 5+ use человек (пять человек); after много use людей.",
+  "note": "Irregular: человек → люди. After numbers use человек (пять человек, тридцать человек); after много / мало usually людей; after сколько / несколько both, человек when counting: Сколько человек будет? — Тридцать человек.",
   "forms": {
    "npl": "люди",
    "gpl": "людей",
@@ -5387,6 +5437,82 @@
   "pos": "phrase"
  },
  {
+  "ru": "парк",
+  "en": "park",
+  "theme": "In town and daily life",
+  "pos": "noun",
+  "g": "m",
+  "kind": "place",
+  "pp": "в"
+ },
+ {
+  "ru": "декабрь",
+  "en": "December",
+  "theme": "In town and daily life",
+  "pos": "noun",
+  "g": "m",
+  "kind": "time",
+  "mass": true,
+  "noArt": true,
+  "es": true,
+  "note": "Months take в + prepositional: в декабре (in December)."
+ },
+ {
+  "ru": "готовить",
+  "en": "to cook, prepare (impf.)",
+  "theme": "In town and daily life",
+  "pos": "verb",
+  "asp": "impf",
+  "note": "готовлю, готовишь (в → вл in the я-form). Pf.: приготовить. «Много готовить» = to do a lot of cooking.",
+  "conj": {
+   "1s": "готовлю",
+   "2s": "готовишь",
+   "3s": "готовит",
+   "1p": "готовим",
+   "2p": "готовите",
+   "3p": "готовят"
+  },
+  "frames": {
+   "1s": "Я {} баранину."
+  }
+ },
+ {
+  "ru": "приехать",
+  "en": "to arrive, come (by vehicle) (pf.)",
+  "theme": "In town and daily life",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Future: приеду, приедут. Past: приехал, приехала, приехали. Impf.: приезжать. «Моя дочь приехала.» «Все приедут домой.»",
+  "conj": {
+   "1s": "приеду",
+   "2s": "приедешь",
+   "3s": "приедет",
+   "1p": "приедем",
+   "2p": "приедете",
+   "3p": "приедут"
+  }
+ },
+ {
+  "ru": "Пока не знаю.",
+  "en": "I don’t know yet.",
+  "theme": "In town and daily life",
+  "pos": "phrase"
+ },
+ {
+  "ru": "Хорошего вечера!",
+  "en": "Have a good evening!",
+  "theme": "In town and daily life",
+  "pos": "phrase",
+  "note": "A wish in the genitive, short for Желаю хорошего вечера (желать + genitive), like Удачи! and Счастливого пути!"
+ },
+ {
+  "ru": "И тебе того же!",
+  "en": "Same to you!",
+  "theme": "In town and daily life",
+  "pos": "phrase",
+  "note": "The reply to a wish such as Хорошего вечера! Short form: И тебе! Polite: И вам того же!"
+ },
+ {
   "ru": "фильм",
   "en": "film, movie",
   "theme": "Films, music and food",
@@ -5503,5 +5629,15 @@
   "g": "m",
   "kind": "person",
   "anim": true
+ },
+ {
+  "ru": "кино",
+  "en": "cinema; movies",
+  "theme": "Films, music and food",
+  "pos": "noun",
+  "g": "n",
+  "kind": "thing",
+  "indecl": true,
+  "note": "Indeclinable: смотреть кино, российское кино. Фильм «Брат» — российское кино."
  }
 ]

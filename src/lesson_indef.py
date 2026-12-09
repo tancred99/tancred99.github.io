@@ -158,6 +158,8 @@ def build(t, ru, exl):
          ru("почему-нибудь") + " and " + ru("зачем-нибудь") + " are rare. Prefer " + ru("почему-то") + " / " + ru("зачем-то") + "."],
         ["Writing " + ru("*с кое-кем") + ", " + ru("*у кое-кого"), ru("кое с кем") + ", " + ru("кое у кого") + ", " + ru("кое о чём"),
          "The preposition splits " + ru("кое-") + " and the pronoun. The pronoun still declines."],
+        ["The " + ru("ни-") + " series splits the same way", ru("О чём ты думаешь? — Ни о чём.") + " · " + ru("Я ни с кем не говорил.") + " · " + ru("ни у кого"),
+         "Just like " + ru("кое-") + ", a preposition sits <b>in the middle</b> of a " + ru("ни-") + " pronoun: " + ru("ни о чём, ни с кем, ни у кого, ни о ком") + ". Not *" + ru("о ничём") + " or *" + ru("с никем") + ". When there is a verb, " + ru("не") + " still goes before it."],
         [ru("где-то") + " vs " + ru("куда-то"), ru("лежит где-то") + " · " + ru("едем куда-то"),
          ru("где") + " is location; " + ru("куда") + " is destination; " + ru("откуда") + " is source. The verb tells you which row to use."],
       ]))

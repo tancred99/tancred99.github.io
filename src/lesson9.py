@@ -80,7 +80,7 @@ def build(t, ru, exl):
     S.append({"h": "Step 5 · Exceptions to watch", "open": False, "html":
       "<p>These are the words that trip up even advanced learners, because the “regular” form you'd build from Steps 2–3 is wrong. Russians notice them instantly. If you build a genitive plural for one of these and it <b>looks regular</b>, stop and check this list.</p>"
       + rv(t(["Word", "Genitive plural", "The trap"], [
-        [ru("человек") + " person", ru("людей") + " · but " + ru("пять человек"), "after <b>numbers</b>: " + ru("человек") + " (" + ru("пять человек, двадцать человек") + "); after " + ru("много / мало / сколько") + ": " + ru("людей") + ". Never " + ru("“человеков”") + "."],
+        [ru("человек") + " person", ru("людей") + " · but " + ru("пять человек"), "after <b>numbers</b>: " + ru("человек") + " (" + ru("пять человек, двадцать человек, тридцать человек") + "); after " + ru("много / мало") + ": usually " + ru("людей") + " (" + ru("много людей") + "); after " + ru("сколько / несколько") + ": <b>both</b> are correct, and " + ru("человек") + " is the usual choice when you are counting: " + ru("Сколько человек будет? — Тридцать человек.") + " Never " + ru("“человеков”") + "."],
         [ru("год") + " year", ru("лет"), ru("пять лет") + ", " + ru("сорок лет") + ", " + ru("много лет") + ". " + ru("годов") + " is only for decades (" + ru("девяностых годов") + ")."],
         [ru("ребёнок") + " child", ru("детей"), "from " + ru("дети") + ": " + ru("трое детей") + ", " + ru("много детей")],
         [ru("деньги") + " money", ru("денег"), "plural only, with a fleeting " + ru("е") + ": " + ru("нет денег") + ", not " + ru("“деньгов”")],
@@ -200,7 +200,7 @@ def build(t, ru, exl):
 
      # Part B · exceptions
      it("B", PB, "gpl_num", "На онлайн-конференции было сто ___.", "человек", "человек", ["людей", "человеков", "люди"],
-        "After a number, человек stays человек: сто человек. Людей is for много / мало / сколько. (Step 5)",
+        "After a number, человек stays человек: сто человек. After много / мало: usually людей. After сколько / несколько: both, человек when counting. (Step 5)",
         "There were a hundred people at the online conference.", ["онлайн-конференция: online conference"]),
      it("B", PB, "gpl", "В храме на Пасху было много ___.", "человек", "людей", ["человек", "человеков", "люди"],
         "After много use людей (from люди). Пять человек, but много людей. (Step 5)",

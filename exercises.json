@@ -2170,7 +2170,7 @@
    "человеков",
    "людях"
   ],
-  "ex": "After много/мало/несколько the genitive plural of человек is людей. The form человек is used only after numerals and сколько: пять человек.",
+  "ex": "After много/мало the genitive plural of человек is usually людей. After a number: человек (пять человек). After сколько/несколько both are correct, and человек is the usual choice when counting: Сколько человек будет? — Тридцать человек.",
   "translation": "There were a lot of people at the conference.",
   "glosses": []
  },
@@ -35929,7 +35929,7 @@
    "человеков",
    "люди"
   ],
-  "ex": "After a number, человек stays человек: двенадцать человек. После много → людей.",
+  "ex": "After a number, человек stays человек: двенадцать человек. After много / мало: usually людей. After сколько / несколько: both are correct, человек when counting.",
   "translation": "There were twelve people on the call.",
   "glosses": [
    "созвон: (video) call"
@@ -39585,5 +39585,222 @@
   ],
   "src": "bank",
   "id": 2026
+ },
+ {
+  "level": "A1-A2",
+  "cat": "home",
+  "sub": "в или на?",
+  "s": "Мы ездили в Беларусь ___ прошлом году.",
+  "base": "в / на",
+  "a": "в",
+  "alt": [],
+  "d": [
+   "на",
+   "за",
+   "к"
+  ],
+  "ex": "Year and month take в + prepositional; week takes на + prepositional: в прошлом году.",
+  "translation": "We went to Belarus last year.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2027
+ },
+ {
+  "level": "A1-A2",
+  "cat": "home",
+  "sub": "в или на?",
+  "s": "___ следующем месяце приедут мои родственники.",
+  "base": "в / на",
+  "a": "В",
+  "alt": [],
+  "d": [
+   "На",
+   "За",
+   "К"
+  ],
+  "ex": "Year and month take в + prepositional; week takes на + prepositional: в следующем месяце.",
+  "translation": "My relatives will come next month.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2028
+ },
+ {
+  "level": "A1-A2",
+  "cat": "home",
+  "sub": "в или на?",
+  "s": "___ этой неделе мы много готовим к Рождеству.",
+  "base": "в / на",
+  "a": "На",
+  "alt": [],
+  "d": [
+   "В",
+   "За",
+   "К"
+  ],
+  "ex": "Year and month take в + prepositional; week takes на + prepositional: на этой неделе.",
+  "translation": "This week we are doing a lot of cooking for Christmas.",
+  "glosses": [
+   "готовить: to cook"
+  ],
+  "src": "bank",
+  "id": 2029
+ },
+ {
+  "level": "A1-A2",
+  "cat": "home",
+  "sub": "в или на?",
+  "s": "___ следующей неделе у нас будет встреча.",
+  "base": "в / на",
+  "a": "На",
+  "alt": [],
+  "d": [
+   "В",
+   "За",
+   "О"
+  ],
+  "ex": "Year and month take в + prepositional; week takes на + prepositional: на следующей неделе. Compare в следующем месяце (month → в).",
+  "translation": "Next week we will have a meeting.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2030
+ },
+ {
+  "level": "A1-A2",
+  "cat": "home",
+  "sub": "в или на?",
+  "s": "___ декабре все родственники приедут домой.",
+  "base": "в / на",
+  "a": "В",
+  "alt": [],
+  "d": [
+   "На",
+   "За",
+   "По"
+  ],
+  "ex": "Months take в + prepositional: в декабре.",
+  "translation": "In December all the relatives will come home.",
+  "glosses": [
+   "родственники: relatives"
+  ],
+  "src": "bank",
+  "id": 2031
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "— О чём ты думаешь? — ___.",
+  "base": "ничто",
+  "a": "Ни о чём",
+  "alt": [],
+  "d": [
+   "О ничём",
+   "Ничего",
+   "Ни о ком"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun, just like кое-: ни о чём, not *о ничём.",
+  "translation": "“What are you thinking about?” “Nothing.”",
+  "glosses": [],
+  "src": "bank",
+  "id": 2032
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "Я ___ не говорил об этом, это секрет.",
+  "base": "никто",
+  "a": "ни с кем",
+  "alt": [],
+  "d": [
+   "с никем",
+   "никому",
+   "никого"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun, just like кое-: говорить с кем? → ни с кем, not *с никем. не stays before the verb.",
+  "translation": "I haven't talked about this with anyone; it's a secret.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2033
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "indefinite pronouns: -то / -нибудь / кое-",
+  "s": "У меня ___ нет новостей.",
+  "base": "никто",
+  "a": "ни от кого",
+  "alt": [],
+  "d": [
+   "от никого",
+   "никто",
+   "никому"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun, just like кое-: новости от кого? → ни от кого, not *от никого.",
+  "translation": "I have no news from anyone.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2034
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "genitive plural",
+  "s": "— Сколько ___ будет на Рождество? — Тридцать человек.",
+  "base": "человек",
+  "a": "человек",
+  "alt": [
+   "людей"
+  ],
+  "d": [
+   "людей",
+   "человеков",
+   "люди"
+  ],
+  "ex": "After сколько both человек and людей are correct; when you are counting people, человек is the usual choice: Сколько человек будет? — Тридцать человек. After a number: человек. After много / мало: usually людей.",
+  "translation": "“How many people will there be at Christmas?” “Thirty people.”",
+  "glosses": [
+   "Рождество: Christmas"
+  ],
+  "src": "bank",
+  "id": 2035
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "genitive plural",
+  "s": "На Рождество у нас будет тридцать ___.",
+  "base": "человек",
+  "a": "человек",
+  "alt": [],
+  "d": [
+   "людей",
+   "человеков",
+   "люди"
+  ],
+  "ex": "After a number, человек stays человек: тридцать человек. After много / мало: usually людей. After сколько / несколько: both.",
+  "translation": "There will be thirty people at our Christmas.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2036
+ },
+ {
+  "level": "B1-C1",
+  "cat": "cases",
+  "sub": "genitive",
+  "s": "— ___ вечера! — И тебе!",
+  "base": "хороший",
+  "a": "Хорошего",
+  "alt": [],
+  "d": [
+   "Хороший",
+   "Хорошем",
+   "Хорошую"
+  ],
+  "ex": "Wishes are in the genitive, short for Желаю хорошего вечера (желать + genitive): Хорошего вечера! — И тебе! Like Удачи! and Счастливого пути!",
+  "translation": "“Have a good evening!” “Same to you!”",
+  "glosses": [],
+  "src": "bank",
+  "id": 2037
  }
 ]

@@ -698,7 +698,18 @@ SECTIONS5 = [
   ])
   + exl([("Раньше у деда были свиньи.", "Grandpa used to have pigs."),
          ("В прошлом году мы ездили в Беларусь.", "Last year we went to Belarus."),
-         ("Позавчера я косил траву.", "The day before yesterday I mowed the grass.")])},
+         ("Позавчера я косил траву.", "The day before yesterday I mowed the grass.")])
+  + '<p><b>' + ru("в") + ' or ' + ru("на") + ' for time?</b> A <b>year</b> or a <b>month</b> takes <b>' + ru("в") + '</b> + the prepositional case; a <b>week</b> takes <b>' + ru("на") + '</b> + the prepositional case.</p>'
+  + t(["", "last", "this", "next"], [
+    ["year · " + ru("в"), ru("в прошлом году"), ru("в этом году"), ru("в следующем году")],
+    ["month · " + ru("в"), ru("в прошлом месяце"), ru("в этом месяце"), ru("в следующем месяце")],
+    ["week · " + ru("на"), ru("на прошлой неделе"), ru("на этой неделе"), ru("на следующей неделе")],
+  ])
+  + "<p>The names of the months also take " + ru("в") + " + prepositional: " + ru("в декабре") + " (in December), " + ru("в январе") + " (in January). " + ru("год") + " has the special form " + ru("году") + " here, not " + ru("“годе”") + ".</p>"
+  + exl([("Я был в Варшаве в прошлом году.", "I was in Warsaw last year."),
+         ("На следующей неделе у нас Рождество.", "Next week is our Christmas."),
+         ("Все родственники приедут в декабре.", "All the relatives will come in December.")])
+  + '<p class="tip"><b>A wish in the genitive:</b> ' + ru("Хорошего вечера!") + " — Have a good evening! The reply is " + ru("И тебе!") + " (to someone you say " + ru("ты") + " to) or " + ru("И вам!") + " (polite). Like " + ru("Удачи!") + " and " + ru("Счастливого пути!") + ", it is short for " + ru("Желаю хорошего вечера") + ", and " + ru("желать") + " takes the genitive, so the genitive stays when the verb is dropped.</p>"},
  {"h": "Summary", "open": False, "html":
   '<ul class="sum">'
   + "<li>Past = infinitive minus " + ru("-ть") + " + " + ru("-л / -ла / -ло / -ли") + ". One past tense for worked / was working / used to work.</li>"
