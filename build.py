@@ -18,3 +18,19 @@ s=s.replace('/*__FBCONFIG__*/',safe(open('src/firebase-config.js').read()))
 s=s.replace('/*__CLOUD__*/',safe(open('src/cloud.js').read()))
 open('index.html','w').write(s)
 print('ok',len(d),'exercises',len(v),'words',sum(len(x['exercises']) for x in les['lessons'].values()),'lesson items',len(s)//1024,'KB')
+
+# ---------- Language Islands page ----------
+import re, sys
+sys.path.insert(0,'src')
+import islands_data
+tpl=open('template.html').read()
+css=re.search(r'<style>\s*(.*?)</style>',tpl,re.S).group(1)
+h=open('islands_template.html').read()
+h=h.replace('/*__CSS__*/',css)
+h=h.replace('/*__ISLANDS__*/',safe(json.dumps(islands_data.as_json(),ensure_ascii=False)))
+h=h.replace('/*__STRESS__*/',safe(open('src/stress.json').read()))
+h=h.replace('/*__SPEECH__*/',safe(open('src/speech.js').read()))
+h=h.replace('/*__IAPP__*/',safe(open('src/islands.js').read()))
+assert '/*__' not in h
+open('islands.html','w').write(h)
+print('islands',len(islands_data.ISLANDS),'islands',len(islands_data.flat()),'phrases',len(h)//1024,'KB')

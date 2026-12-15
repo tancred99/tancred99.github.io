@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)">
+<title>Языковые островки · Language Islands</title>
+<style>
+/*__CSS__*/
+/* ---------- Language Islands ---------- */
+.back{display:inline-flex;align-items:center;min-height:40px;color:var(--accent);text-decoration:none;font-size:15px}
+.ipick{margin:4px 0 2px}
+.iprog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.iprog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.iprogt{font-size:13px;color:var(--muted)}
+.ru-big{font-size:24px;line-height:1.45;font-family:"PT Serif","Noto Serif",Georgia,"Times New Roman",serif;margin:4px 0 8px}
+.en-big{font-size:21px;line-height:1.4;margin:4px 0 12px}
+.en-sub{color:var(--muted);font-size:16px;margin:0 0 10px}
+.note{font-size:14px;color:var(--muted);background:var(--bg);border-radius:10px;padding:8px 10px;margin:8px 0}
+.plays{display:flex;gap:8px;margin:10px 0}
+.plays .btn{margin-top:0;flex:1}
+.plays .btn.quiet{font-weight:600}
+.pcount{font-size:13px;color:var(--muted);margin:2px 0 4px}
+.rcrow{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.rcrow input{flex:1;min-width:0}
+.mic{font:inherit;font-size:22px;min-width:56px;min-height:56px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--accent);cursor:pointer}
+.mic.on{background:var(--bad-soft);border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.diff{font-size:18px;line-height:1.7;margin:4px 0;font-family:"PT Serif","Noto Serif",Georgia,serif}
+.diff .w{padding:1px 3px;border-radius:4px;margin-right:2px}
+.diff .w.ok{color:var(--ok)}
+.diff .w.bad{background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.diff .w.miss{background:var(--ok-soft);color:var(--ok);font-weight:700;text-decoration:underline}
+.dlbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+.grades{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.grades .btn{margin-top:0;font-size:16px;padding:0 6px;line-height:1.15}
+.grades .btn small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.grades .btn:not(.sugg){background:transparent;color:var(--accent);border:1.5px solid var(--line);font-weight:500}
+.grades .btn.again.sugg{background:var(--bad)}
+.heard{font-size:14px;color:var(--muted);margin:6px 0 0}
+.done h2{margin:4px 0 6px;font-size:22px}
+.ilist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.irow{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
+.irow span:last-child{color:var(--muted);white-space:nowrap}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:15px;padding:8px 0;min-height:40px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="toast" class="toast hidden" role="status"></div>
+<div class="wrap">
+<header>
+  <a class="back" href="index.html" id="backLink">← Back to drills</a>
+  <h1>Языковые островки · Language Islands</h1>
+  <p>Ready-made phrases you can say on the spot. Each day: 10 phrases. Listen and shadow, then say them from memory. Reviews come back on a spaced schedule.</p>
+</header>
+<div class="stats">
+  <div class="stat"><b id="iDue">0</b><span>Due today</span></div>
+  <div class="stat"><b id="iLearned">0</b><span>Learned</span></div>
+  <div class="stat"><b id="iNew">0</b><span>New left</span></div>
+  <div class="stat"><b id="iStreak">0</b><span>Day streak</span></div>
+</div>
+<div class="row ipick"><select id="islandSel" aria-label="Island for new phrases"></select></div>
+<div class="iprog" aria-hidden="true"><i id="iBar"></i></div>
+<div class="iprogt" id="iProg"></div>
+<div class="card" id="card"></div>
+<div class="spacer"></div>
+<details>
+  <summary>How it works</summary>
+  <p><b>Listen &amp; shadow:</b> play the phrase (Normal or Slow) as many times as you like and say it out loud along with the voice. Then tap <i>I repeated it</i>.</p>
+  <p><b>Recall:</b> you see only the English. Type the Russian (or tap 🎤 and say it). Capital letters, punctuation, extra spaces and ё/е don't count against you. Wrong or missing words are highlighted.</p>
+  <p><b>Again / Good / Easy:</b> Again brings the phrase back tomorrow and once more today; Good and Easy push it further out (1, 2, 4, 7, 15, 30, 60 days).</p>
+  <p>Each day's 10 are reviews that are due first, then new phrases. The island picker chooses where new phrases come from. Progress is saved in this browser.</p>
+  <p>Tap any Russian word to hear it; long-press for slow.</p>
+  <button class="btn quiet" id="resetI" type="button">Reset Islands progress</button>
+</details>
+</div>
+<script id="islandsData" type="application/json">/*__ISLANDS__*/</script>
+<script id="stressData" type="application/json">/*__STRESS__*/</script>
+<script>
+/*__SPEECH__*/
+</script>
+<script>
+/*__IAPP__*/
+</script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)">
+<title>Языковые островки · Language Islands</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--text:#1d1f23;--muted:#6b6f76;--line:#e3e1db;--accent:#2f5d8a;--accent-soft:#e6eef6;--ok:#2e7d4f;--ok-soft:#e5f3ea;--bad:#b3412f;--bad-soft:#f8e7e3;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--card:#1f2228;--text:#ecebe7;--muted:#9a9ea6;--line:#30343b;--accent:#8db7e0;--accent-soft:#25303c;--ok:#7cc79a;--ok-soft:#1f3328;--bad:#ec8f7e;--bad-soft:#3a2522}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PT Sans","Noto Sans",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+header h1{font-size:20px;margin:4px 0 2px;font-weight:650}
+header p{margin:0;color:var(--muted);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.stat{flex:1 1 70px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:9px 14px;font-size:15px;min-height:42px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+select{min-width:0;max-width:100%;font:inherit;font-size:15px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);min-height:42px;flex:1 1 200px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.tag{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 9px}
+.tag.pos{background:var(--accent);color:var(--bg);font-weight:600}
+.slbl{font-size:14px;color:var(--muted)}
+.sizes .chip{min-width:52px}
+.tag.again{background:var(--bad-soft);color:var(--bad)}
+.sentence{font-size:22px;line-height:1.5;font-family:"PT Serif","Noto Serif",Georgia,"Times New Roman",serif;margin:4px 0 6px}
+.blank{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--accent);text-align:center;color:var(--accent);padding:0 4px}
+.blank.ok{color:var(--ok);border-color:var(--ok)}.blank.bad{color:var(--bad);border-color:var(--bad)}
+.base{color:var(--muted);font-size:16px;margin-bottom:14px}
+.base b{color:var(--text);font-weight:600}
+.gl{color:var(--muted);font-size:14px;margin:-8px 0 10px}
+.trbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:15px;padding:6px 0;min-height:40px;cursor:pointer;margin:-6px 0 8px}
+.tr{font-style:italic;color:var(--muted);font-size:15px;margin:-6px 0 12px}
+.fb .tr{color:var(--text);margin:4px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:360px){.opts{grid-template-columns:1fr}}
+.opt{font:inherit;font-size:18px;min-height:58px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;word-break:break-word}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;font-size:20px;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);min-height:56px}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.btn{font:inherit;font-size:17px;min-height:54px;border-radius:12px;border:0;background:var(--accent);color:var(--bg);padding:0 18px;cursor:pointer;width:100%;margin-top:10px;font-weight:600}
+.btn.quiet{background:transparent;color:var(--accent);border:1.5px solid var(--line);font-weight:500}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--ok-soft)}.fb.bad{background:var(--bad-soft)}
+.fb strong{display:block;margin-bottom:4px;font-size:16px}
+.fb.ok strong{color:var(--ok)}.fb.bad strong{color:var(--bad)}
+.ans{font-family:"PT Serif",Georgia,serif;font-size:18px}
+.done{text-align:center}
+.done h2{margin:6px 0}
+.muted{color:var(--muted);font-size:14px}
+details{margin-top:18px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.spacer{flex:1}
+.tabs{display:flex;gap:6px;margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tab{flex:1;font:inherit;font-size:14px;min-height:42px;padding:0 4px;white-space:nowrap;min-width:0;border:0;border-radius:9px;background:transparent;color:var(--text);cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent);color:var(--bg);font-weight:600}
+.hidden{display:none!important}
+@media (max-width:430px){.tabs{gap:2px;padding:3px}.tab{font-size:13px;padding:0 1px}}
+#numMore{margin-top:8px;color:var(--text);font-size:15px}
+.rv{margin:8px 0}
+.rvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.rvbar .rvh{flex:1 1 100%;font-size:14px;color:var(--muted)}
+.rvbar .sbtn{flex:1 1 40%}
+.nostress .sv::after{content:none}
+.lis{display:flex;gap:10px;margin:6px 0 10px}
+.lis .btn{margin-top:0;flex:1}
+.numcard{display:flex;gap:12px;align-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 4px}
+.numcard .lt1{flex:1;min-width:0}.numcard .lt1 b{display:block;font-size:16px}.numcard .lt1>span{display:block;font-size:13px;color:var(--muted)}
+.numcard .go{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:0;background:var(--accent);color:var(--bg);padding:0 14px;cursor:pointer;font-weight:600;flex:0 0 auto}
+.sv{position:relative}.sv::after{content:"\00B4";position:absolute;left:-.3em;right:-.3em;top:0;text-align:center;line-height:normal;pointer-events:none;-webkit-user-select:none;user-select:none}.sv.up::after{top:-.3em}
+.ru-w{-webkit-tap-highlight-color:transparent;border-radius:3px;transition:background-color .2s}
+.ru-w.ru-say{background:var(--accent-soft)}
+@media (hover:hover){body:not(.tts-off) .ru-w:hover{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z' fill='%232f5d8a' stroke='white' stroke-width='1.2'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='%232f5d8a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 4 11,pointer}}
+@media (hover:none){body:not(.tts-off) .ru-w{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+.say{font-size:17px;line-height:1;vertical-align:middle;background:var(--accent-soft);border:0;border-radius:999px;min-width:36px;min-height:36px;padding:0 8px;margin-left:6px;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-height:36px;cursor:pointer}
+.tog input{width:20px;height:20px;margin:0}
+.sptoast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--text);color:var(--bg);border-radius:12px;padding:12px 40px 12px 14px;font-size:14px;line-height:1.4;z-index:1000;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.sptoast .tx{position:absolute;top:6px;right:6px;background:none;border:0;color:inherit;font-size:16px;min-width:32px;min-height:32px;cursor:pointer}
+
+.wlist{margin-top:10px}
+.wtheme{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:16px 2px 6px}
+.witem{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.witem .wt{flex:1;min-width:0}
+.witem .wr{font-family:"PT Serif",Georgia,serif;font-size:18px}
+.witem .we{color:var(--muted);font-size:14px}
+.witem .wm{font-size:12px;color:var(--muted)}
+.wm .fo{color:var(--bad)}
+.sbtn{font:inherit;font-size:14px;min-height:40px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--accent);cursor:pointer;padding:0 10px}
+.sbtn.del{color:var(--bad)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tools .sbtn{flex:1 1 30%}
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fgrid label{font-size:12px;color:var(--muted)}
+.fgrid input,.fin{width:100%;font:inherit;font-size:17px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);min-height:46px}
+.fgrid input.unc{border-color:var(--bad);border-style:dashed}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:15px}
+.checks label{display:flex;align-items:center;gap:6px;min-height:36px}
+.checks input{width:20px;height:20px}
+.note{font-size:14px;background:var(--accent-soft);color:var(--text);border-radius:10px;padding:8px 10px;margin:10px 0}
+.note.warn{background:var(--bad-soft)}
+/* lessons */
+.course{list-style:none;margin:12px 0 0;padding:0}
+.course li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.course li.soon{opacity:.6}
+.course li.review{background:transparent;border-style:dashed}
+.course .num{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:650;background:var(--accent-soft);color:var(--accent);font-size:15px}
+.course li.fin .num{background:var(--ok-soft);color:var(--ok)}
+.course .lt1{flex:1;min-width:0}
+.course .lt1 b{display:block;font-size:16px;font-weight:600}
+.course .lt1>span{display:block;font-size:13px;color:var(--muted)}
+.course .st{font-size:12px;color:var(--muted);text-align:right;flex:0 0 auto;max-width:34%}
+.course .st.ok{color:var(--ok)}
+.course .go{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:0;background:var(--accent);color:var(--bg);padding:0 14px;cursor:pointer;font-weight:600;flex:0 0 auto}
+.lesson h2{font-size:21px;margin:14px 0 4px;line-height:1.3}
+.lesson .goal{color:var(--muted);font-size:15px;margin:0 0 10px}
+.lesson details.ls{margin:10px 0 0;color:var(--text);font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.lesson details.ls>summary{font-weight:600;font-size:16px;min-height:50px;color:var(--text)}
+.lesson details.ls[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.lesson details.ls>div{padding-bottom:12px}
+.lesson h4{margin:14px 0 6px;font-size:15px}
+.lesson p{margin:8px 0}
+.lesson .r{font-family:"PT Serif","Noto Serif",Georgia,serif;font-size:1.06em}
+.lesson .tip{background:var(--accent-soft);border-radius:10px;padding:8px 10px;font-size:15px}
+.tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+.lt{border-collapse:collapse;width:100%;font-size:15px}
+.lt th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.lt td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.lt tr:last-child td{border-bottom:0}
+.exl{list-style:none;padding:0;margin:8px 0}
+.exl li{padding:6px 0;border-bottom:1px solid var(--line)}
+.exl li:last-child{border-bottom:0}
+.exl .r{display:block}
+.exl .g{display:block;color:var(--muted);font-size:14px}
+.sum li{margin:6px 0}
+.lhead{display:flex;align-items:center;gap:8px;margin:10px 0 0}
+.lhead .back{font:inherit;font-size:15px;background:none;border:0;color:var(--accent);min-height:44px;padding:0 6px 0 0;cursor:pointer}
+.lhead .lt2{flex:1;min-width:0;font-size:14px;color:var(--muted);text-align:right}
+.lhead .lt2 b{display:block;color:var(--text);font-size:15px}
+.practice{text-align:left;background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin:14px 0 4px}
+.practice ul{margin:6px 0 0;padding-left:20px}
+.bottom{position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}
+/* accounts */
+body.locked{overflow:hidden}
+.ubar{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:2px 0 0;min-height:32px;flex-wrap:wrap}
+.ubar #uName{color:var(--text);font-weight:600;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usync.ok{color:var(--ok)}.usync.warn{color:#a6701b}.usync.bad{color:var(--bad)}
+.ubar button{margin-left:auto;font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:8px;color:var(--accent);min-height:32px;padding:0 10px;cursor:pointer}
+.aov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.abox{max-width:420px;margin:0 auto;padding:28px 18px 40px}
+.abox h1{font-size:22px;margin:0 0 4px}
+.abox h2{font-size:19px;margin:18px 0 6px}
+.abox p{color:var(--muted);font-size:15px;margin:0 0 10px}
+.abox label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+.abox input{width:100%;font:inherit;font-size:18px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);min-height:52px}
+.abox input:focus{outline:none;border-color:var(--accent)}
+.pw{display:flex;gap:8px}.pw input{flex:1;min-width:0}
+.pw button{font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--accent);padding:0 12px;min-width:64px;cursor:pointer}
+.alink{display:block;width:100%;background:none;border:0;font:inherit;font-size:15px;color:var(--accent);min-height:46px;cursor:pointer;margin-top:4px}
+.alink:disabled,.btn:disabled{opacity:.6}
+.amsg{font-size:15px;margin:12px 0 0;min-height:1em}.amsg.bad{color:var(--bad)}.amsg.ok{color:var(--ok)}
+.ahint{font-size:13px;color:var(--muted);margin-top:4px}
+.aguest{border-top:1px solid var(--line);margin-top:18px;padding-top:8px}
+.aguest .alink{color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:92%;text-align:center}
+.islink{display:block;margin:12px 0 2px;padding:12px 14px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--line);color:var(--accent);text-decoration:none}.islink b{display:block;font-size:17px}.islink span{display:block;font-size:14px;color:var(--text);margin-top:2px}
+
+/* ---------- Language Islands ---------- */
+.back{display:inline-flex;align-items:center;min-height:40px;color:var(--accent);text-decoration:none;font-size:15px}
+.ipick{margin:4px 0 2px}
+.iprog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.iprog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.iprogt{font-size:13px;color:var(--muted)}
+.ru-big{font-size:24px;line-height:1.45;font-family:"PT Serif","Noto Serif",Georgia,"Times New Roman",serif;margin:4px 0 8px}
+.en-big{font-size:21px;line-height:1.4;margin:4px 0 12px}
+.en-sub{color:var(--muted);font-size:16px;margin:0 0 10px}
+.note{font-size:14px;color:var(--muted);background:var(--bg);border-radius:10px;padding:8px 10px;margin:8px 0}
+.plays{display:flex;gap:8px;margin:10px 0}
+.plays .btn{margin-top:0;flex:1}
+.plays .btn.quiet{font-weight:600}
+.pcount{font-size:13px;color:var(--muted);margin:2px 0 4px}
+.rcrow{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.rcrow input{flex:1;min-width:0}
+.mic{font:inherit;font-size:22px;min-width:56px;min-height:56px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--accent);cursor:pointer}
+.mic.on{background:var(--bad-soft);border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.diff{font-size:18px;line-height:1.7;margin:4px 0;font-family:"PT Serif","Noto Serif",Georgia,serif}
+.diff .w{padding:1px 3px;border-radius:4px;margin-right:2px}
+.diff .w.ok{color:var(--ok)}
+.diff .w.bad{background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.diff .w.miss{background:var(--ok-soft);color:var(--ok);font-weight:700;text-decoration:underline}
+.dlbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+.grades{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.grades .btn{margin-top:0;font-size:16px;padding:0 6px;line-height:1.15}
+.grades .btn small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.grades .btn:not(.sugg){background:transparent;color:var(--accent);border:1.5px solid var(--line);font-weight:500}
+.grades .btn.again.sugg{background:var(--bad)}
+.heard{font-size:14px;color:var(--muted);margin:6px 0 0}
+.done h2{margin:4px 0 6px;font-size:22px}
+.ilist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.irow{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
+.irow span:last-child{color:var(--muted);white-space:nowrap}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:15px;padding:8px 0;min-height:40px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="toast" class="toast hidden" role="status"></div>
+<div class="wrap">
+<header>
+  <a class="back" href="index.html" id="backLink">← Back to drills</a>
+  <h1>Языковые островки · Language Islands</h1>
+  <p>Ready-made phrases you can say on the spot. Each day: 10 phrases. Listen and shadow, then say them from memory. Reviews come back on a spaced schedule.</p>
+</header>
+<div class="stats">
+  <div class="stat"><b id="iDue">0</b><span>Due today</span></div>
+  <div class="stat"><b id="iLearned">0</b><span>Learned</span></div>
+  <div class="stat"><b id="iNew">0</b><span>New left</span></div>
+  <div class="stat"><b id="iStreak">0</b><span>Day streak</span></div>
+</div>
+<div class="row ipick"><select id="islandSel" aria-label="Island for new phrases"></select></div>
+<div class="iprog" aria-hidden="true"><i id="iBar"></i></div>
+<div class="iprogt" id="iProg"></div>
+<div class="card" id="card"></div>
+<div class="spacer"></div>
+<details>
+  <summary>How it works</summary>
+  <p><b>Listen &amp; shadow:</b> play the phrase (Normal or Slow) as many times as you like and say it out loud along with the voice. Then tap <i>I repeated it</i>.</p>
+  <p><b>Recall:</b> you see only the English. Type the Russian (or tap 🎤 and say it). Capital letters, punctuation, extra spaces and ё/е don't count against you. Wrong or missing words are highlighted.</p>
+  <p><b>Again / Good / Easy:</b> Again brings the phrase back tomorrow and once more today; Good and Easy push it further out (1, 2, 4, 7, 15, 30, 60 days).</p>
+  <p>Each day's 10 are reviews that are due first, then new phrases. The island picker chooses where new phrases come from. Progress is saved in this browser.</p>
+  <p>Tap any Russian word to hear it; long-press for slow.</p>
+  <button class="btn quiet" id="resetI" type="button">Reset Islands progress</button>
+</details>
+</div>
+<script id="islandsData" type="application/json">{"islands": [{"id": "meet", "ru": "Знакомство", "en": "Meeting Russian speakers", "icon": "👋", "ids": ["meet-01", "meet-02", "meet-03", "meet-04", "meet-05", "meet-06", "meet-07", "meet-08", "meet-09", "meet-10"]}, {"id": "me", "ru": "О себе", "en": "Introducing myself", "icon": "🙋", "ids": ["me-01", "me-02", "me-03", "me-04", "me-05", "me-06", "me-07", "me-08", "me-09", "me-10"]}, {"id": "food", "ru": "В ресторане и кафе", "en": "Restaurant & café", "icon": "🍣", "ids": ["food-01", "food-02", "food-03", "food-04", "food-05", "food-06", "food-07", "food-08", "food-09", "food-10"]}, {"id": "shop", "ru": "В магазине", "en": "Shopping", "icon": "🛒", "ids": ["shop-01", "shop-02", "shop-03", "shop-04", "shop-05", "shop-06", "shop-07", "shop-08", "shop-09", "shop-10"]}, {"id": "travel", "ru": "В дороге", "en": "Directions & travel", "icon": "🚆", "ids": ["travel-01", "travel-02", "travel-03", "travel-04", "travel-05", "travel-06", "travel-07", "travel-08", "travel-09", "travel-10"]}, {"id": "farm", "ru": "На ферме", "en": "The farm", "icon": "🐄", "ids": ["farm-01", "farm-02", "farm-03", "farm-04", "farm-05", "farm-06", "farm-07", "farm-08", "farm-09", "farm-10"]}, {"id": "family", "ru": "Семья и дом", "en": "Family & home", "icon": "🏡", "ids": ["family-01", "family-02", "family-03", "family-04", "family-05", "family-06", "family-07", "family-08", "family-09", "family-10"]}, {"id": "church", "ru": "В церкви", "en": "Church (Orthodox)", "icon": "☦️", "ids": ["church-01", "church-02", "church-03", "church-04", "church-05", "church-06", "church-07", "church-08", "church-09", "church-10"]}, {"id": "hol", "ru": "Рождество и праздники", "en": "Christmas & holidays", "icon": "🎄", "ids": ["hol-01", "hol-02", "hol-03", "hol-04", "hol-05", "hol-06", "hol-07", "hol-08", "hol-09", "hol-10"]}, {"id": "plans", "ru": "Телефон и планы", "en": "Phone & plans", "icon": "📱", "ids": ["plans-01", "plans-02", "plans-03", "plans-04", "plans-05", "plans-06", "plans-07", "plans-08", "plans-09", "plans-10"]}, {"id": "talk", "ru": "Погода и разговоры", "en": "Weather & small talk", "icon": "☁️", "ids": ["talk-01", "talk-02", "talk-03", "talk-04", "talk-05", "talk-06", "talk-07", "talk-08", "talk-09", "talk-10"]}, {"id": "feel", "ru": "Чувства и мнения", "en": "Feelings & opinions", "icon": "💭", "ids": ["feel-01", "feel-02", "feel-03", "feel-04", "feel-05", "feel-06", "feel-07", "feel-08", "feel-09", "feel-10"]}, {"id": "class", "ru": "На уроке", "en": "Classroom & tutor", "icon": "📝", "ids": ["class-01", "class-02", "class-03", "class-04", "class-05", "class-06", "class-07", "class-08", "class-09", "class-10"]}, {"id": "hobby", "ru": "Хобби", "en": "Hobbies", "icon": "🎧", "ids": ["hobby-01", "hobby-02", "hobby-03", "hobby-04", "hobby-05", "hobby-06", "hobby-07", "hobby-08", "hobby-09", "hobby-10"]}, {"id": "help", "ru": "Помощь", "en": "Emergencies & help", "icon": "🆘", "ids": ["help-01", "help-02", "help-03", "help-04", "help-05", "help-06", "help-07", "help-08", "help-09", "help-10"]}], "phrases": [{"id": "meet-01", "island": "meet", "ru": "Простите, а на каком языке вы говорите?", "en": "Excuse me, what language are you speaking?", "note": "на каком языке = на + prepositional (какой → каком, язык → языке). The little «а» makes the question sound friendly and casual.", "alts": ["Простите, на каком языке вы говорите?", "Извините, а на каком языке вы говорите?", "Извините, на каком языке вы говорите?"]}, {"id": "meet-02", "island": "meet", "ru": "Я учу русский язык. Можно немного попрактиковаться?", "en": "I'm learning Russian. Could I practice a little?", "note": "учить + accusative (русский язык). Можно + infinitive = “may I…?”. попрактиковаться is perfective: just one short go.", "alts": ["Я учу русский. Можно немного попрактиковаться?"]}, {"id": "meet-03", "island": "meet", "ru": "Я из Америки.", "en": "I'm from America.", "note": "из + genitive: Америка → Америки. Also: Я из США (из Соединённых Штатов).", "alts": ["Я из США."]}, {"id": "meet-04", "island": "meet", "ru": "Я плохо говорю по-русски, но стараюсь.", "en": "I speak Russian badly, but I'm trying.", "note": "по-русски is an adverb (HOW you speak); русский язык is a noun (WHAT you learn). Never «говорю русский».", "alts": []}, {"id": "meet-05", "island": "meet", "ru": "Повторите, пожалуйста, медленнее.", "en": "Please repeat that more slowly.", "note": "повторите = polite/plural imperative of повторить. медленнее = comparative of медленно.", "alts": ["Повторите, пожалуйста, помедленнее."]}, {"id": "meet-06", "island": "meet", "ru": "Вы из России или из Беларуси?", "en": "Are you from Russia or from Belarus?", "note": "из + genitive: Россия → России, Беларусь (feminine, soft sign) → Беларуси. Many Russians say Белоруссия.", "alts": ["Вы из России или из Белоруссии?"]}, {"id": "meet-07", "island": "meet", "ru": "Я услышал, что вы говорите по-русски.", "en": "I heard you speaking Russian.", "note": "услышал = perfective past, masculine (a woman says услышала). что introduces the clause, with a comma before it.", "alts": ["Я услышала, что вы говорите по-русски."]}, {"id": "meet-08", "island": "meet", "ru": "Очень приятно познакомиться!", "en": "Very nice to meet you!", "note": "A set phrase. Shorter: «Очень приятно!»", "alts": ["Приятно познакомиться!", "Очень приятно!"]}, {"id": "meet-09", "island": "meet", "ru": "Как вас зовут?", "en": "What's your name?", "note": "Literally “How do they call you?” — вас is accusative (direct object). Informal: Как тебя зовут?", "alts": ["Как тебя зовут?"]}, {"id": "meet-10", "island": "meet", "ru": "Извините, что помешал.", "en": "Sorry to interrupt.", "note": "помешать + dative (to disturb someone). Masculine past помешал; a woman says помешала.", "alts": ["Извините, что помешала.", "Простите, что помешал."]}, {"id": "me-01", "island": "me", "ru": "Меня зовут Кристофер.", "en": "My name is Christopher.", "note": "меня is accusative: “they call me Christopher”.", "alts": ["Меня зовут Крис."]}, {"id": "me-02", "island": "me", "ru": "Я американец.", "en": "I'm American.", "note": "No “am” in the present tense. A woman says американка.", "alts": ["Я американка."]}, {"id": "me-03", "island": "me", "ru": "Я программист, работаю с компьютерами.", "en": "I'm a programmer; I work with computers.", "note": "с + instrumental plural: компьютеры → компьютерами. Dropping «я» before работаю is normal in speech.", "alts": ["Я программист, я работаю с компьютерами."]}, {"id": "me-04", "island": "me", "ru": "Я живу в Арканзасе, в маленьком городе.", "en": "I live in Arkansas, in a small town.", "note": "в + prepositional (location): Арканзас → Арканзасе, маленький город → маленьком городе.", "alts": []}, {"id": "me-05", "island": "me", "ru": "Я женат, у меня есть дочь.", "en": "I'm married and I have a daughter.", "note": "женат is only for a man (“has a wife”); a woman says замужем. у меня есть + nominative = I have.", "alts": []}, {"id": "me-06", "island": "me", "ru": "Я православный.", "en": "I'm Orthodox.", "note": "An adjective used as a noun. A woman says православная. Fuller: Я православный христианин.", "alts": ["Я православный христианин.", "Я православная."]}, {"id": "me-07", "island": "me", "ru": "Я учу русский уже несколько лет.", "en": "I've been learning Russian for several years.", "note": "Russian uses the PRESENT tense (учу) + уже for “have been doing”. несколько + genitive plural (лет).", "alts": ["Я учу русский язык уже несколько лет."]}, {"id": "me-08", "island": "me", "ru": "Я был в Беларуси: в Бресте и в Минске.", "en": "I've been to Belarus — to Brest and Minsk.", "note": "был в + prepositional = “have been to”. Брест → Бресте, Минск → Минске.", "alts": ["Я был в Беларуси, в Бресте и в Минске.", "Я была в Беларуси: в Бресте и в Минске."]}, {"id": "me-09", "island": "me", "ru": "У меня есть друг в Беларуси.", "en": "I have a friend in Belarus.", "note": "в + prepositional: Беларусь → Беларуси (same form as the genitive for this noun).", "alts": []}, {"id": "me-10", "island": "me", "ru": "Я занимаюсь с репетитором раз в неделю.", "en": "I study with a tutor once a week.", "note": "заниматься с + instrumental (репетитор → репетитором). раз в неделю: в + accusative (неделя → неделю).", "alts": []}, {"id": "food-01", "island": "food", "ru": "Можно меню, пожалуйста?", "en": "Could I have the menu, please?", "note": "меню is neuter and never changes form.", "alts": ["Можно меню?"]}, {"id": "food-02", "island": "food", "ru": "Столик на двоих, пожалуйста.", "en": "A table for two, please.", "note": "на двоих uses the collective numeral двое (for people). Столик (little table) is what Russians say in restaurants.", "alts": []}, {"id": "food-03", "island": "food", "ru": "Что вы посоветуете?", "en": "What do you recommend?", "note": "посоветовать (perfective) — future form used for a polite request for advice.", "alts": ["Что вы нам посоветуете?"]}, {"id": "food-04", "island": "food", "ru": "Я буду суши и зелёный чай.", "en": "I'll have sushi and green tea.", "note": "«Я буду…» + accusative is the normal way to order. суши doesn't change form.", "alts": []}, {"id": "food-05", "island": "food", "ru": "Мне, пожалуйста, бокал красного вина.", "en": "A glass of red wine for me, please.", "note": "мне = dative (“for me”). бокал + genitive: красное вино → красного вина.", "alts": []}, {"id": "food-06", "island": "food", "ru": "Без сахара, пожалуйста.", "en": "No sugar, please.", "note": "без + genitive: сахар → сахара.", "alts": []}, {"id": "food-07", "island": "food", "ru": "Это острое?", "en": "Is this spicy?", "note": "острый = spicy/sharp; neuter острое agrees with это.", "alts": ["Это остро?"]}, {"id": "food-08", "island": "food", "ru": "Всё было очень вкусно!", "en": "Everything was delicious!", "note": "всё is neuter singular, so было (neuter past).", "alts": []}, {"id": "food-09", "island": "food", "ru": "Счёт, пожалуйста.", "en": "The check, please.", "note": "счёт = bill/check (and also “score”, “account”).", "alts": ["Можно счёт?", "Принесите счёт, пожалуйста."]}, {"id": "food-10", "island": "food", "ru": "Можно оплатить картой?", "en": "Can I pay by card?", "note": "картой = instrumental (by means of a card). Cash: наличными.", "alts": ["Можно картой?"]}, {"id": "shop-01", "island": "shop", "ru": "Сколько это стоит?", "en": "How much does this cost?", "note": "стоить agrees with the thing: Сколько стоят яблоки? (plural)", "alts": []}, {"id": "shop-02", "island": "shop", "ru": "Можно посмотреть?", "en": "May I have a look?", "note": "Можно + infinitive = polite permission.", "alts": []}, {"id": "shop-03", "island": "shop", "ru": "У вас есть хлеб?", "en": "Do you have bread?", "note": "у вас есть + nominative.", "alts": []}, {"id": "shop-04", "island": "shop", "ru": "Дайте, пожалуйста, килограмм яблок.", "en": "A kilo of apples, please.", "note": "Дайте = polite imperative of дать. килограмм + genitive plural: яблоки → яблок.", "alts": []}, {"id": "shop-05", "island": "shop", "ru": "Это слишком дорого.", "en": "That's too expensive.", "note": "дорого / дёшево = expensive / cheap (adverb forms).", "alts": []}, {"id": "shop-06", "island": "shop", "ru": "А подешевле есть?", "en": "Do you have anything cheaper?", "note": "подешевле = “a bit cheaper” (по- + comparative). Very common colloquial phrase.", "alts": ["А есть подешевле?"]}, {"id": "shop-07", "island": "shop", "ru": "Я просто смотрю, спасибо.", "en": "I'm just looking, thanks.", "note": "", "alts": []}, {"id": "shop-08", "island": "shop", "ru": "Я возьму это.", "en": "I'll take this.", "note": "возьму = perfective future of взять.", "alts": ["Я это возьму.", "Возьму это."]}, {"id": "shop-09", "island": "shop", "ru": "Где здесь касса?", "en": "Where's the checkout?", "note": "касса = checkout / ticket window.", "alts": []}, {"id": "shop-10", "island": "shop", "ru": "Мне нужен пакет.", "en": "I need a bag.", "note": "мне = dative. нужен agrees with the thing needed: нужен пакет, нужна сумка, нужно молоко, нужны деньги.", "alts": []}, {"id": "travel-01", "island": "travel", "ru": "Извините, как пройти к вокзалу?", "en": "Excuse me, how do I get to the train station?", "note": "к + dative: вокзал → вокзалу. пройти = to get somewhere on foot.", "alts": ["Простите, как пройти к вокзалу?"]}, {"id": "travel-02", "island": "travel", "ru": "Где ближайшая станция метро?", "en": "Where's the nearest metro station?", "note": "метро never changes form.", "alts": []}, {"id": "travel-03", "island": "travel", "ru": "Это далеко отсюда?", "en": "Is it far from here?", "note": "отсюда = from here; здесь = here; сюда = (to) here.", "alts": []}, {"id": "travel-04", "island": "travel", "ru": "Я забронировал номер на три ночи.", "en": "I booked a room for three nights.", "note": "номер = hotel room. на + accusative for a period planned ahead. три + genitive singular (ночи). A woman: забронировала.", "alts": ["Я забронировала номер на три ночи."]}, {"id": "travel-05", "island": "travel", "ru": "Во сколько завтрак?", "en": "What time is breakfast?", "note": "во сколько = at what time (в → во before two consonants).", "alts": []}, {"id": "travel-06", "island": "travel", "ru": "Один билет до Бреста, пожалуйста.", "en": "One ticket to Brest, please.", "note": "до + genitive: Брест → Бреста.", "alts": []}, {"id": "travel-07", "island": "travel", "ru": "С какой платформы отходит поезд на Минск?", "en": "Which platform does the train to Minsk leave from?", "note": "с + genitive (какая платформа → какой платформы). поезд на Минск: на + accusative for a train's destination.", "alts": []}, {"id": "travel-08", "island": "travel", "ru": "Я заблудился.", "en": "I'm lost.", "note": "Past tense of заблудиться = “I've got lost”. A woman says заблудилась.", "alts": ["Я заблудилась."]}, {"id": "travel-09", "island": "travel", "ru": "Вызовите, пожалуйста, такси.", "en": "Please call a taxi.", "note": "вызвать = to call (summon). такси never changes form.", "alts": ["Вызовите такси, пожалуйста."]}, {"id": "travel-10", "island": "travel", "ru": "Отель через дорогу.", "en": "The hotel is across the street.", "note": "через + accusative = across: дорога → дорогу. Also: Отель напротив (opposite).", "alts": ["Отель напротив.", "Гостиница через дорогу."]}, {"id": "farm-01", "island": "farm", "ru": "У меня небольшая ферма.", "en": "I have a small farm.", "note": "With an adjective, «есть» is usually dropped: the size is the new info.", "alts": ["У меня есть небольшая ферма."]}, {"id": "farm-02", "island": "farm", "ru": "У нас есть коровы, куры и кошки.", "en": "We have cows, chickens and cats.", "note": "куры is the plural of курица (irregular). у нас есть + nominative plural.", "alts": []}, {"id": "farm-03", "island": "farm", "ru": "У меня слишком много петухов.", "en": "I have too many roosters.", "note": "много + genitive plural: петух → петухов.", "alts": []}, {"id": "farm-04", "island": "farm", "ru": "Петухи будят меня каждое утро.", "en": "The roosters wake me up every morning.", "note": "меня = accusative (direct object). каждое утро = accusative of time, no preposition.", "alts": ["Каждое утро петухи будят меня."]}, {"id": "farm-05", "island": "farm", "ru": "Летом мы заготавливаем сено.", "en": "In summer we put up hay.", "note": "летом = instrumental used as an adverb of time (зимой, весной, осенью).", "alts": []}, {"id": "farm-06", "island": "farm", "ru": "Мне надо починить забор.", "en": "I need to fix the fence.", "note": "мне (dative) + надо + infinitive. забор = accusative (same as nominative: inanimate masculine).", "alts": ["Мне нужно починить забор."]}, {"id": "farm-07", "island": "farm", "ru": "Трактор опять сломался.", "en": "The tractor broke down again.", "note": "сломаться = to break down (reflexive: it broke by itself).", "alts": []}, {"id": "farm-08", "island": "farm", "ru": "Я кормлю коров каждый день.", "en": "I feed the cows every day.", "note": "коровы is animate, so its accusative plural = genitive plural: коров. кормить: я кормлю (л added).", "alts": []}, {"id": "farm-09", "island": "farm", "ru": "Мы часто видим оленей и диких индюков.", "en": "We often see deer and wild turkeys.", "note": "Animate accusative plural = genitive plural: олени → оленей, дикие индюки → диких индюков.", "alts": []}, {"id": "farm-10", "island": "farm", "ru": "Может быть, потом заведём коз или овец.", "en": "Maybe later we'll get goats or sheep.", "note": "завести (животных) = to get/start keeping animals. Animate accusative plural: козы → коз, овцы → овец.", "alts": ["Может, потом заведём коз или овец."]}, {"id": "family-01", "island": "family", "ru": "Это моя жена.", "en": "This is my wife.", "note": "это never changes when introducing: Это мой друг, Это моя дочь.", "alts": []}, {"id": "family-02", "island": "family", "ru": "Моя дочь приезжает на Рождество.", "en": "My daughter is coming for Christmas.", "note": "Present tense for a planned arrival. на + accusative = for (a holiday).", "alts": ["Дочь приезжает на Рождество."]}, {"id": "family-03", "island": "family", "ru": "Сколько у вас детей?", "en": "How many children do you have?", "note": "сколько + genitive plural: дети → детей.", "alts": []}, {"id": "family-04", "island": "family", "ru": "У меня одна дочь.", "en": "I have one daughter.", "note": "одна agrees with дочь (feminine). No «есть» because the number is the point.", "alts": []}, {"id": "family-05", "island": "family", "ru": "Мы живём за городом.", "en": "We live out in the country.", "note": "за + instrumental (location) = beyond/outside: город → городом.", "alts": []}, {"id": "family-06", "island": "family", "ru": "Проходите, пожалуйста!", "en": "Come in, please!", "note": "The standard way to invite guests in (imperfective imperative = friendly invitation).", "alts": ["Проходите!"]}, {"id": "family-07", "island": "family", "ru": "Чувствуйте себя как дома.", "en": "Make yourself at home.", "note": "себя = reflexive pronoun, accusative.", "alts": []}, {"id": "family-08", "island": "family", "ru": "Хотите чаю?", "en": "Would you like some tea?", "note": "чаю = old partitive genitive (“some tea”). «Хотите чай?» is also fine.", "alts": ["Хотите чай?", "Хочешь чаю?"]}, {"id": "family-09", "island": "family", "ru": "Ужин готов!", "en": "Dinner is ready!", "note": "Short adjective agrees: ужин готов, еда готова, всё готово.", "alts": []}, {"id": "family-10", "island": "family", "ru": "Мы празднуем Рождество всей семьёй.", "en": "We celebrate Christmas as a whole family.", "note": "всей семьёй = instrumental: “with the whole family together”.", "alts": []}, {"id": "church-01", "island": "church", "ru": "Я хожу в православную церковь.", "en": "I go to an Orthodox church.", "note": "хожу = habitual going (ходить). в + accusative (direction): православная церковь → православную церковь.", "alts": []}, {"id": "church-02", "island": "church", "ru": "Во сколько начинается служба?", "en": "What time does the service start?", "note": "служба = (church) service.", "alts": []}, {"id": "church-03", "island": "church", "ru": "В воскресенье я иду на литургию.", "en": "On Sunday I'm going to the Liturgy.", "note": "в + accusative for a day: в воскресенье. на + accusative for an event: литургия → литургию.", "alts": []}, {"id": "church-04", "island": "church", "ru": "Христос воскресе! — Воистину воскресе!", "en": "Christ is risen! — Truly He is risen!", "note": "The Paschal greeting, in Church Slavonic form (воскресе, not modern воскрес).", "alts": ["Христос воскрес! — Воистину воскрес!"]}, {"id": "church-05", "island": "church", "ru": "Помолитесь за меня.", "en": "Please pray for me.", "note": "молиться за + accusative = to pray for someone.", "alts": ["Помолитесь за меня, пожалуйста."]}, {"id": "church-06", "island": "church", "ru": "Можно поставить свечку?", "en": "May I light a candle?", "note": "Literally “place a candle”. свечка = свеча (small/everyday form).", "alts": ["Можно поставить свечу?"]}, {"id": "church-07", "island": "church", "ru": "Батюшка, благословите.", "en": "Father, bless.", "note": "How you ask a priest for a blessing. батюшка = the usual way to address a priest.", "alts": []}, {"id": "church-08", "island": "church", "ru": "С праздником!", "en": "Happy feast day!", "note": "с + instrumental; «Поздравляю» is understood. Works for any holiday.", "alts": []}, {"id": "church-09", "island": "church", "ru": "Сейчас Рождественский пост.", "en": "It's the Nativity Fast now.", "note": "пост = fast (Lent). Великий пост = Great Lent.", "alts": ["Сейчас идёт Рождественский пост."]}, {"id": "church-10", "island": "church", "ru": "Спаси Господи!", "en": "God save you! (thank you)", "note": "An Orthodox way to say thank you. Господи is the old vocative of Господь. Reply: «Во славу Божию».", "alts": ["Спаси Господь!"]}, {"id": "hol-01", "island": "hol", "ru": "С Рождеством!", "en": "Merry Christmas!", "note": "с + instrumental: Рождество → Рождеством. «Поздравляю» is understood.", "alts": ["С Рождеством Христовым!"]}, {"id": "hol-02", "island": "hol", "ru": "С Новым годом!", "en": "Happy New Year!", "note": "с + instrumental: Новый год → Новым годом.", "alts": []}, {"id": "hol-03", "island": "hol", "ru": "Хорошего вечера! — И тебе того же!", "en": "Have a nice evening! — Same to you!", "note": "Wishes use the genitive (желаю is understood): хороший вечер → хорошего вечера. Short reply: «И тебе!» / «И вам!»", "alts": ["Хорошего вечера! — И тебе!", "Хорошего вечера! — И вам того же!", "Хорошего вечера! — И вам!"]}, {"id": "hol-04", "island": "hol", "ru": "Счастливого пути!", "en": "Have a good trip!", "note": "Genitive of wishing. Say it: щас-ЛИ-ва-ва ПУ-ти — the т in -стл- is silent and -ого sounds -ава.", "alts": []}, {"id": "hol-05", "island": "hol", "ru": "Удачи!", "en": "Good luck!", "note": "Genitive of wishing: удача → удачи. «Удачи с подкастом!»", "alts": []}, {"id": "hol-06", "island": "hol", "ru": "Мы устраиваем рождественскую вечеринку.", "en": "We're throwing a Christmas party.", "note": "устраивать + accusative: рождественская вечеринка → рождественскую вечеринку.", "alts": []}, {"id": "hol-07", "island": "hol", "ru": "Будет человек тридцать.", "en": "There'll be about thirty people.", "note": "Putting the noun BEFORE the number means “about”. After numbers it's человек, not людей.", "alts": ["Будет примерно тридцать человек.", "Будет около тридцати человек."]}, {"id": "hol-08", "island": "hol", "ru": "Я купил три бутылки грузинского вина.", "en": "I bought three bottles of Georgian wine.", "note": "два/три/четыре + genitive singular (бутылки). вина is genitive (“of wine”). A woman: купила.", "alts": ["Я купила три бутылки грузинского вина."]}, {"id": "hol-09", "island": "hol", "ru": "Мы будем готовить баранину.", "en": "We're going to cook lamb.", "note": "будем + imperfective infinitive = compound future. баранина → баранину (accusative).", "alts": []}, {"id": "hol-10", "island": "hol", "ru": "Поздравляю с днём рождения!", "en": "Happy birthday!", "note": "Literally “I congratulate you on your birthday”: с + instrumental (день → днём).", "alts": ["С днём рождения!"]}, {"id": "plans-01", "island": "plans", "ru": "Алло, привет! Ты можешь говорить?", "en": "Hello? Hi! Can you talk?", "note": "Алло is only for the phone.", "alts": ["Привет! Ты можешь говорить?", "Алло, привет! Можешь говорить?"]}, {"id": "plans-02", "island": "plans", "ru": "Что будете делать на выходных?", "en": "What will you be doing on the weekend?", "note": "на + prepositional plural: выходные → на выходных. будете делать = compound future (imperfective).", "alts": ["Что будешь делать на выходных?"]}, {"id": "plans-03", "island": "plans", "ru": "Пока не знаю.", "en": "I don't know yet.", "note": "пока не = not yet. (Пока! alone = bye.)", "alts": []}, {"id": "plans-04", "island": "plans", "ru": "Давай встретимся завтра.", "en": "Let's meet tomorrow.", "note": "давай + 1st person plural (we-form) of a perfective verb = let's. Use давайте with вы.", "alts": ["Давайте встретимся завтра."]}, {"id": "plans-05", "island": "plans", "ru": "Давайте созвонимся вечером.", "en": "Let's talk on the phone this evening.", "note": "созвониться = to call each other. вечером = instrumental as adverb of time.", "alts": ["Давай созвонимся вечером."]}, {"id": "plans-06", "island": "plans", "ru": "Тебе удобно в три часа?", "en": "Does three o'clock work for you?", "note": "тебе = dative. в + accusative for clock time. три + genitive singular (часа).", "alts": ["Вам удобно в три часа?"]}, {"id": "plans-07", "island": "plans", "ru": "Я перезвоню тебе позже.", "en": "I'll call you back later.", "note": "перезвонить + dative: тебе, вам.", "alts": ["Я тебе перезвоню позже.", "Я перезвоню вам позже."]}, {"id": "plans-08", "island": "plans", "ru": "Извини, я опаздываю минут на десять.", "en": "Sorry, I'm running about ten minutes late.", "note": "Noun before the number = approximate (минут на десять). на + accusative for the amount of delay.", "alts": ["Извините, я опаздываю минут на десять."]}, {"id": "plans-09", "island": "plans", "ru": "Напиши мне, когда будешь свободен.", "en": "Text me when you're free.", "note": "Russian uses the FUTURE after когда when the action is in the future (English uses present). A woman: свободна.", "alts": ["Напишите мне, когда будете свободны.", "Напиши мне, когда будешь свободна."]}, {"id": "plans-10", "island": "plans", "ru": "Договорились!", "en": "Deal! / Agreed!", "note": "Past tense of договориться, used to mean “it's settled”.", "alts": []}, {"id": "talk-01", "island": "talk", "ru": "Как дела? — Нормально, а у тебя?", "en": "How are you? — Fine, and you?", "note": "«а у тебя?» = “and with you?” (у + genitive).", "alts": ["Как дела? — Хорошо, а у тебя?", "Как дела? — Нормально, а у вас?"]}, {"id": "talk-02", "island": "talk", "ru": "Сегодня холодно, правда?", "en": "It's cold today, isn't it?", "note": "холодно = impersonal adverb, no subject. правда? = isn't it?", "alts": []}, {"id": "talk-03", "island": "talk", "ru": "Какая хорошая погода!", "en": "What nice weather!", "note": "какая agrees with погода (feminine).", "alts": []}, {"id": "talk-04", "island": "talk", "ru": "Обещают дождь.", "en": "They're forecasting rain.", "note": "Impersonal “they” = 3rd person plural with no subject. дождь = accusative.", "alts": []}, {"id": "talk-05", "island": "talk", "ru": "Говорят, завтра будет снег.", "en": "They say it'll snow tomorrow.", "note": "Говорят = “they say / people say”.", "alts": []}, {"id": "talk-06", "island": "talk", "ru": "Давно не виделись!", "en": "Long time no see!", "note": "Literally “(We) haven't seen each other for a long time”.", "alts": []}, {"id": "talk-07", "island": "talk", "ru": "Как прошли выходные?", "en": "How was your weekend?", "note": "выходные is plural, so прошли (plural past).", "alts": []}, {"id": "talk-08", "island": "talk", "ru": "Чем вы занимаетесь?", "en": "What do you do?", "note": "заниматься + instrumental: что → чем. Asks about work or activities.", "alts": ["Чем ты занимаешься?"]}, {"id": "talk-09", "island": "talk", "ru": "Вы давно здесь живёте?", "en": "Have you lived here long?", "note": "Present tense + давно = “have been doing for a long time”.", "alts": ["Ты давно здесь живёшь?", "Вы здесь давно живёте?"]}, {"id": "talk-10", "island": "talk", "ru": "Мне пора. Рад был поговорить!", "en": "I have to go. It was nice talking!", "note": "Мне пора = it's time for me (dative). A woman: Рада была поговорить.", "alts": ["Мне пора. Рада была поговорить!"]}, {"id": "feel-01", "island": "feel", "ru": "Мне кажется, это хорошая идея.", "en": "I think that's a good idea.", "note": "Мне кажется = “it seems to me” (dative).", "alts": []}, {"id": "feel-02", "island": "feel", "ru": "Я с тобой согласен.", "en": "I agree with you.", "note": "согласен = short adjective; a woman: согласна. с + instrumental (ты → тобой).", "alts": ["Я согласен с тобой.", "Я с тобой согласна.", "Я с вами согласен."]}, {"id": "feel-03", "island": "feel", "ru": "Я не уверен.", "en": "I'm not sure.", "note": "A woman: не уверена.", "alts": ["Я не уверена."]}, {"id": "feel-04", "island": "feel", "ru": "Мне всё равно.", "en": "I don't mind. / It's all the same to me.", "note": "Dative + всё равно. Careful: can sound indifferent.", "alts": []}, {"id": "feel-05", "island": "feel", "ru": "Я очень устал.", "en": "I'm very tired.", "note": "Russian uses the past tense (“I got tired”). A woman: устала.", "alts": ["Я очень устала."]}, {"id": "feel-06", "island": "feel", "ru": "Мне скучно.", "en": "I'm bored.", "note": "Dative + adverb for states: мне холодно, мне скучно. Не «я скучный» (that means “I'm boring”).", "alts": []}, {"id": "feel-07", "island": "feel", "ru": "Я скучаю по Беларуси.", "en": "I miss Belarus.", "note": "скучать по + dative: Беларусь → Беларуси.", "alts": []}, {"id": "feel-08", "island": "feel", "ru": "По-моему, это слишком сложно.", "en": "In my opinion, that's too complicated.", "note": "По-моему = in my opinion (по-твоему, по-вашему).", "alts": []}, {"id": "feel-09", "island": "feel", "ru": "Как здорово!", "en": "How great!", "note": "здорово (stress здОрово) = great. Different word from здорОво = hi!", "alts": ["Здорово!"]}, {"id": "feel-10", "island": "feel", "ru": "Не волнуйся, всё будет хорошо.", "en": "Don't worry, everything will be fine.", "note": "Imperative with не → imperfective (волнуйся). Formal: Не волнуйтесь.", "alts": ["Не волнуйтесь, всё будет хорошо."]}, {"id": "class-01", "island": "class", "ru": "Как это сказать по-русски?", "en": "How do you say that in Russian?", "note": "Also: «Как по-русски “fence”?»", "alts": ["Как сказать это по-русски?"]}, {"id": "class-02", "island": "class", "ru": "Что значит это слово?", "en": "What does this word mean?", "note": "значить = to mean.", "alts": ["Что означает это слово?"]}, {"id": "class-03", "island": "class", "ru": "Я не понял.", "en": "I didn't understand.", "note": "Perfective past of понять. A woman: не поняла.", "alts": ["Я не поняла."]}, {"id": "class-04", "island": "class", "ru": "Можно ещё раз?", "en": "Could you say it again?", "note": "Literally “May (I have it) one more time?”", "alts": ["Ещё раз, пожалуйста."]}, {"id": "class-05", "island": "class", "ru": "Как это пишется?", "en": "How is that spelled?", "note": "пишется = reflexive used as passive: “how does it write itself?”", "alts": []}, {"id": "class-06", "island": "class", "ru": "Где здесь ударение?", "en": "Where's the stress here?", "note": "ударение = word stress.", "alts": []}, {"id": "class-07", "island": "class", "ru": "Какая разница между этими словами?", "en": "What's the difference between these words?", "note": "между + instrumental plural: эти слова → этими словами.", "alts": ["В чём разница между этими словами?"]}, {"id": "class-08", "island": "class", "ru": "Я правильно сказал?", "en": "Did I say that correctly?", "note": "A woman: сказала.", "alts": ["Я правильно сказала?"]}, {"id": "class-09", "island": "class", "ru": "Можно пример?", "en": "Could I have an example?", "note": "Можно + noun (accusative) = may I have…", "alts": ["Можно какой-нибудь пример?"]}, {"id": "class-10", "island": "class", "ru": "Я сделал домашнее задание.", "en": "I did my homework.", "note": "домашнее задание = neuter, accusative = nominative. A woman: сделала.", "alts": ["Я сделала домашнее задание."]}, {"id": "hobby-01", "island": "hobby", "ru": "Моя любимая группа — «Молчат Дома».", "en": "My favorite band is Molchat Doma.", "note": "The dash replaces “is” between two nouns.", "alts": []}, {"id": "hobby-02", "island": "hobby", "ru": "Я люблю белорусскую музыку.", "en": "I love Belarusian music.", "note": "любить + accusative: белорусская музыка → белорусскую музыку.", "alts": []}, {"id": "hobby-03", "island": "hobby", "ru": "Какую музыку ты слушаешь?", "en": "What kind of music do you listen to?", "note": "какую = accusative feminine (agrees with музыку).", "alts": ["Какую музыку вы слушаете?"]}, {"id": "hobby-04", "island": "hobby", "ru": "Ты был на их концерте?", "en": "Have you been to their concert?", "note": "на + prepositional for events (location). их never changes. A woman: была.", "alts": ["Вы были на их концерте?"]}, {"id": "hobby-05", "island": "hobby", "ru": "Я иногда курю кальян.", "en": "I sometimes smoke hookah.", "note": "курить + accusative: кальян (inanimate, same as nominative).", "alts": []}, {"id": "hobby-06", "island": "hobby", "ru": "Я люблю иногда выкурить хорошую сигару.", "en": "I like to enjoy a good cigar now and then.", "note": "выкурить = perfective “smoke (one) through”. хорошая сигара → хорошую сигару (accusative).", "alts": []}, {"id": "hobby-07", "island": "hobby", "ru": "Я люблю готовить.", "en": "I love to cook.", "note": "любить + infinitive.", "alts": []}, {"id": "hobby-08", "island": "hobby", "ru": "В свободное время я пишу программы.", "en": "In my free time I write programs.", "note": "в + accusative for time: свободное время (neuter; время is irregular).", "alts": []}, {"id": "hobby-09", "island": "hobby", "ru": "Чем ты увлекаешься?", "en": "What are you into? / What are your hobbies?", "note": "увлекаться + instrumental: что → чем.", "alts": ["Чем вы увлекаетесь?"]}, {"id": "hobby-10", "island": "hobby", "ru": "Песни помогают мне учить русский.", "en": "Songs help me learn Russian.", "note": "помогать + dative: мне.", "alts": ["Песни помогают мне учить русский язык."]}, {"id": "help-01", "island": "help", "ru": "Помогите!", "en": "Help!", "note": "Imperative of помочь (polite/plural).", "alts": []}, {"id": "help-02", "island": "help", "ru": "Вызовите скорую!", "en": "Call an ambulance!", "note": "скорая (помощь) = ambulance, an adjective used as a noun → accusative скорую.", "alts": ["Вызовите скорую помощь!"]}, {"id": "help-03", "island": "help", "ru": "Мне плохо.", "en": "I feel sick. / I don't feel well.", "note": "Dative + adverb for a physical state.", "alts": []}, {"id": "help-04", "island": "help", "ru": "Где здесь аптека?", "en": "Where's a pharmacy around here?", "note": "аптека = pharmacy (not a library).", "alts": []}, {"id": "help-05", "island": "help", "ru": "У меня болит голова.", "en": "I have a headache.", "note": "Literally “At me the head hurts”: голова is the subject. Plural: болят ноги.", "alts": []}, {"id": "help-06", "island": "help", "ru": "Я потерял паспорт.", "en": "I lost my passport.", "note": "A woman: потеряла. Russians rarely say “my” when it's obvious.", "alts": ["Я потеряла паспорт."]}, {"id": "help-07", "island": "help", "ru": "У меня украли телефон.", "en": "My phone was stolen.", "note": "Impersonal “they” (3rd plural, no subject). у меня = from me.", "alts": []}, {"id": "help-08", "island": "help", "ru": "Позвоните в полицию!", "en": "Call the police!", "note": "звонить в + accusative for an organization; звонить + dative for a person.", "alts": []}, {"id": "help-09", "island": "help", "ru": "Вы говорите по-английски?", "en": "Do you speak English?", "note": "по-английски = adverb, like по-русски.", "alts": []}, {"id": "help-10", "island": "help", "ru": "Мне нужен врач.", "en": "I need a doctor.", "note": "нужен agrees with врач (masculine).", "alts": []}]}</script>
+<script id="stressData" type="application/json">{"аварию":2,"авария":2,"август":0,"автобус":3,"автобуса":3,"автобусе":3,"автобусом":3,"автобусу":3,"адвокат":5,"адвоката":5,"адвокатами":5,"адвокату":5,"адвокаты":5,"адрес":0,"адресу":0,"аккумулятор":7,"аккуратной":5,"алтарь":3,"альбом":4,"альбоме":4,"амбар":3,"америке":2,"америку":2,"аналое":4,"аналой":4,"аналою":4,"аналоя":4,"английски":4,"английского":4,"английском":4,"анне":0,"анну":0,"аптека":3,"аптеку":3,"артист":3,"аудиторий":5,"аудитория":5,"аэропорт":5,"аэропорта":5,"аэропортом":5,"аэропорту":5,"бабушек":1,"бабушка":1,"бабушке":1,"бабушки":1,"багаж":3,"балкон":4,"балконе":4,"банан":3,"банка":1,"банке":1,"банком":1,"банкомат":6,"банку":1,"баню":1,"баня":1,"баран":3,"баранина":3,"баранину":3,"бассейн":4,"батюшек":1,"батюшка":1,"батюшке":1,"батюшки":1,"батюшкой":1,"батюшку":1,"бегают":1,"бегут":3,"бежать":3,"бежим":3,"бежит":3,"бежите":3,"бежишь":3,"безличное":4,"беларуси":5,"беларусь":5,"беларусью":5,"белорусски":5,"бензином":4,"берегов":5,"берегом":1,"бери":3,"беру":3,"берут":3,"библиотека":7,"библиотеке":7,"библиотеки":7,"библиотеку":7,"билет":3,"билета":3,"билетов":3,"билетом":3,"билету":3,"билеты":3,"бирка":1,"благодаря":8,"благословите":9,"благословить":9,"благотворительное":9,"близко":2,"блины":4,"блюдо":2,"богоявление":7,"богу":1,"боимся":2,"боитесь":2,"боится":2,"боишься":2,"бойся":1,"боком":1,"больница":5,"больнице":5,"больницу":5,"больницы":5,"больничный":5,"больше":1,"большое":5,"большой":5,"большом":5,"босиком":5,"ботинки":3,"боюсь":2,"боятся":2,"бояться":2,"брата":2,"брате":2,"братов":2,"братом":2,"брату":2,"братьев":2,"братья":2,"братьям":2,"братьями":2,"бросил":2,"брюках":2,"брюки":2,"будет":1,"будний":1,"будто":1,"будущего":1,"будущее":1,"будущем":1,"будущим":1,"бумаги":3,"буря":1,"бутерброд":7,"бутербродам":7,"бутербродов":7,"бутерброды":7,"бутылка":3,"бутылки":3,"бутылку":3,"бутылок":3,"бываем":3,"бываете":3,"бывал":3,"бывать":3,"бываю":3,"бывшего":1,"бывшему":1,"бывший":1,"бывшим":1,"бывших":1,"быка":3,"быке":3,"быки":3,"быков":3,"быком":3,"быку":3,"была":3,"были":1,"было":1,"быстрее":5,"быстро":1,"важном":1,"ванная":1,"ванной":1,"ванную":1,"ванные":1,"ванных":1,"варили":3,"варим":1,"варить":3,"ведре":4,"ведро":4,"ведром":4,"ведру":4,"веду":3,"ведут":3,"везти":4,"везу":3,"везут":3,"велосипед":7,"велосипеде":7,"венчались":4,"венчании":4,"верим":1,"верит":1,"верите":1,"верить":1,"веришь":1,"вернул":4,"вернулась":4,"вернули":4,"вернулся":4,"вернусь":4,"вернуть":4,"верста":5,"верю":1,"верят":1,"весной":4,"ветеринару":7,"вечер":1,"вечерам":5,"вечерами":5,"вечеринка":5,"вечеринку":5,"вечерне":3,"вечерня":3,"вечером":1,"вечеру":1,"вешает":1,"вешай":1,"вешал":1,"вешала":1,"вешалка":1,"вешалке":1,"вешалки":1,"вешалку":1,"вешалок":1,"вешать":1,"вешаю":1,"вешают":1,"взойти":5,"взошло":5,"взяли":2,"видами":1,"видел":1,"видела":1,"видели":1,"виделись":1,"видеть":1,"видеться":1,"видим":1,"видимо":1,"видимся":1,"видит":1,"видишь":1,"виду":1,"виды":1,"видят":1,"вижу":1,"виза":1,"визе":1,"визу":1,"визы":1,"вилам":1,"вилами":1,"вилах":1,"вилка":1,"вилы":1,"винительный":3,"вино":3,"висеть":3,"висим":3,"висит":3,"висишь":3,"висят":3,"вишу":3,"включай":5,"включи":5,"включите":5,"включить":5,"вкусная":2,"вкусное":2,"вкусные":2,"вкусный":2,"вместо":2,"внизу":4,"внутри":5,"вовремя":1,"вода":3,"водим":1,"водит":1,"водитель":3,"водить":3,"водишь":1,"водку":1,"водой":3,"воду":1,"вожу":3,"возвращает":7,"возвращался":7,"возил":3,"возили":3,"возим":1,"возит":1,"возить":3,"возле":1,"возьми":5,"возьмите":5,"возьму":5,"возьмут":5,"воистину":2,"война":4,"войне":4,"войти":4,"вокзал":4,"вокзала":4,"вокзале":4,"вокзалом":4,"вокзалу":4,"вокруг":4,"волнуйся":4,"волосы":1,"вопрос":4,"вопросам":4,"вопросы":4,"вороту":1,"ворошить":5,"ворошу":5,"воры":1,"восемнадцатая":6,"восемнадцатое":6,"восемнадцатый":6,"восемнадцать":6,"восемь":1,"восемьдесят":1,"восемьсот":7,"восковой":6,"воскресе":5,"воскресении":7,"воскресенье":7,"воскресеньем":7,"воскресенью":7,"воскресенья":7,"воскресеньям":7,"восходит":4,"восьмая":5,"восьмое":5,"восьмой":5,"впереди":6,"врача":4,"врачам":4,"врачами":4,"враче":4,"врачей":4,"врачи":4,"врачом":4,"врачу":4,"времена":6,"временем":2,"времени":2,"время":2,"всегда":5,"всего":4,"вспугнул":6,"вспугнуть":6,"вставай":5,"вставать":5,"встанет":3,"встану":3,"встаю":4,"встают":4,"встретил":4,"встретили":4,"встретились":4,"встретился":4,"встретим":4,"встретимся":4,"встретит":4,"встретите":4,"встретить":4,"встретиться":4,"встретишь":4,"встретят":4,"встреча":4,"встречаемся":6,"встречаетесь":6,"встречается":6,"встречаешься":6,"встречал":6,"встречали":6,"встречался":6,"встречать":6,"встречаться":6,"встречаю":6,"встречаюсь":6,"встречаются":6,"встрече":4,"встречу":4,"всходит":3,"вторая":4,"второе":4,"второй":4,"входа":2,"входил":4,"входит":2,"вчера":4,"въехал":2,"въехать":2,"вывеска":1,"вывеску":1,"выдаются":4,"выезжаем":5,"выезжать":5,"выехал":1,"выехать":1,"выйдут":1,"выйти":1,"выключай":6,"выключайте":6,"выключи":1,"выключил":1,"выключите":1,"выключить":1,"вылетает":5,"вымоет":1,"вымою":1,"вымоют":1,"вымыл":1,"вымыла":1,"вымыть":1,"выпало":1,"выпасть":1,"выпиваем":5,"выпили":1,"выучат":1,"выучил":1,"выучили":1,"выучить":1,"вышел":1,"вышли":1,"газета":3,"газету":3,"газеты":3,"гараж":3,"гаража":5,"гаражом":5,"гаражу":5,"гвозде":5,"гвоздей":5,"гвоздю":5,"гвоздя":5,"главного":2,"главный":2,"глазу":2,"глубокая":4,"глубокой":4,"говор":1,"говори":5,"говорил":5,"говорила":5,"говорили":5,"говорило":5,"говорим":5,"говорит":5,"говорите":5,"говорить":5,"говоришь":5,"говору":1,"говорю":5,"говорят":5,"года":1,"годовщина":6,"годовщину":6,"годом":1,"голов":3,"голова":5,"голову":1,"голубые":5,"гони":3,"гонись":3,"гонит":1,"гонишь":1,"гоню":3,"гонят":1,"гордимся":4,"гордиться":4,"гореть":3,"горжусь":4,"горим":3,"горит":3,"горите":3,"горишь":3,"город":1,"городе":1,"городов":5,"городом":1,"городу":1,"горят":3,"господи":1,"гостей":4,"гостиная":4,"гостиница":4,"гостинице":4,"гостиной":4,"гостиную":4,"гостиные":4,"гостиных":4,"гостям":4,"гостях":4,"готовил":3,"готовила":3,"готовили":3,"готовило":3,"готовим":3,"готовит":3,"готовите":3,"готовить":3,"готовишь":3,"готовлю":3,"готовят":3,"грабли":2,"грамматике":5,"граница":4,"границе":4,"границу":4,"грибами":4,"гроза":4,"груди":2,"гружу":4,"грузинский":4,"грузинского":4,"грузинское":4,"грузит":2,"грузить":4,"грузишь":2,"грузовик":6,"грузят":2,"группа":2,"группе":2,"группу":2,"группы":2,"гуляем":3,"гуляет":3,"гуляешь":3,"гуляли":3,"гулять":3,"гуляю":3,"гуляют":3,"гусей":3,"гуси":1,"гуся":1,"давай":3,"давайте":3,"давал":3,"давать":3,"давно":4,"дадим":3,"дадите":3,"дадут":3,"даже":1,"дайте":1,"дала":3,"далеко":5,"дали":1,"дальнего":1,"дальнее":1,"дальнем":1,"дальний":1,"дальше":1,"дарим":1,"дарит":1,"дарить":3,"даришь":1,"дарю":3,"дарят":1,"дате":1,"дательный":1,"дача":1,"дачи":1,"даю":2,"двадцатая":5,"двадцатое":5,"двадцатый":5,"двадцать":2,"дважды":2,"двенадцатая":4,"двенадцатое":4,"двенадцатый":4,"двенадцать":4,"дверей":4,"дверью":2,"двести":2,"двое":2,"двоих":3,"двора":4,"дворе":4,"двору":4,"двумя":4,"девушек":1,"девушка":1,"девушкам":1,"девушке":1,"девушки":1,"девушку":1,"девяносто":5,"девяностых":5,"девятая":3,"девятнадцатая":6,"девятнадцатого":6,"девятнадцатое":6,"девятнадцатый":6,"девятнадцать":6,"девятое":3,"девятый":3,"девять":1,"девятьсот":7,"деда":1,"дедом":1,"дедушка":1,"дедушке":1,"дедушки":1,"дедушку":1,"декабре":6,"декабрь":3,"декабря":6,"декларация":6,"декларировать":6,"делаем":1,"делает":1,"делаете":1,"делаешь":1,"делай":1,"делайте":1,"делал":1,"делала":1,"делалась":1,"делали":1,"делало":1,"делась":1,"делать":1,"делаю":1,"делают":1,"деле":1,"дело":1,"делу":1,"денег":1,"деньгам":5,"деньгами":5,"деньгах":5,"деньги":1,"деревень":5,"деревне":3,"деревней":3,"деревни":3,"деревню":3,"деревня":3,"деревьев":3,"деревянном":5,"держал":4,"держат":1,"держит":1,"десятая":3,"десятое":3,"десяток":3,"десятый":3,"десять":1,"детей":3,"дети":1,"детства":1,"детстве":1,"детьми":5,"детям":1,"детях":1,"дешевле":3,"джаза":2,"джазом":2,"джазу":2,"диван":3,"диване":3,"диваном":3,"дикая":1,"дикие":1,"дикий":1,"дикое":1,"диска":1,"дисков":1,"диску":1,"длинная":2,"длинное":2,"длинные":2,"длинный":2,"длинными":2,"добрый":1,"доволен":3,"довольна":3,"доедем":2,"доехать":2,"дождались":4,"дождаться":4,"дождю":4,"дождя":4,"дои":2,"доил":2,"доила":2,"доили":2,"доим":1,"доит":1,"доить":2,"доишь":1,"дойка":1,"дойке":1,"дойки":1,"дойку":1,"документ":5,"документа":5,"документов":5,"документу":5,"документы":5,"долго":1,"долетает":5,"должно":5,"доллар":1,"доллара":1,"долларов":1,"доллары":1,"домам":3,"домами":3,"домашнюю":3,"доме":1,"домов":3,"домой":3,"домом":1,"дому":1,"дорогам":3,"дорогая":5,"дороге":3,"дорогие":5,"дорого":1,"дорогое":5,"дорогу":3,"доска":4,"доску":1,"досок":1,"доставать":6,"достанем":4,"достанет":4,"достанете":4,"достанешь":4,"достану":4,"достанут":4,"достать":4,"дочек":1,"дочерей":5,"дочери":1,"дочерьми":7,"дочерью":1,"дочерям":5,"дочерями":5,"дочка":1,"дочке":1,"дочкой":1,"дою":2,"доят":1,"древнего":2,"дрова":4,"дрожат":4,"дрожать":4,"дрожим":4,"дрожит":4,"дрожите":4,"дрожишь":4,"дрожу":4,"друга":2,"другой":4,"другу":2,"другую":4,"друзей":4,"друзья":5,"друзьям":5,"друзьями":5,"друзьях":5,"дует":1,"думаем":1,"думает":1,"думаете":1,"думаешь":1,"думать":1,"думаю":1,"духовка":3,"духовке":3,"духовок":3,"душно":1,"дяде":1,"дядей":1,"дяди":1,"дядю":1,"дядя":1,"евангелие":2,"евро":0,"его":2,"еда":2,"едва":3,"едем":0,"едет":0,"едете":0,"едешь":0,"едим":2,"едите":2,"едой":2,"едут":0,"едят":2,"ездил":0,"ездила":0,"ездили":0,"ездим":0,"ездит":0,"ездите":0,"ездить":0,"ездишь":0,"ездят":0,"езжу":0,"ела":0,"ели":0,"ело":0,"ему":2,"епархии":2,"епископом":2,"если":0,"ехал":0,"ехала":0,"ехали":0,"ехало":0,"ехать":0,"жажда":1,"жажды":1,"жарко":1,"ждали":2,"желать":3,"желаю":3,"железные":3,"жена":3,"жене":3,"женой":3,"жену":3,"женщин":1,"женщина":1,"женщинам":1,"женщинами":1,"женщину":1,"женщины":1,"живим":3,"живит":3,"животное":3,"животные":3,"животных":3,"живу":3,"живут":3,"жизней":1,"жизни":1,"жизнью":1,"жили":1,"жите":1,"житель":1,"журнал":4,"журнала":4,"журнале":4,"журналу":4,"забор":3,"забора":3,"заборе":3,"забором":3,"забору":3,"забрал":4,"забывает":5,"забывать":5,"забываю":5,"забыл":3,"забыть":3,"заводе":3,"завтра":1,"завтрак":1,"завтрака":1,"завтракаем":1,"завтракает":1,"завтракаете":1,"завтракаешь":1,"завтракал":1,"завтракать":1,"завтракаю":1,"завтракают":1,"завтраком":1,"завтраку":1,"загнали":4,"загнать":4,"загони":5,"загоняете":5,"загоняли":5,"загонят":3,"загонять":5,"загоняют":5,"заграничный":6,"загружал":6,"загружаю":6,"загружу":6,"загрузил":6,"загрузить":6,"загсе":1,"задание":3,"задача":3,"задачей":3,"задачу":3,"задуем":3,"задует":3,"задуете":3,"задуешь":3,"задуть":3,"задую":3,"задуют":3,"заедем":2,"заезжал":5,"заезжать":5,"заехал":2,"заехали":2,"заехать":2,"зажигаем":5,"зайду":4,"зайдут":4,"зайти":4,"зайца":1,"зайце":1,"зайцев":1,"зайцем":1,"зайцу":1,"зайцы":1,"закажем":3,"заказал":5,"заказать":5,"заказываем":3,"заказывает":3,"заказываешь":3,"заказывать":3,"заказываю":3,"заканчиваем":3,"заканчивает":3,"заканчиваешь":3,"заканчивал":3,"заканчивать":3,"заканчиваю":3,"закипела":5,"закончатся":3,"закончил":3,"закончила":3,"закончится":3,"закончить":3,"закончиться":3,"закончу":3,"закроет":4,"закроете":4,"закрой":4,"закройте":4,"закром":1,"закромах":6,"закроме":1,"закромом":1,"закрому":1,"закрою":4,"закрываем":6,"закрывает":6,"закрываете":6,"закрывается":6,"закрываешь":6,"закрывай":6,"закрывайте":6,"закрывал":6,"закрывать":6,"закрываться":6,"закрываю":6,"закрываются":6,"закрыл":4,"закрыт":4,"закрыть":4,"залает":3,"залаяла":3,"залаять":3,"зале":1,"залетает":5,"залетит":5,"залить":3,"замерзает":6,"занеси":5,"занесли":6,"занести":6,"занимаемся":5,"занимаетесь":5,"занимается":5,"занимаешься":5,"заниматься":5,"занимаюсь":5,"занимаются":5,"занят":1,"заняты":1,"заняться":3,"записка":3,"записку":3,"заплатить":6,"заправка":4,"заправке":4,"заправки":4,"заправкой":4,"заправку":4,"заправок":4,"запускаем":6,"запускает":6,"запускаешь":6,"запускать":6,"запускаю":6,"запчасти":4,"запчастями":7,"заработал":5,"заранее":3,"заржавели":6,"зарплата":5,"зарплаты":5,"засов":3,"застрял":5,"заутреню":2,"заходил":5,"заходила":5,"заходили":5,"заходит":3,"заходят":3,"захожу":5,"зашла":4,"зашли":4,"заяц":1,"звали":2,"звони":4,"звонил":4,"звонила":4,"звонили":4,"звонило":4,"звоним":4,"звонит":4,"звоните":4,"звонить":4,"звонишь":4,"звоню":4,"звонят":4,"звучат":4,"здание":2,"зданием":2,"здании":2,"зданий":2,"зданию":2,"здания":2,"здоровая":4,"здоровое":4,"здоровые":4,"здоровый":4,"землю":1,"земля":4,"зеркало":1,"зерно":4,"зерном":4,"зиме":3,"зимнее":1,"зимних":1,"зимой":3,"зиму":1,"злая":2,"злое":2,"злые":2,"знаем":2,"знает":2,"знаете":2,"знаешь":2,"знакомому":4,"знакомый":4,"знамя":2,"знаю":2,"зовут":3,"ива":0,"ивана":2,"играем":3,"играет":3,"играешь":3,"играл":3,"играла":3,"играли":3,"играло":3,"играть":3,"играю":3,"играют":3,"иди":2,"идите":2,"идти":3,"иду":2,"идут":2,"известная":3,"известно":3,"известное":3,"известные":3,"известный":3,"извини":5,"извините":5,"изменения":5,"изнутри":6,"икон":2,"икона":2,"иконами":2,"иконе":2,"иконой":2,"икону":2,"иконы":2,"или":0,"имеете":2,"именем":0,"имени":0,"именительном":4,"именительный":4,"именно":0,"иметь":2,"имею":2,"имя":0,"иначе":2,"индеек":3,"индейка":3,"индюк":3,"индюка":5,"индюке":5,"индюку":5,"инженер":5,"инженера":5,"инженером":5,"инженеру":5,"иногда":5,"инспектор":4,"института":6,"инструмент":7,"инструменты":7,"интересная":5,"интересно":5,"интересное":5,"интересную":5,"интересный":5,"интересных":5,"интересоваться":9,"интересуюсь":7,"интернет":6,"интернета":6,"интернете":6,"интернету":6,"инфинитив":7,"искал":3,"искать":3,"исключений":6,"исповедовался":5,"исповедоваться":5,"исповедь":0,"исполнился":3,"исполниться":3,"испортить":3,"исправляет":7,"исправляешь":7,"исправлять":7,"исправляю":7,"исправляют":7,"историей":3,"истории":3,"историю":3,"история":3,"ищет":0,"ищете":0,"ищешь":0,"ищите":2,"ищу":2,"ищут":0,"июле":1,"июне":1,"июня":1,"кабинет":5,"кабинета":5,"кабинете":5,"кабинету":5,"каждое":1,"каждую":1,"каждый":1,"кажется":1,"казань":3,"какая":3,"какие":3,"каким":3,"какими":3,"каких":3,"какого":3,"какое":3,"какой":3,"каком":3,"какому":3,"какую":3,"календарь":6,"калитка":3,"калитке":3,"калитки":3,"калиткой":3,"калитку":3,"калиток":3,"кальян":4,"каникулы":3,"карандаш":6,"карандаша":8,"карандашами":8,"карандашей":8,"карандаши":8,"карандашом":8,"карандашу":8,"карман":4,"кармана":4,"кармане":4,"карману":4,"карта":1,"карте":1,"картина":4,"картинке":4,"картой":1,"картошка":4,"карту":1,"карты":1,"касса":1,"кассе":1,"кассир":4,"кассой":1,"кассу":1,"кассы":1,"кастрюлю":5,"кастрюля":5,"кататься":3,"катимся":1,"катится":1,"катиться":3,"катишься":1,"катятся":1,"кафе":3,"качусь":3,"каша":1,"кашу":1,"квартал":5,"квартиры":5,"кемпинг":1,"килограмм":6,"килограмма":6,"килограмму":6,"километр":5,"километра":5,"километром":5,"километру":5,"кина":1,"кино":3,"китайский":3,"китайском":3,"кладут":4,"классе":2,"ключа":4,"ключах":4,"ключе":4,"ключей":4,"ключи":4,"ключом":4,"ключу":4,"книга":2,"книге":2,"книги":2,"книгой":2,"книгу":2,"коврик":1,"когда":4,"кода":1,"коде":1,"кодом":1,"коду":1,"коза":3,"козе":3,"козла":4,"козу":3,"кола":3,"колбаса":6,"колесо":5,"колесом":5,"колея":4,"коллег":4,"коллега":4,"коллегам":4,"коллегами":4,"коллеге":4,"коллеги":4,"коллегой":4,"коллегу":4,"колодец":3,"колодца":3,"колодцем":3,"колодцу":3,"колу":3,"колючая":3,"командировка":8,"командировку":8,"комбикорм":6,"комиссия":3,"комнат":1,"комната":1,"комнате":1,"комнату":1,"компанией":4,"компании":4,"компанию":4,"компания":4,"компьютер":5,"компьютера":5,"компьютере":5,"компьютером":5,"компьютеру":5,"кому":1,"конверт":4,"конверта":4,"конвертом":4,"конверту":4,"конечно":3,"консультировать":8,"консультирует":8,"конференции":6,"конференцию":6,"конференция":6,"конфета":4,"концерт":4,"концерта":4,"концерте":4,"концертом":4,"концерту":4,"копеек":3,"копейка":3,"копейки":3,"копией":1,"копии":1,"копировал":3,"копировать":3,"копируешь":3,"копируй":3,"копию":1,"корешком":6,"корзина":4,"корзине":4,"корзину":4,"коридор":5,"коридоре":5,"кормил":4,"кормила":4,"кормили":4,"кормило":4,"кормим":1,"кормит":1,"кормить":4,"кормишь":1,"кормлю":5,"кормом":1,"кормушек":4,"кормушка":4,"кормушке":4,"кормушки":4,"кормушку":4,"кормят":1,"коров":3,"корова":3,"коровам":3,"коровами":3,"коровах":3,"корове":3,"коровник":3,"коровника":3,"коровнике":3,"коровнику":3,"коровой":3,"корову":3,"коровы":3,"короче":3,"косил":3,"косила":3,"косили":3,"косилка":3,"косилки":3,"косилкой":3,"косилку":3,"косило":3,"косилок":3,"косим":1,"косит":1,"косить":3,"косишь":1,"косят":1,"кота":3,"котлеты":4,"которая":3,"которого":3,"которое":3,"которой":3,"котором":3,"которому":3,"которую":3,"которые":3,"который":3,"которым":3,"которыми":3,"которых":3,"кофе":1,"кошек":1,"кошелька":7,"кошельке":7,"кошельки":7,"кошельков":7,"кошельком":7,"кошельку":7,"кошка":1,"кошки":1,"красивая":4,"красивое":4,"красивой":4,"красивые":4,"красивый":4,"красивыми":4,"красим":2,"красном":2,"красный":2,"крепость":2,"крестил":5,"крестить":5,"креститься":5,"крещение":4,"крещении":4,"крики":2,"крикнуть":2,"кричал":4,"кричат":4,"кричать":4,"кричи":4,"кроватей":4,"кровати":4,"кровать":4,"кроватью":4,"кролик":2,"кроме":2,"кружил":4,"кружили":4,"крупный":2,"крыльце":6,"крыльцо":6,"крыльцом":6,"крыльцу":6,"крыма":2,"крыме":2,"крымом":2,"крыша":2,"крышка":2,"крышку":2,"крышу":2,"крюке":4,"крючке":5,"крючок":4,"куда":3,"кукуруза":5,"кукурузу":5,"кукурузы":5,"купает":3,"купается":3,"купаешься":3,"купаться":3,"купаюсь":3,"купаются":3,"купи":3,"купил":3,"купила":3,"купили":3,"купим":1,"купит":1,"купить":3,"купишь":1,"купол":1,"куполом":1,"куполу":1,"курам":1,"курить":3,"курица":1,"курице":1,"курицу":1,"курицы":1,"куртка":1,"куртку":1,"курток":1,"куры":1,"курьеры":4,"курю":3,"курятник":3,"курятника":3,"курятнике":3,"курятником":3,"курятнику":3,"куска":4,"куски":4,"кусок":3,"кухне":1,"кухней":1,"кухни":1,"кухню":1,"кухня":1,"кухонь":1,"кучей":1,"лабораторией":7,"лаборатории":7,"лабораторию":7,"лаборатория":7,"лавка":1,"лавке":1,"лавкой":1,"лавку":1,"лает":1,"лампа":1,"лампу":1,"ласточка":1,"ласточки":1,"лаяла":1,"лаять":1,"лежал":3,"лежала":3,"лежало":3,"лежат":3,"лежать":3,"лежит":3,"лежишь":3,"лежу":3,"лекцию":1,"лекция":1,"лесом":1,"летаем":3,"летает":3,"летал":3,"летали":3,"летать":3,"летаю":3,"летают":3,"летел":3,"летели":3,"лететь":3,"летим":3,"летит":3,"лето":1,"летучая":3,"летучие":3,"летят":3,"лечу":3,"либо":1,"лимон":3,"лимона":3,"лимоном":3,"лимону":3,"линий":1,"линия":1,"листа":4,"листов":4,"листы":4,"листья":1,"литература":7,"литературе":7,"литературу":7,"литературы":7,"литургией":6,"литургии":6,"литургий":6,"литургию":6,"литургия":6,"ложек":1,"ложиться":3,"ложка":1,"ложками":1,"ложке":1,"ложки":1,"ложкой":1,"ложку":1,"ломается":3,"лопата":3,"лопате":3,"лопатой":3,"лопату":3,"лопаты":3,"лошадей":5,"лошади":1,"лошадь":1,"лошадьми":7,"лошадью":1,"луге":1,"лугом":1,"лугу":1,"лучше":1,"лыжам":1,"лыжами":1,"лыжах":1,"лыжи":1,"любил":3,"любимая":3,"любимый":3,"любит":1,"любить":3,"любишь":1,"люблю":4,"любовный":3,"любую":3,"любят":1,"людей":3,"люди":1,"людьми":5,"людям":1,"людях":1,"ляжет":1,"магазин":5,"магазина":5,"магазине":5,"магазинов":5,"магазином":5,"магазину":5,"магазины":5,"мае":1,"маем":1,"маленькие":1,"маленький":1,"мама":1,"маме":1,"мамой":1,"маму":1,"мамы":1,"марта":1,"масленица":1,"масленицу":1,"масло":1,"матерей":5,"матерью":1,"матерям":5,"матерями":5,"махать":3,"махнул":4,"махнуть":4,"машет":1,"машин":3,"машина":3,"машинах":3,"машине":3,"машиной":3,"машину":3,"машины":3,"машут":1,"маю":1,"мая":1,"медленно":1,"между":1,"меньше":1,"меню":3,"меня":3,"меняем":3,"меняемся":3,"меняетесь":3,"меняется":3,"меняешься":3,"меняться":3,"меняюсь":3,"меняются":3,"мероприятие":7,"мероприятии":7,"месте":1,"место":1,"местоимение":7,"местоимения":7,"месяц":1,"месяца":1,"месяце":1,"метелью":3,"метро":4,"механик":3,"мечтаем":4,"мечтает":4,"мечтаете":4,"мечтаешь":4,"мечтал":4,"мечтали":4,"мечтать":4,"мечтаю":4,"мечтают":4,"мечты":4,"мешки":4,"мешков":4,"мешком":4,"мешку":4,"мешок":3,"микроволновка":9,"миллиард":5,"миллион":5,"миллиона":5,"миллионов":5,"минска":1,"минске":1,"минском":1,"минску":1,"минувшей":3,"минут":3,"минута":3,"минутку":3,"минуток":3,"минуты":3,"мире":1,"младшая":2,"младшего":2,"младший":2,"много":2,"многократное":7,"множественное":2,"могла":4,"могли":4,"могло":4,"могу":3,"могут":1,"модуль":1,"модуля":1,"моего":4,"моей":2,"моет":1,"моешь":1,"можем":1,"может":1,"можете":1,"можешь":1,"можно":1,"мои":2,"моим":2,"моими":2,"моих":2,"мойки":1,"мокрое":1,"мокрой":1,"молила":3,"молилась":3,"молили":3,"молились":3,"молился":3,"молимся":1,"молитва":3,"молитве":3,"молитвой":3,"молитву":3,"молитвы":3,"молится":1,"молиться":3,"молишься":1,"молока":5,"молоке":5,"молоко":5,"молоком":5,"молоку":5,"молотка":6,"молотком":6,"молотку":6,"молоток":5,"молчат":4,"молчит":4,"молюсь":3,"момент":3,"море":1,"морей":3,"мороз":3,"морозы":3,"москва":5,"москве":5,"москву":5,"москвы":5,"мосту":4,"мочу":3,"моют":1,"моя":2,"мужей":3,"мужчина":4,"мужья":4,"мужьям":4,"мужьями":4,"музее":3,"музеев":3,"музеем":3,"музеи":3,"музей":3,"музею":3,"музея":3,"музыка":1,"музыке":1,"музыки":1,"музыкой":1,"музыку":1,"мыла":1,"мыли":1,"мыло":1,"мышей":3,"мыши":1,"мышьи":1,"мяса":1,"мясная":4,"мясо":1,"мясом":1,"набережная":1,"набережной":1,"набережную":1,"набок":1,"наверное":3,"навес":3,"навеса":3,"навесом":3,"навестил":6,"навестить":6,"навесу":3,"навещаем":5,"навещал":5,"навещать":5,"навещаю":5,"навещу":5,"наденешь":3,"надеть":3,"надеюсь":3,"надеяться":3,"надо":1,"назад":3,"назвался":4,"назваться":4,"называется":5,"наизусть":4,"найду":4,"найти":4,"накануне":5,"наконец":5,"накрыла":4,"накрыли":4,"накрыть":4,"налево":3,"налей":3,"налили":3,"наличные":3,"наличными":3,"наличных":3,"нами":1,"наняли":1,"нанять":3,"написал":5,"написала":5,"написали":5,"написать":5,"напишет":3,"напишу":5,"напоил":4,"направо":4,"напротив":4,"наречия":3,"наружу":3,"насест":3,"насесте":3,"насос":3,"настроил":5,"настроить":5,"наука":2,"науке":2,"научил":4,"научился":4,"научиться":4,"находится":3,"находиться":5,"нахожу":5,"началась":5,"начальник":3,"начальника":3,"начальником":3,"начальнику":3,"начать":3,"начинаем":5,"начинает":5,"начинается":5,"начинаешь":5,"начинать":5,"начинаю":5,"нашей":3,"наших":1,"неверный":3,"него":3,"неделе":3,"неделей":3,"недели":3,"недель":3,"неделю":3,"неделя":3,"неделях":3,"незачем":1,"некогда":1,"нельзя":5,"ненасытность":5,"неподвластно":7,"неподвластный":7,"непоколебим":9,"непоколебимый":9,"нервные":1,"несколько":1,"несли":4,"нести":4,"несу":3,"несут":3,"несутся":3,"неудачи":4,"нехорошо":7,"нечего":1,"нигде":4,"нижней":1,"никак":3,"никакая":5,"никакой":5,"никогда":6,"никого":3,"никому":3,"никто":4,"никуда":5,"нити":1,"нитью":1,"ничего":5,"ничто":4,"новая":1,"нового":1,"новое":1,"новой":1,"новом":1,"новому":1,"новосибирске":7,"новостей":6,"новости":1,"новость":1,"новую":1,"новые":1,"новый":1,"новым":1,"новых":1,"нога":3,"ножа":3,"ножами":3,"ножей":3,"ножи":3,"ножницы":1,"ножом":3,"ножу":3,"номер":1,"носил":3,"носили":3,"носим":1,"носит":1,"носить":3,"носишь":1,"носков":4,"носят":1,"ночам":3,"ночевали":5,"ночевать":5,"ночей":3,"ночи":1,"ночное":4,"ночным":4,"ночью":1,"ноября":5,"нравитесь":2,"нравится":2,"нравиться":2,"нравишься":2,"нравлюсь":2,"нравятся":2,"нужен":1,"нужна":4,"нужно":1,"нужны":4,"оба":0,"обвешивают":3,"обед":2,"обеда":2,"обедаем":2,"обедали":2,"обедать":2,"обедаю":2,"обеду":2,"обещал":4,"обещать":4,"обещают":4,"обойтись":5,"обратно":3,"обратный":3,"обсудим":3,"обувь":0,"общежитие":5,"общежитий":5,"общежития":5,"общий":0,"объяснил":6,"объяснить":6,"обычай":2,"обычно":2,"обычный":2,"овец":2,"овощи":0,"овца":3,"огурец":4,"огурцов":5,"одеяло":3,"один":2,"одиннадцатая":2,"одиннадцатое":2,"одиннадцатый":2,"одиннадцать":2,"одна":3,"одно":3,"озеро":0,"озеру":0,"окне":3,"окно":3,"окну":3,"около":0,"окон":0,"октябре":6,"олене":2,"оленей":2,"оленем":2,"олени":2,"олень":2,"оленьим":2,"оленю":2,"оленя":2,"оленям":2,"она":2,"они":2,"оно":2,"опаздываем":2,"опаздывает":2,"опаздываешь":2,"опаздывай":2,"опаздывать":2,"опаздываю":2,"опасно":2,"операции":4,"опоздаем":5,"опоздаешь":5,"опоздал":5,"опоздали":5,"опоздать":5,"опоздаю":5,"опоссум":2,"опустошат":7,"опустоши":7,"опустошим":7,"опустошит":7,"опустошите":7,"опустошить":7,"опустошишь":7,"опустошу":7,"организовать":9,"организуешь":7,"организую":7,"организуют":7,"организуются":7,"осенью":0,"особенно":2,"оставил":3,"оставили":3,"оставит":3,"оставить":3,"оставляет":6,"оставляй":6,"оставлять":6,"оставляю":6,"оставь":3,"остались":3,"осталось":3,"остался":3,"останется":3,"остановка":5,"остановке":5,"остановки":5,"остановок":5,"остаться":3,"осторожно":5,"острые":0,"острый":0,"остынет":3,"ответ":3,"ответил":3,"ответим":3,"ответит":3,"ответите":3,"ответить":3,"ответишь":3,"ответят":3,"отвечаем":5,"отвечает":5,"отвечаешь":5,"отвечать":5,"отвечаю":5,"отвечают":5,"отвечу":3,"отдавай":5,"отдай":3,"отдайте":3,"отдать":3,"отдел":3,"отделе":3,"отдыхаем":5,"отдыхает":5,"отдыхаете":5,"отдыхаешь":5,"отдыхали":5,"отдыхать":5,"отдыхаю":5,"отдыхают":5,"отец":2,"откроет":4,"откроете":4,"откроешь":4,"открой":4,"откройте":4,"открываем":6,"открывает":6,"открываете":6,"открываешь":6,"открывай":6,"открывать":6,"открываю":6,"открыл":4,"открыла":4,"открыта":4,"открытой":4,"открыты":4,"открытым":4,"открыть":4,"откуда":3,"относительное":5,"оторваться":5,"оторвусь":5,"оторвутся":5,"отправил":4,"отправит":4,"отправителю":6,"отправить":4,"отправляет":7,"отправляй":7,"отправлял":7,"отправляю":7,"отправь":4,"отправьте":4,"отпуск":0,"отпуске":0,"отца":3,"отцов":3,"отцом":3,"отцу":3,"отцы":3,"офис":0,"офиса":0,"офисе":0,"офисом":0,"офису":0,"официант":5,"охотник":2,"очаг":2,"очень":0,"очереди":0,"очередь":0,"очки":3,"ошибка":2,"ошибки":2,"ошибку":2,"ошиблись":2,"падаем":1,"падает":1,"падаете":1,"падаешь":1,"падать":1,"падаю":1,"падают":1,"пакет":3,"палатка":3,"палаток":3,"палочек":1,"палочка":1,"палочкам":1,"палочками":1,"палочках":1,"палочки":1,"палочкой":1,"палочку":1,"пальто":5,"памятник":1,"папа":1,"папе":1,"папке":1,"папку":1,"папой":1,"папу":1,"папы":1,"пара":1,"париж":3,"париже":3,"парикмахерская":6,"парикмахерские":6,"парикмахерских":6,"парикмахерской":6,"парикмахерскую":6,"парке":1,"пароль":3,"паролю":3,"пароля":3,"пароме":3,"пасла":4,"паслась":4,"пасли":4,"паслись":4,"пасло":4,"паспорт":1,"паспорте":1,"паспортов":7,"паспортом":1,"паспорту":1,"пастбищ":1,"пастбища":1,"пастбище":1,"пастбищем":1,"пастбищу":1,"пастись":4,"пасут":3,"пасутся":3,"пасха":1,"пасхальную":4,"пасхи":1,"пасхой":1,"пасху":1,"пахал":3,"пахала":3,"пахали":3,"пахало":3,"пахать":3,"пахло":1,"пашем":1,"пашет":1,"пашете":1,"пашешь":1,"пашу":3,"пашут":1,"пекут":3,"первая":1,"первого":1,"первое":1,"первой":1,"первый":1,"первым":1,"пере":3,"перевести":8,"перед":1,"передать":5,"переехал":4,"переехали":4,"переехать":4,"перейти":6,"переписывала":5,"переплела":8,"переплелась":8,"переплести":9,"переплестись":9,"переплетусь":8,"переплетут":8,"переплетутся":8,"перестань":6,"перестать":6,"перо":3,"перьев":1,"перья":1,"песен":1,"песне":1,"песни":1,"песню":1,"песня":1,"песнях":1,"петербург":6,"петербурге":6,"петух":3,"петуха":5,"петухе":5,"петухи":5,"петухов":5,"петухом":5,"петуху":5,"петушков":6,"петушок":5,"печать":3,"печенье":3,"печки":1,"пешком":4,"пиво":1,"пикап":3,"пикапа":3,"пикапе":3,"пирог":3,"пирожки":6,"писает":1,"писаешь":1,"писаю":1,"писем":1,"письмам":1,"письме":5,"письмо":5,"письмом":5,"письму":5,"пицца":1,"пишем":1,"пишет":1,"пишете":1,"пишешь":1,"пиши":3,"пишу":3,"пишут":1,"плавает":2,"планетариев":6,"планетарий":6,"планшете":5,"планы":2,"платил":4,"платим":2,"платит":2,"платить":4,"платишь":2,"платок":4,"платформа":5,"платят":2,"плацкарте":5,"плащом":4,"племя":2,"плита":4,"плите":4,"плитой":4,"плиту":4,"плохо":2,"площади":2,"площадь":2,"побежали":5,"повалили":5,"повезу":5,"поверил":3,"поверим":3,"поверит":3,"поверите":3,"поверить":3,"поверишь":3,"поверю":3,"поверят":3,"повесил":3,"повесила":3,"повесит":3,"повесите":3,"повесить":3,"повесь":3,"повешу":3,"повода":1,"поводе":1,"поводу":1,"поворота":5,"повторим":6,"повторов":4,"поговорим":7,"поговорить":7,"погода":3,"погоду":3,"пограничник":6,"пограничника":6,"пограничники":6,"пограничником":6,"пограничнику":6,"подарили":5,"подарить":5,"подарки":3,"подарок":3,"подбежала":6,"подбежать":6,"подвал":4,"подвезти":7,"подкова":4,"поднять":4,"подождать":6,"подожди":6,"подоил":4,"подоила":4,"подоили":4,"подоим":3,"подоит":3,"подоить":4,"подойду":6,"подойдут":6,"подойти":6,"подоконник":5,"подоконнике":5,"подошла":6,"подошли":6,"подою":4,"подруг":4,"подруга":4,"подруге":4,"подруги":4,"подругой":4,"подстилка":5,"подушек":3,"подушка":3,"подходит":4,"подходить":6,"подъедет":4,"подъезжает":7,"подъезжала":7,"подъезжать":7,"подъехал":4,"подъехала":4,"подышать":5,"поедем":2,"поедете":2,"поеду":2,"поезд":1,"поезде":1,"поездка":2,"поездке":2,"поездки":2,"поездку":2,"поездов":5,"поездок":2,"поездом":1,"поезду":1,"поезжай":5,"поехал":2,"поехали":2,"поехать":2,"пожалуйста":3,"позавчера":8,"позвали":4,"позвони":6,"позвонил":6,"позвонит":6,"позвонить":6,"позвоню":6,"поздно":1,"познакомился":6,"познакомиться":6,"позови":5,"поилка":2,"пойди":4,"пойду":4,"пойдут":4,"пойти":4,"пока":3,"покажите":5,"покажу":5,"показал":5,"показать":5,"показываем":3,"показывает":3,"показываешь":3,"показывать":3,"показываю":3,"покорим":5,"покорит":5,"покорите":5,"покорить":5,"покоришь":5,"покормить":6,"покормлю":7,"покорю":5,"покорят":5,"покров":4,"покрова":4,"покупаем":5,"покупает":5,"покупаешь":5,"покупал":5,"покупать":5,"покупаю":5,"покупают":5,"покупке":3,"полдень":1,"полей":3,"полем":1,"поленница":3,"поленницей":3,"полетело":5,"полететь":5,"полетим":5,"полетит":5,"полетите":5,"полетишь":5,"полетят":5,"полечу":5,"полка":1,"полна":4,"полно":4,"полное":1,"полном":1,"полный":1,"положи":5,"положил":5,"положила":5,"положить":5,"полом":1,"полотенец":5,"полотенца":5,"полотенце":5,"полотенцем":5,"полотенцу":5,"полтора":6,"полудню":3,"полудня":3,"получал":5,"пользоваться":1,"пользуемся":1,"пользуюсь":1,"помидор":5,"помилуй":3,"помнишь":1,"помню":1,"помогаем":5,"помогает":5,"помогаешь":5,"помогал":5,"помогать":5,"помогаю":5,"помогают":5,"помоги":5,"помощь":1,"помою":3,"помоют":3,"помыть":3,"понедельник":5,"понимаем":5,"понимает":5,"понимаете":5,"понимаешь":5,"понимать":5,"понимаю":5,"понимают":5,"понравился":4,"попасть":3,"пополам":5,"попробуй":4,"поработать":5,"пораньше":3,"поросят":5,"поросята":5,"посадили":5,"посадим":3,"посадить":5,"посетили":5,"посетить":5,"посиди":5,"поскользнулся":9,"послал":4,"послать":4,"последний":4,"послушаем":4,"послушал":4,"послушали":4,"послушать":4,"послушаю":4,"посмотрел":7,"посмотрела":7,"посмотри":7,"посмотрим":4,"посмотрю":7,"посоветовать":5,"посоветуете":5,"посоветуешь":5,"посольств":3,"посольства":3,"посольстве":3,"посольство":3,"поставил":4,"поставили":4,"поставим":4,"поставить":4,"поставлю":4,"поставь":4,"поставьте":4,"постелет":4,"постелешь":4,"постелил":6,"постелила":6,"постель":4,"постную":1,"постный":1,"постояла":5,"построил":5,"построили":5,"построим":5,"построит":5,"построить":5,"построю":5,"поступка":4,"поступки":4,"поступок":4,"посылка":3,"посылкой":3,"посылку":3,"потому":5,"поторопись":7,"почему":5,"починил":5,"починит":3,"починить":5,"починю":5,"почитать":3,"почта":1,"почтальон":7,"почте":1,"почти":4,"почтой":1,"почты":1,"пошла":4,"поэтому":2,"пою":2,"правду":2,"правильно":2,"правительства":4,"править":2,"православная":7,"православное":7,"православной":7,"православные":7,"православный":7,"праздник":2,"праздникам":2,"празднику":2,"предложение":7,"предложный":5,"предпочитаешь":9,"предпочитать":9,"представился":6,"представить":6,"представляем":9,"представляет":9,"представляете":9,"представляешь":9,"представлять":9,"представляю":9,"представляют":9,"презентацию":7,"презентация":7,"преподавателей":8,"преподавателем":8,"преподаватель":8,"преподавателю":8,"преподавателя":8,"прибывает":6,"привезти":7,"привет":4,"привозить":6,"привык":4,"привыкла":4,"привыкнуть":4,"пригласил":7,"пригласили":7,"пригласить":7,"приглашает":7,"приглашение":7,"приготовить":6,"приду":4,"придут":4,"приедем":3,"приедет":3,"приедете":3,"приедешь":3,"приеду":3,"приедут":3,"приезда":3,"приезжает":6,"приезжал":6,"приезжала":6,"приезжали":6,"приезжать":6,"приезжают":6,"приехал":3,"приехала":3,"приехали":3,"приехать":3,"приземлиться":7,"приземлюсь":7,"прийти":5,"прилетает":6,"принадлежит":9,"принеси":6,"принесите":6,"принести":7,"приноси":6,"присмотра":5,"приход":4,"приходе":4,"приходил":6,"приходила":6,"приходили":6,"приходило":6,"приходит":4,"приходить":6,"приходят":4,"прихожая":4,"прихожей":4,"прихожие":4,"прихожих":4,"прихожую":4,"прицеп":4,"прицепа":4,"прицепом":4,"прицепу":4,"причастие":4,"причастии":4,"причастию":4,"причастия":4,"пришла":5,"пришли":5,"пришло":5,"пришлось":5,"проблема":5,"проблеме":5,"проверил":4,"проверить":4,"проверю":4,"проверяем":6,"проверяет":6,"проверяете":6,"проверяешь":6,"проверял":6,"проверять":6,"проверяю":6,"проверяют":6,"провисает":6,"провод":2,"проводи":6,"проводим":4,"проводит":4,"проводить":6,"проводишь":4,"провожу":6,"проволока":2,"прогнали":5,"программа":5,"программами":5,"программе":5,"программист":8,"программиста":8,"программистов":8,"программистом":8,"программисту":8,"программисты":8,"программу":5,"программы":5,"продавать":6,"продаж":4,"продажу":4,"продают":5,"продолжаем":7,"продолжать":7,"продукты":4,"проезжает":6,"проект":3,"проекта":3,"проектам":3,"проектах":3,"проектов":3,"проекту":3,"проехать":3,"прожил":4,"прожить":4,"пропускал":7,"пропустил":7,"пропустило":7,"пропустим":4,"пропустит":4,"пропустить":7,"пропустишь":4,"пропустят":4,"пропущу":6,"проработал":6,"проработать":6,"просил":4,"просим":2,"просит":2,"просить":4,"просишь":2,"проснулись":5,"проснусь":5,"проснутся":5,"проснуться":5,"просохнет":4,"проспал":5,"проспать":5,"просто":2,"простудился":7,"простудиться":7,"просят":2,"протекает":6,"протекать":6,"протереть":6,"против":2,"протирает":6,"протирала":6,"протирать":6,"профессии":4,"проходили":6,"проходить":6,"прохожу":6,"прочитал":6,"прочитала":6,"прочитать":6,"прочитаю":6,"прошептать":7,"прошепчем":4,"прошепчет":4,"прошепчете":4,"прошепчешь":4,"прошепчу":7,"прошепчут":4,"прошлой":2,"прошлом":2,"прошлый":2,"прошлым":2,"прошу":4,"пруда":4,"прудом":4,"пруду":4,"прямо":2,"прятаться":2,"прячутся":2,"птица":2,"пустили":4,"пустой":4,"пустят":1,"путешествие":5,"путешествовать":5,"путешествуем":5,"путешествует":5,"путешествуете":5,"путешествуешь":5,"путешествую":5,"путешествуют":5,"пути":3,"пятая":1,"пятнадцатая":4,"пятнадцатое":4,"пятнадцатый":4,"пятнадцать":4,"пятницам":1,"пятницу":1,"пятое":1,"пятый":1,"пятьдесят":7,"пятьсот":5,"работа":3,"работаем":3,"работает":3,"работаете":3,"работаешь":3,"работал":3,"работала":3,"работали":3,"работало":3,"работам":3,"работать":3,"работаю":3,"работают":3,"работе":3,"работник":3,"работника":3,"работников":3,"работнику":3,"работой":3,"работу":3,"работы":3,"рабочий":3,"равно":4,"ради":1,"радость":1,"раза":1,"разболелся":6,"разве":1,"разговаривает":6,"разговаривать":6,"разговор":6,"разговора":6,"раздражаем":7,"раздражает":7,"раздражаете":7,"раздражаешь":7,"раздражать":7,"раздражаю":7,"раздражают":7,"разлилась":6,"разлился":4,"разлиться":4,"разобрал":6,"разов":1,"разольются":6,"разорвать":6,"разрываем":6,"разрывает":6,"разрываете":6,"разрываешь":6,"разрывать":6,"разрываю":6,"разрывают":6,"разу":1,"разы":3,"район":3,"района":3,"районе":3,"районный":3,"раковина":1,"ранний":1,"рано":1,"раньше":1,"раскрытая":5,"расписание":6,"расписании":6,"расписанию":6,"расписания":6,"рассвета":5,"рассвете":5,"расскажи":7,"рассказал":7,"рассказать":7,"рассказываем":5,"рассказывает":5,"рассказываете":5,"рассказываешь":5,"рассказывать":5,"рассказываю":5,"рассказывают":5,"рассмотрел":8,"рассмотреть":8,"ребята":3,"редко":1,"режем":1,"режет":1,"режете":1,"режешь":1,"режу":1,"режут":1,"резать":1,"резервной":3,"резервную":3,"река":3,"рекой":3,"реку":1,"ремонт":3,"ремонта":3,"ремонте":3,"ремонтом":3,"ремонту":3,"ресторан":6,"ресторана":6,"ресторанах":6,"ресторане":6,"ресторанов":6,"ресторану":6,"рестораны":6,"реформах":3,"решал":3,"решать":3,"решаю":3,"решил":3,"решит":3,"решить":3,"решу":3,"ржаной":4,"рима":1,"рисовать":5,"рисуем":3,"ровно":1,"рогатый":3,"рогов":3,"родился":3,"родителей":3,"родители":3,"родитель":3,"родительный":3,"родителю":3,"родителя":3,"родителям":3,"родителями":3,"родителях":3,"родиться":3,"родне":4,"родственникам":1,"родственниками":1,"родственниках":1,"родственники":1,"родственников":1,"рождения":4,"рождество":8,"рождеству":8,"роман":3,"романе":3,"россии":4,"российское":4,"россию":4,"россия":4,"рублей":4,"рубли":4,"рубля":4,"ругает":3,"рука":3,"рукой":3,"руку":1,"рулон":3,"русская":1,"русски":1,"русский":1,"русской":1,"русском":1,"русскую":1,"ручей":3,"ручек":1,"ручка":1,"ручками":1,"ручке":1,"ручки":1,"ручкой":1,"ручку":1,"рыба":1,"рыбе":1,"рыбой":1,"рыбу":1,"рыбы":1,"рынка":1,"рынке":1,"рынком":1,"рынку":1,"рынок":1,"рюмки":1,"рядом":1,"сада":1,"саде":1,"садился":3,"садимся":3,"садись":3,"садитесь":3,"садиться":3,"садом":1,"сажаем":3,"сажали":3,"сажусь":3,"салат":3,"сама":3,"самару":3,"сами":1,"самим":3,"самовар":5,"самый":1,"санатории":5,"санаторий":5,"санатория":5,"сапог":3,"сапога":5,"сапогах":5,"сапоги":5,"сарае":3,"сараев":3,"сараем":3,"сарай":3,"сараю":3,"сарая":3,"сахар":1,"сахаром":1,"сахару":1,"саше":3,"сбегут":4,"сбежала":4,"сбежать":4,"сбежим":4,"сбежит":4,"сбежите":4,"сбежишь":4,"сбудется":2,"сбудутся":2,"сбылся":2,"сбыться":2,"сварила":4,"сварили":4,"сварим":2,"сварить":4,"свежая":2,"свежее":2,"свежие":2,"свежий":2,"свезли":5,"свезти":5,"светил":4,"светила":4,"светили":4,"светило":4,"светить":4,"свеча":4,"свече":4,"свечей":4,"свечой":4,"свечу":4,"свиней":4,"свинью":5,"свинья":5,"свиньям":2,"свободные":4,"своего":5,"своей":3,"свозим":2,"свозить":4,"свои":3,"своим":3,"своими":3,"своих":3,"свою":3,"своя":3,"святой":4,"священник":4,"священника":4,"священнике":4,"священником":4,"священнику":4,"сдавать":4,"сдача":2,"сдаче":2,"сдачи":2,"сдачу":2,"сдаю":3,"сдвигаем":5,"сделаем":2,"сделает":2,"сделай":2,"сделал":2,"сделала":2,"сделать":2,"себе":3,"себя":3,"сегодня":3,"сегодняшние":3,"седьмая":5,"седьмое":5,"седьмой":5,"сезон":3,"сейчас":4,"секрет":4,"секретов":4,"сельсовет":7,"семей":3,"семейный":3,"семенами":5,"семнадцатая":4,"семнадцатое":4,"семнадцатый":4,"семнадцать":4,"семьдесят":1,"семье":4,"семьсот":5,"семья":4,"сена":1,"сене":1,"сено":1,"сеновал":5,"сенокос":5,"сенокоса":5,"сенокосе":5,"сеном":1,"сену":1,"сервер":1,"сервере":1,"середина":5,"середине":5,"середину":5,"середины":5,"сериал":4,"сестра":5,"сестре":5,"сестрой":5,"сестру":5,"сеялка":1,"сеялку":1,"сигара":3,"сидел":3,"сидели":3,"сидеть":3,"сидим":3,"сидит":3,"сидите":3,"сидишь":3,"сидят":3,"сижу":3,"сила":1,"силы":1,"сильно":1,"синие":1,"синий":1,"сирень":3,"систему":4,"скажи":4,"скажите":4,"сказал":4,"сказать":4,"скачать":4,"скачивал":2,"скачиваю":2,"скидка":2,"скидок":2,"складывали":3,"склоняется":5,"скобки":2,"сколько":2,"скопировать":4,"скопируй":4,"скопируйте":4,"скопирую":4,"скорее":4,"скоро":2,"скорой":2,"скорость":2,"скосить":4,"скота":4,"скошено":2,"скучать":4,"скучаю":4,"скучно":2,"слава":2,"слегка":5,"следам":4,"следующей":2,"следующем":2,"следующий":2,"следы":4,"слеза":4,"слезам":4,"словарей":6,"словари":6,"словарь":4,"слово":2,"сложил":4,"сложим":2,"сломалась":4,"сломался":4,"служба":2,"службе":2,"службой":2,"службу":2,"службы":2,"служит":2,"служить":4,"случайно":4,"случатся":4,"случилось":4,"случится":4,"случиться":4,"слушаем":2,"слушает":2,"слушаете":2,"слушаешь":2,"слушал":2,"слушали":2,"слушать":2,"слушаю":2,"слушают":2,"слышал":2,"слышат":2,"слышать":2,"слышим":2,"слышит":2,"слышите":2,"слышишь":2,"слышу":2,"смотрел":5,"смотрела":5,"смотрели":5,"смотрело":5,"смотреть":5,"смотри":5,"смотрим":2,"смотрит":2,"смотришь":2,"смотрю":5,"смотрят":2,"снимать":4,"сними":4,"сниму":4,"снимут":2,"снова":2,"собак":3,"собака":3,"собаке":3,"собаки":3,"собакой":3,"собаку":3,"соберу":5,"собираем":5,"собираемся":5,"собирает":5,"собираете":5,"собираетесь":5,"собирается":5,"собираешь":5,"собираешься":5,"собирали":5,"собирать":5,"собираться":5,"собираю":5,"собираюсь":5,"собирают":5,"собираются":5,"собрание":4,"собрании":4,"собрать":4,"собраться":4,"советуюсь":3,"совещание":5,"совещании":5,"совещаниях":5,"совсем":4,"сожалению":5,"созвонимся":6,"созвониться":6,"сойдут":4,"солдат":4,"солдата":4,"солдаты":4,"солнце":1,"солома":3,"соломе":3,"солому":3,"соломы":3,"сообщение":5,"сорок":1,"сорока":3,"сосед":3,"соседа":3,"соседей":3,"соседи":3,"соседка":3,"соседнее":3,"соседнем":3,"соседом":3,"соседу":3,"соседям":3,"соседями":3,"сотая":1,"сотое":1,"сотрудник":4,"сотрудника":4,"сотрудники":4,"сотрудников":4,"сотый":1,"сочи":3,"спален":2,"спальне":2,"спальни":2,"спальню":2,"спальня":2,"спасибо":4,"спина":4,"спинку":2,"спиной":4,"спину":2,"спокойной":4,"спорили":2,"спорить":2,"спорта":2,"спортом":2,"спорту":2,"спрашиваем":3,"спрашивает":3,"спрашиваешь":3,"спрашивал":3,"спрашивать":3,"спрашиваю":3,"спросит":3,"спряжение":5,"спустило":5,"сразу":2,"средам":4,"среди":4,"среду":4,"срока":2,"срочно":2,"ставил":2,"ставили":2,"ставим":2,"ставит":2,"ставить":2,"ставишь":2,"ставлю":2,"ставни":2,"ставят":2,"стаде":2,"стадо":2,"стаду":2,"стакан":4,"стакана":4,"стаканов":4,"стаканы":4,"станции":2,"станцию":2,"станция":2,"стараются":4,"старая":2,"старого":2,"старое":2,"старом":2,"старую":2,"старшего":2,"старшие":2,"старший":2,"старших":2,"старые":2,"старый":2,"старым":2,"старых":2,"статей":4,"статье":5,"статьи":5,"статья":5,"стелет":2,"стелешь":2,"стелил":4,"стелила":4,"стелю":4,"стена":4,"стену":2,"стилем":2,"стилю":2,"стиля":2,"стиральная":4,"стиральной":4,"стиральную":4,"стиральные":4,"стиральных":4,"стоил":2,"стоить":2,"стола":4,"столба":5,"столбами":5,"столбов":5,"столбом":5,"столбу":5,"столе":4,"столик":2,"столовая":4,"столовой":4,"столовую":4,"столовые":4,"столом":4,"столу":4,"столько":2,"стороне":6,"сторону":2,"стоя":2,"стоял":3,"стояли":3,"стоять":3,"страна":5,"странами":3,"странах":3,"стране":5,"странно":3,"странное":3,"страну":5,"страсти":3,"страховка":5,"страховок":5,"страшная":3,"студент":4,"студента":4,"студентам":4,"студентами":4,"студентов":4,"студентом":4,"студенту":4,"студенты":4,"стула":2,"стуле":2,"стульев":2,"стулья":2,"ступеням":4,"суббота":4,"субботам":4,"субботе":4,"субботу":4,"субъекта":4,"суета":4,"суеты":4,"сумка":1,"сумками":1,"сумке":1,"сумки":1,"сумку":1,"сумок":1,"супа":1,"супом":1,"супу":1,"схватить":5,"сходить":4,"счастливого":6,"счетов":4,"сына":1,"сыновей":5,"сыновья":6,"сыновьям":6,"сыновьями":6,"сыном":1,"сыну":1,"сырой":3,"сыру":1,"сюда":3,"сюрприз":5,"сяду":1,"такими":3,"такого":3,"такой":3,"такси":4,"такую":3,"таможне":3,"таможню":3,"таможня":3,"танцевать":6,"танцуем":4,"танцует":4,"танцуете":4,"танцуешь":4,"танцую":4,"танцуют":4,"тапочек":1,"тапочкам":1,"тапочками":1,"тапочках":1,"тапочки":1,"тарелка":3,"тарелки":3,"тарелку":3,"тарелок":3,"твоего":5,"твоему":5,"твои":3,"твоим":3,"творительный":4,"твою":3,"твоя":3,"театр":2,"театре":2,"тебе":3,"тебя":3,"телам":3,"телевизор":5,"телевизора":5,"телега":3,"телеге":3,"телегу":3,"телефон":5,"телефона":5,"телефоне":5,"телефоном":5,"телефону":5,"тело":1,"телят":3,"телята":3,"телятам":3,"телятами":3,"тема":1,"теми":1,"темно":4,"темнота":6,"темноте":6,"темноту":6,"темноты":6,"температура":8,"теннис":1,"теперь":3,"теплее":4,"тепло":4,"терминал":6,"терминала":6,"терминалу":6,"тестов":1,"тесты":1,"тетрадей":4,"тетради":4,"тетрадь":4,"техас":3,"техаса":3,"течение":3,"тихо":1,"тишина":5,"тишине":5,"тишину":5,"тишины":5,"товарищ":3,"товарищей":3,"того":3,"тоже":1,"только":1,"тонка":4,"тонкий":1,"тонких":1,"тонок":1,"топят":1,"торговом":4,"торговый":4,"торопились":5,"торопился":5,"точно":1,"точное":1,"трава":4,"траве":4,"травмой":2,"траву":4,"традицией":4,"традиции":4,"традиционно":7,"традицию":4,"традиция":4,"трактор":2,"тракторе":2,"тракторов":7,"трактором":2,"трактору":2,"трамвай":5,"третий":2,"третье":2,"третью":2,"третья":2,"тридцатая":5,"тридцатого":5,"тридцатое":5,"тридцатый":5,"тридцать":2,"тринадцатая":4,"тринадцатое":4,"тринадцатый":4,"тринадцать":4,"триста":2,"трогай":2,"трогал":2,"трое":2,"трубку":2,"туалет":4,"туда":3,"тумбочек":1,"тумбочка":1,"турист":3,"тысяч":1,"тысяча":1,"тысяче":1,"тысячи":1,"тысячу":1,"увидел":2,"увидимся":2,"увлекаемся":5,"увлекаетесь":5,"увлекается":5,"увлекаешься":5,"увлекаться":5,"увлекаюсь":5,"увлекаются":5,"угла":3,"углом":3,"углу":3,"угол":0,"удалил":4,"удачи":2,"удобно":2,"уехал":1,"уехала":1,"уехали":1,"уехать":1,"узнавать":5,"узнала":3,"узнать":3,"уйти":3,"укачивает":2,"улетает":4,"улиц":0,"улица":0,"улицам":0,"улице":0,"улицу":0,"улицы":0,"умеем":2,"умеет":2,"умеете":2,"умеешь":2,"умел":2,"умела":2,"уметь":2,"умею":2,"умеют":2,"умывальником":4,"умыться":2,"университет":9,"университета":9,"университете":9,"университету":9,"упади":4,"упал":2,"управлять":6,"управляю":6,"упустим":2,"упустит":2,"упустить":5,"упустишь":2,"упустят":2,"упущу":4,"урожая":4,"урока":2,"уроке":2,"уроком":2,"уроку":2,"услышал":3,"успеваю":5,"успеем":3,"успеть":3,"устал":3,"устать":3,"утащила":4,"утро":0,"утром":0,"уходит":2,"уходить":4,"уходишь":2,"учат":0,"учатся":0,"учебник":2,"учебников":2,"учебные":2,"учи":2,"учил":2,"учила":2,"училась":2,"учили":2,"учились":2,"учился":2,"учим":0,"учит":0,"учителей":6,"учителем":2,"учитель":2,"учительница":2,"учителю":2,"учится":0,"учить":2,"учиться":2,"учишь":0,"учу":2,"ушла":3,"ушли":3,"уютная":1,"уютное":1,"уютные":1,"уютный":1,"файла":1,"файле":1,"файлом":1,"файлу":1,"файлы":1,"фамилия":3,"ферма":1,"ферме":1,"фермер":1,"фермера":1,"фермером":1,"фермеру":1,"фермой":1,"ферму":1,"фермы":1,"фестиваль":6,"фильма":1,"фильме":1,"фильму":1,"фильмы":1,"фирменное":1,"флорида":4,"фотографии":6,"франции":2,"францию":2,"франция":2,"фрукты":2,"функции":1,"футбол":4,"футболка":4,"футболок":4,"хватаем":4,"хватает":4,"хватаете":4,"хватаешь":4,"хватало":4,"хватать":4,"хватаю":4,"хватают":4,"хлеба":2,"хлебе":2,"хлебом":2,"хлебу":2,"ходи":3,"ходил":3,"ходила":3,"ходили":3,"ходило":3,"ходим":1,"ходит":1,"ходить":3,"ходишь":1,"ходят":1,"хожу":3,"холме":4,"холодильник":5,"холодильника":5,"холодильнике":5,"холодильнику":5,"холодно":1,"хорошая":3,"хорошего":3,"хорошее":3,"хорошем":3,"хорошие":3,"хороший":3,"хороших":3,"хорошо":5,"хорошую":3,"хотел":3,"хотеть":3,"хотим":3,"хотите":3,"хотя":3,"хотят":3,"хочет":1,"хочешь":1,"хочу":3,"храма":2,"храмам":2,"храме":2,"храмов":2,"храмом":2,"храму":2,"храмы":2,"храним":4,"храните":4,"хранится":4,"христос":5,"хромая":4,"хромой":4,"цветы":4,"цело":1,"целовать":5,"целуем":3,"целый":1,"целых":1,"цена":3,"цене":3,"центре":1,"цену":1,"церквей":5,"церкви":1,"церковь":1,"церковью":1,"цикла":1,"цифра":1,"цыплят":4,"цыплята":4,"чаем":1,"чайник":1,"часов":3,"часок":3,"часом":1,"часто":1,"чашек":1,"чашка":1,"чашки":1,"чашку":1,"чаще":1,"чаю":1,"чая":1,"чего":3,"человек":5,"человека":5,"человеком":5,"человеку":5,"чемодан":5,"чемодана":5,"чемоданом":5,"чемодану":5,"чердак":4,"чердака":6,"чердаке":6,"чердаком":6,"чердаку":6,"через":1,"честный":1,"четверо":1,"четыре":3,"четыреста":3,"четырнадцатая":3,"четырнадцатое":3,"четырнадцатый":3,"четырнадцать":3,"чинил":3,"чинили":3,"чиним":1,"чинит":1,"чинить":3,"чинишь":1,"чиню":3,"чинят":1,"чисел":1,"число":4,"чисто":1,"чистый":1,"чистых":1,"читаем":3,"читает":3,"читаете":3,"читаешь":3,"читал":3,"читала":3,"читали":3,"читало":3,"читать":3,"читаю":3,"читают":3,"чтобы":2,"чувствует":1,"чувствуйте":1,"чудеса":5,"чудесно":3,"чудом":1,"чужие":3,"чьего":4,"чьему":4,"чьими":2,"шахматы":1,"шептать":4,"шестая":4,"шестнадцатая":5,"шестнадцатого":5,"шестнадцатое":5,"шестнадцатый":5,"шестнадцать":5,"шестое":4,"шестой":4,"шестом":4,"шестьдесят":8,"шестьсот":6,"шкафа":2,"шкафе":2,"шкафом":2,"школа":2,"школе":2,"школу":2,"школы":2,"шторы":2,"штука":2,"шумы":1,"экзамен":3,"экскурсии":4,"экскурсия":4,"эта":0,"этаж":2,"этаже":4,"этажей":4,"эти":0,"этим":0,"этими":0,"это":0,"этого":0,"этой":0,"этом":0,"этому":0,"этот":0,"эту":0,"яблок":0,"яблока":0,"яблоки":0,"яблоко":0,"яблоку":0,"яблони":0,"яблоня":0,"язык":2,"языках":4,"языке":4,"языки":4,"яиц":1,"яйцами":0,"яйцо":3,"яйцом":3,"яйцу":3,"январе":5,"ярмарку":0,"ящик":0,"ящика":0,"ящике":0}</script>
+<script>
+// Tap-to-hear for Russian words + stress marks. Exposes window.RuSpeech.
+(function(){
+"use strict";
+var STRESS={};try{STRESS=JSON.parse(document.getElementById("stressData").textContent)||{}}catch(e){}
+var ACUTE="\u0301",VOW="аеёиоуыэюяАЕЁИОУЫЭЮЯ";
+var WORD_RE=/[А-Яа-яЁё\u0301]+(?:-[А-Яа-яЁё\u0301]+)*/g,CYR=/[А-Яа-яЁё]/;
+var SKIP="button,input,textarea,select,option,script,style,summary,a,label,code,.opt,.chip,.ru-w,[data-notts],#authOv";
+var HELP_KEY="ruDrills.ttsHelp.v1";
+var R={enabled:true};
+
+// ---------- stress ----------
+function strip(s){return String(s==null?"":s).replace(/\u0301/g,"")}
+function accentWord(w){
+  if(w.indexOf(ACUTE)>=0||/[ёЁ]/.test(w))return w;
+  var k=STRESS[w.toLowerCase()];
+  return (typeof k==="number"&&k<w.length&&VOW.indexOf(w[k])>=0)?w.slice(0,k+1)+ACUTE+w.slice(k+1):w;
+}
+// Adds a stress mark to every word the dictionary knows for sure; leaves the rest untouched.
+function accent(s){return String(s==null?"":s).replace(/[А-Яа-яЁё]+/g,accentWord)}
+
+// ---------- voices ----------
+var synth=window.speechSynthesis||null,voice=null,voicesTried=false;
+function isRu(v){return /^ru([-_]|$)/i.test(v.lang||"")}
+function score(v){var n=v.name||"",s=0;
+  if(/natural/i.test(n))s+=10;if(/online/i.test(n))s+=4;if(/google/i.test(n))s+=5;
+  if(/svetlana|dmitry|dariya/i.test(n))s+=3;if(/^ru[-_]ru$/i.test(v.lang||""))s+=1;return s}
+function pickVoice(){
+  if(!synth||!synth.getVoices)return null;
+  var vs=[];try{vs=synth.getVoices()||[]}catch(e){}
+  if(vs.length)voicesTried=true;
+  var ru=vs.filter(isRu).sort(function(a,b){return score(b)-score(a)});
+  voice=ru[0]||null;return voice;
+}
+if(synth){pickVoice();try{synth.addEventListener?synth.addEventListener("voiceschanged",pickVoice):(synth.onvoiceschanged=pickVoice)}catch(e){}}
+
+// ---------- help toast (once per device) ----------
+function toast(msg){
+  var t=document.createElement("div");t.className="sptoast";t.setAttribute("role","status");t.setAttribute("data-notts","1");
+  t.innerHTML='<div>'+msg+'<\/div><button class="tx" aria-label="Close">✕<\/button>';
+  document.body.appendChild(t);
+  var close=function(){t.remove()};t.querySelector(".tx").onclick=close;setTimeout(close,15000);
+}
+function helpOnce(noSynth){
+  try{if(localStorage.getItem(HELP_KEY))return;localStorage.setItem(HELP_KEY,"1")}catch(e){}
+  toast(noSynth?"<b>This browser can’t speak text.<\/b> Try Chrome or Edge to hear Russian words.":
+    "<b>No Russian voice found on this device.<\/b> If you don’t hear anything, add one:<br>"+
+    "• Android: Settings → Speech / Text-to-speech → Speech Services by Google → Install voice data → Russian.<br>"+
+    "• Windows: Settings → Time &amp; language → Speech → Add voices → Russian.<br>"+
+    "• iPhone/Mac: Settings → Accessibility → Spoken Content → Voices → Russian.");
+}
+function checkVoice(){
+  if(voice)return;
+  if(voicesTried){helpOnce(false);return}
+  setTimeout(function(){pickVoice();if(!voice)helpOnce(false)},1500); // voices can load late
+}
+
+// ---------- speaking ----------
+function speak(text,slow){
+  text=strip(text).replace(/\s+/g," ").trim();if(!text)return false;
+  if(!synth||typeof window.SpeechSynthesisUtterance!=="function"){helpOnce(true);return false}
+  if(!voice)pickVoice();
+  var u=new SpeechSynthesisUtterance(text);u.lang="ru-RU";if(voice)u.voice=voice;u.rate=slow?0.7:1;u.pitch=1;
+  try{if(synth.speaking||synth.pending){synth.cancel();setTimeout(function(){synth.speak(u)},60)}else synth.speak(u)}catch(e){}
+  checkVoice();return true;
+}
+
+// ---------- wrap Cyrillic words in tappable spans ----------
+function wrapText(node){
+  var txt=node.nodeValue;if(!txt||!CYR.test(txt))return;
+  var p=node.parentNode;if(!p||p.nodeType!==1||(p.closest&&p.closest(SKIP)))return;
+  WORD_RE.lastIndex=0;var m,last=0,frag=document.createDocumentFragment(),any=false;
+  while((m=WORD_RE.exec(txt))){
+    if(!CYR.test(m[0]))continue;any=true;
+    if(m.index>last)frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+    var s=document.createElement("span");s.className="ru-w";s.textContent=m[0];frag.appendChild(s);last=m.index+m[0].length;
+  }
+  if(!any)return;
+  if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+  p.replaceChild(frag,node);
+}
+// ---------- stress marks drawn by CSS, not by U+0301 ----------
+// Many fonts (Georgia on Windows, for one) have no combining acute, so the browser draws U+0301
+// from a fallback font as a separate spaced glyph ("вокза́ л"). Instead, the stressed vowel goes
+// in <span class="sv">, and CSS overlays a spacing acute (´) with zero width. Text nodes then hold
+// no U+0301 at all, so copy/paste and speech get plain words.
+var STRESS_RE=/([аеёиоуыэюяАЕЁИОУЫЭЮЯ])\u0301/g,NO_SV="script,style,textarea,option,title,select";
+function markText(node){
+  var txt=node.nodeValue;if(!txt||txt.indexOf(ACUTE)<0)return;
+  var p=node.parentNode;if(!p||p.nodeType!==1||(p.closest&&p.closest(NO_SV)))return;
+  if(p.classList&&p.classList.contains("sv")){node.nodeValue=strip(txt);return}
+  STRESS_RE.lastIndex=0;var m,last=0,frag=document.createDocumentFragment();
+  while((m=STRESS_RE.exec(txt))){
+    if(m.index>last)frag.appendChild(document.createTextNode(strip(txt.slice(last,m.index))));
+    var s=document.createElement("span");s.className=m[1]===m[1].toLowerCase()?"sv":"sv up";s.textContent=m[1];
+    frag.appendChild(s);last=m.index+m[0].length;
+  }
+  if(last<txt.length)frag.appendChild(document.createTextNode(strip(txt.slice(last))));
+  p.replaceChild(frag,node);
+}
+function markStress(root){
+  if(!root)return;
+  if(root.nodeType===3){markText(root);return}
+  if(root.nodeType!==1)return;
+  var w=document.createTreeWalker(root,4,null,false),list=[],n;
+  while((n=w.nextNode()))if(n.nodeValue.indexOf(ACUTE)>=0)list.push(n);
+  list.forEach(markText);
+}
+function wrap(root){
+  if(!root)return;
+  if(root.nodeType===3){var par=root.parentNode;wrapText(root);markStress(par);return}
+  if(root.nodeType!==1)return;
+  if(!(root.closest&&root.closest(SKIP))){
+    var w=document.createTreeWalker(root,4,null,false),list=[],n;
+    while((n=w.nextNode()))if(CYR.test(n.nodeValue))list.push(n);
+    list.forEach(wrapText);
+  }
+  markStress(root);
+}
+function observe(){
+  wrap(document.body);
+  if(!window.MutationObserver)return;
+  new MutationObserver(function(muts){muts.forEach(function(m){
+    if(m.type==="characterData"){var par=m.target.parentNode;wrapText(m.target);markStress(par);return}
+    for(var i=0;i<m.addedNodes.length;i++)wrap(m.addedNodes[i]);
+  })}).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+
+// ---------- events: tap = normal, long-press / Shift-click / right-click = slow ----------
+function target(el){
+  var t=el&&el.closest?el.closest(".ru-w,[data-say]"):null;if(!t)return null;
+  if(t.classList.contains("ru-w")&&!R.enabled)return null;
+  return t;
+}
+function textOf(t){return t.hasAttribute("data-say")?t.getAttribute("data-say"):t.textContent}
+function flash(t){if(!t.classList.contains("ru-w"))return;t.classList.add("ru-say");setTimeout(function(){t.classList.remove("ru-say")},700)}
+var lp=null,lastSlow={el:null,at:0},suppressClick=0;
+function say(t,slow){
+  if(slow){var now=Date.now();if(lastSlow.el===t&&now-lastSlow.at<1200)return;lastSlow={el:t,at:now}}
+  flash(t);speak(textOf(t),slow);
+}
+document.addEventListener("click",function(ev){
+  var t=target(ev.target);if(!t)return;
+  if(Date.now()<suppressClick){ev.preventDefault();return}
+  say(t,!!ev.shiftKey);
+});
+document.addEventListener("mousedown",function(ev){if(ev.shiftKey&&target(ev.target))ev.preventDefault()});
+document.addEventListener("contextmenu",function(ev){
+  var t=target(ev.target);if(!t)return;
+  ev.preventDefault();say(t,true);
+});
+document.addEventListener("touchstart",function(ev){
+  if(lp){clearTimeout(lp.timer);lp=null}
+  var t=target(ev.target);if(!t||ev.touches.length!==1)return;
+  var p=ev.touches[0];
+  lp={t:t,x:p.clientX,y:p.clientY,fired:false};
+  lp.timer=setTimeout(function(){if(!lp)return;lp.fired=true;say(t,true)},500);
+},{passive:true});
+document.addEventListener("touchmove",function(ev){
+  if(!lp)return;var p=ev.touches[0];
+  if(Math.abs(p.clientX-lp.x)>10||Math.abs(p.clientY-lp.y)>10){clearTimeout(lp.timer);lp=null}
+},{passive:true});
+function endTouch(ev){
+  if(!lp)return;clearTimeout(lp.timer);
+  if(lp.fired){suppressClick=Date.now()+700;if(ev.cancelable)ev.preventDefault()}
+  lp=null;
+}
+document.addEventListener("touchend",endTouch,{passive:false});
+document.addEventListener("touchcancel",endTouch,{passive:true});
+
+R.accent=accent;R.markStress=markStress;R.strip=strip;R.speak=speak;R.wrap=wrap;R.voice=function(){return voice};
+R.setEnabled=function(on){R.enabled=!!on;document.body.classList.toggle("tts-off",!R.enabled)};
+window.RuSpeech=R;
+if(document.body)observe();else document.addEventListener("DOMContentLoaded",observe);
+})();
+
+</script>
+<script>
+// Language Islands: daily 10 phrases, listen & shadow -> recall, simple spaced repetition (localStorage).
+(function(){
+"use strict";
+var DATA=JSON.parse(document.getElementById("islandsData").textContent);
+var P={},ORDER=[],ISL={};
+DATA.islands.forEach(function(i){ISL[i.id]=i});
+DATA.phrases.forEach(function(p){P[p.id]=p;ORDER.push(p.id)});
+var KEY="ruDrills.islands.v1",SIZE=10,INT=[1,2,4,7,15,30,60],SLOW=0.6;
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+// ---------- dates ----------
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){var q=new URLSearchParams(location.search).get("today");return q&&/^\d{4}-\d\d-\d\d$/.test(q)?q:ymd(new Date())}
+function addDays(s,n){var a=s.split("-").map(Number),d=new Date(Date.UTC(a[0],a[1]-1,a[2]+n));return d.toISOString().slice(0,10)}
+
+// ---------- state ----------
+function blank(){return {cards:{},streak:{last:"",count:0},island:"all",session:null,history:{}}}
+var S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
+  if(!S||typeof S!=="object")S=blank();var b=blank();for(var k in b)if(!(k in S))S[k]=b[k];
+  if(S.island!=="all"&&!ISL[S.island])S.island="all";}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+// ---------- text checking ----------
+function toks(s){
+  return String(s||"").replace(/\u0301/g,"").split(/[\s\-\u2010-\u2015]+/).map(function(t){
+    var raw=t.replace(/[^\p{L}\p{N}]/gu,"");return {raw:raw,k:raw.toLowerCase().replace(/ё/g,"е")};
+  }).filter(function(t){return t.k});
+}
+function norm(s){return toks(s).map(function(t){return t.k}).join(" ")}
+function lcs(a,b){
+  var n=a.length,m=b.length,L=[],i,j;
+  for(i=0;i<=n;i++){L.push(new Array(m+1).fill(0))}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=a[i].k===b[j].k?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var ua=a.map(function(){return false}),ub=b.map(function(){return false});i=0;j=0;
+  while(i<n&&j<m){if(a[i].k===b[j].k){ua[i]=ub[j]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return {len:L[0][0],ua:ua,ub:ub};
+}
+function check(input,p){
+  var cands=[p.ru].concat(p.alts||[]),u=toks(input),best=null;
+  for(var c=0;c<cands.length;c++){
+    var t=toks(cands[c]);
+    if(u.length&&norm(input)===norm(cands[c]))return {ok:true,match:cands[c],u:u,t:t,d:lcs(u,t)};
+    var d=lcs(u,t),score=d.len*2-Math.abs(t.length-u.length)*0.1;
+    if(!best||score>best.score)best={score:score,t:t,d:d,match:cands[c]};
+  }
+  return {ok:false,match:best.match,u:u,t:best.t,d:best.d};
+}
+window.IslandsCheck={check:check,norm:norm};
+
+// ---------- speech out ----------
+var plays=0;
+function speak(text,rate){
+  window.__islandsLastSpoken={text:text,rate:rate,at:Date.now()};
+  var s=window.speechSynthesis;
+  if(!s||typeof window.SpeechSynthesisUtterance!=="function"){toast("This browser can’t speak text. Try Chrome.");return}
+  var u=new SpeechSynthesisUtterance(String(text).replace(/\u0301/g,""));u.lang="ru-RU";u.rate=rate;
+  var v=window.RuSpeech&&RuSpeech.voice&&RuSpeech.voice();if(v)u.voice=v;
+  try{if(s.speaking||s.pending){s.cancel();setTimeout(function(){s.speak(u)},60)}else s.speak(u)}catch(e){}
+}
+var tt=null;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(tt);tt=setTimeout(function(){t.classList.add("hidden")},3500)}
+
+// ---------- speech in (optional) ----------
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+
+// ---------- SRS ----------
+function isDue(c,t){return c&&c.reps>0&&c.due<=t}
+function counts(){
+  var t=today(),due=0,learned=0;
+  for(var id in S.cards){var c=S.cards[id];if(!P[id])continue;if(c.reps>0)learned++;if(isDue(c,t))due++}
+  var scope=S.island==="all"?ORDER:ISL[S.island].ids,nw=scope.filter(function(id){return !S.cards[id]}).length;
+  return {due:due,learned:learned,nw:nw};
+}
+function buildSession(extra){
+  var t=today(),items=[],have={};
+  var due=Object.keys(S.cards).filter(function(id){return P[id]&&isDue(S.cards[id],t)})
+    .sort(function(a,b){return S.cards[a].due<S.cards[b].due?-1:S.cards[a].due>S.cards[b].due?1:ORDER.indexOf(a)-ORDER.indexOf(b)});
+  due.slice(0,SIZE).forEach(function(id){items.push({id:id,kind:"review"});have[id]=1});
+  var scope=S.island==="all"?ORDER:ISL[S.island].ids;
+  for(var i=0;i<scope.length&&items.length<SIZE;i++){var id=scope[i];if(!S.cards[id]&&!have[id]){items.push({id:id,kind:"new"});have[id]=1}}
+  if(extra&&items.length<SIZE){ // nothing new left: review learned phrases early, soonest due first
+    Object.keys(S.cards).filter(function(id){return P[id]&&!have[id]&&S.cards[id].reps>0})
+      .sort(function(a,b){return S.cards[a].due<S.cards[b].due?-1:1}).slice(0,SIZE-items.length)
+      .forEach(function(id){items.push({id:id,kind:"review"})});
+  }
+  S.session={date:t,items:items,i:0,stage:items.length?stageFor(items[0]):"done",extra:!!extra,answer:null};
+  save();
+}
+function stageFor(it){return it.kind==="new"?"shadow":"recall"}
+function grade(g){
+  var ss=S.session,it=ss.items[ss.i],t=today(),c=S.cards[it.id]||{box:-1,reps:0,lapses:0,due:t};
+  if(g==="again"){c.box=0;c.lapses++;c.due=addDays(t,1);
+    if(!ss.items.some(function(x,k){return k>ss.i&&x.id===it.id})&&it.kind!=="again")ss.items.push({id:it.id,kind:"again"});}
+  else if(it.kind==="again"){c.box=0;c.due=addDays(t,1)} // relearned today: start over tomorrow
+  else{c.box=Math.min(6,Math.max(0,c.box+(g==="easy"?2:1)));c.due=addDays(t,INT[c.box])}
+  c.reps++;c.last=t;S.cards[it.id]=c;
+  if(S.streak.last!==t){S.streak.count=(S.streak.last===addDays(t,-1))?S.streak.count+1:1;S.streak.last=t}
+  S.history[t]=(S.history[t]||0)+1;
+  ss.i++;ss.answer=null;ss.stage=ss.i<ss.items.length?stageFor(ss.items[ss.i]):"done";
+  save();render();
+}
+
+// ---------- rendering ----------
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ruHtml(s){return esc(window.RuSpeech?RuSpeech.accent(s):s)}
+function tagsFor(it,stageLbl){
+  var p=P[it.id],i=ISL[p.island];
+  var k=it.kind==="new"?'<span class="tag pos">New<\/span>':it.kind==="again"?'<span class="tag again">Again<\/span>':'<span class="tag">Review<\/span>';
+  return '<div class="meta">'+k+'<span class="tag">'+esc(i.icon+" "+i.en)+'<\/span><span>'+esc(stageLbl)+'<\/span><\/div>';
+}
+function header(){
+  var c=counts();$("iDue").textContent=c.due;$("iLearned").textContent=c.learned;$("iNew").textContent=c.nw;$("iStreak").textContent=S.streak.last===today()||S.streak.last===addDays(today(),-1)?S.streak.count:0;
+  var ss=S.session,n=ss?ss.items.length:0,i=ss?Math.min(ss.i,n):0;
+  $("iBar").style.width=(n?Math.round(100*i/n):0)+"%";
+  $("iProg").textContent=ss&&n?(ss.extra?"Extra practice: ":"Today: ")+i+" / "+n+" phrases":"";
+  var sel=$("islandSel");sel.innerHTML='<option value="all">New phrases from: all islands, in order<\/option>'+DATA.islands.map(function(isl){
+    var l=isl.ids.filter(function(id){return S.cards[id]&&S.cards[id].reps>0}).length;
+    return '<option value="'+isl.id+'">'+esc(isl.icon+" "+isl.en+" · "+isl.ru+" ("+l+"/"+isl.ids.length+")")+'<\/option>'}).join("");
+  sel.value=S.island;
+}
+function render(){
+  header();var ss=S.session;
+  if(!ss||ss.stage==="done"||!ss.items.length)return renderDone();
+  var it=ss.items[ss.i];if(!it||!P[it.id]){ss.i++;ss.stage=ss.i<ss.items.length?stageFor(ss.items[ss.i]):"done";save();return render()}
+  if(ss.stage==="shadow")renderShadow(it);else renderRecall(it);
+}
+function renderShadow(it){
+  var p=P[it.id];plays=0;
+  card.innerHTML=tagsFor(it,"Step 1 of 2 · Listen & shadow")+
+    '<div class="ru-big" id="shRu">'+ruHtml(p.ru)+'<\/div><div class="en-sub" id="shEn">'+esc(p.en)+'<\/div>'+
+    (p.note?'<div class="note" id="shNote">'+esc(p.note)+'<\/div>':'')+
+    '<div class="plays"><button class="btn" id="playN" type="button">▶ Normal<\/button><button class="btn quiet" id="playS" type="button">🐢 Slow<\/button><\/div>'+
+    '<div class="pcount" id="pCount">Play it as often as you like and say it out loud with the voice.<\/div>'+
+    '<button class="btn" id="repBtn" type="button">I repeated it → Recall<\/button>';
+  var bump=function(){plays++;$("pCount").textContent="Played "+plays+(plays===1?" time":" times")+" — say it out loud with the voice."};
+  $("playN").onclick=function(){speak(p.ru,1);bump()};
+  $("playS").onclick=function(){speak(p.ru,SLOW);bump()};
+  $("repBtn").onclick=function(){S.session.stage="recall";save();render()};
+}
+function renderRecall(it){
+  var p=P[it.id],ss=S.session;
+  card.innerHTML=tagsFor(it,it.kind==="new"?"Step 2 of 2 · Recall":"Recall")+
+    '<div class="muted">Say it in Russian:<\/div><div class="en-big" id="rcEn">'+esc(p.en)+'<\/div>'+
+    '<div class="rcrow"><input type="text" id="rcIn" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the Russian…" aria-label="Your Russian">'+
+    (SR?'<button class="mic" id="micBtn" type="button" aria-label="Say it (speech check)" title="Say it">🎤<\/button>':'')+'<\/div>'+
+    '<div class="heard hidden" id="heard"><\/div>'+
+    '<button class="btn" id="checkBtn" type="button">Check<\/button>'+
+    '<button class="linkbtn" id="showBtn" type="button">I don’t know — show me<\/button>'+
+    '<div id="rcRes"><\/div>';
+  var inp=$("rcIn");
+  if(ss.answer){inp.value=ss.answer.text;showResult(p,ss.answer.text,ss.answer.spoken,true)}
+  else setTimeout(function(){try{inp.focus()}catch(e){}},30);
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();if(!$("rcRes").innerHTML)doCheck(false)}});
+  $("checkBtn").onclick=function(){doCheck(false)};
+  $("showBtn").onclick=function(){doCheck(false,true)};
+  if(SR)$("micBtn").onclick=listen;
+  function doCheck(spoken,giveUp){
+    var v=giveUp?"":inp.value;if(!giveUp&&!v.trim()){inp.focus();return}
+    ss.answer={text:v,spoken:!!spoken};save();showResult(p,v,spoken,false);
+  }
+  var rec=null;
+  function listen(){
+    var b=$("micBtn");if(rec){try{rec.stop()}catch(e){}return}
+    try{rec=new SR()}catch(e){toast("Speech recognition isn’t available here.");return}
+    rec.lang="ru-RU";rec.interimResults=false;rec.maxAlternatives=5;
+    b.classList.add("on");$("heard").classList.remove("hidden");$("heard").textContent="Listening… say the phrase in Russian.";
+    rec.onresult=function(e){
+      var alts=[],r=e.results[0];for(var k=0;k<r.length;k++)alts.push(r[k].transcript);
+      var pick=alts.filter(function(a){return check(a,p).ok})[0]||alts[0]||"";
+      inp.value=pick;$("heard").textContent="Heard: «"+pick+"»";doCheck(true);
+    };
+    rec.onerror=function(e){$("heard").textContent=e.error==="not-allowed"?"Microphone access was blocked. Allow it in the browser settings, or just type.":"Didn’t catch that — try again or type it."};
+    rec.onend=function(){rec=null;b.classList.remove("on")};
+    try{rec.start()}catch(e){rec=null;b.classList.remove("on")}
+  }
+}
+function wordsHtml(list,used,cls){return list.map(function(t,k){return '<span class="w '+(used[k]?"ok":cls)+'">'+esc(t.raw)+'<\/span>'}).join(" ")}
+function showResult(p,text,spoken,restored){
+  var r=check(text,p),box=$("rcRes"),giveUp=!text.trim();
+  $("checkBtn").classList.add("hidden");$("showBtn").classList.add("hidden");$("rcIn").readOnly=true;
+  if($("micBtn"))$("micBtn").disabled=true;
+  var h='<div class="fb '+(r.ok?"ok":"bad")+'" id="rcFb"><strong>'+(r.ok?"Верно! ✓":giveUp?"Here it is:":"Не совсем — almost!")+'<\/strong>';
+  if(!r.ok&&!giveUp){
+    h+='<div class="dlbl">You '+(spoken?"said":"wrote")+'<\/div><div class="diff" id="dUser">'+wordsHtml(r.u,r.d.ua,"bad")+'<\/div>';
+    h+='<div class="dlbl">Correct<\/div><div class="diff" id="dRight">'+wordsHtml(r.t,r.d.ub,"miss")+'<\/div>';
+  }
+  h+='<div class="ru-big" id="rcRu" style="margin-top:8px">'+ruHtml(r.ok?r.match:p.ru)+'<\/div>';
+  if(r.ok&&norm(r.match)!==norm(p.ru))h+='<div class="muted">Also common: '+ruHtml(p.ru)+'<\/div>';
+  if(p.note)h+='<div class="note">'+esc(p.note)+'<\/div>';
+  h+='<div class="plays"><button class="btn" id="playN2" type="button">▶ Normal<\/button><button class="btn quiet" id="playS2" type="button">🐢 Slow<\/button><\/div><\/div>';
+  var sug=r.ok?"good":"again";
+  h+='<div class="grades" role="group" aria-label="How well did you know it?">'+
+    '<button class="btn again'+(sug==="again"?" sugg":"")+'" id="gAgain" type="button">Again<small>tomorrow + later today<\/small><\/button>'+
+    '<button class="btn'+(sug==="good"?" sugg":"")+'" id="gGood" type="button">Good<small>'+ivl("good",p.id)+'<\/small><\/button>'+
+    '<button class="btn" id="gEasy" type="button">Easy<small>'+ivl("easy",p.id)+'<\/small><\/button><\/div>';
+  box.innerHTML=h;
+  $("playN2").onclick=function(){speak(p.ru,1)};$("playS2").onclick=function(){speak(p.ru,SLOW)};
+  $("gAgain").onclick=function(){grade("again")};$("gGood").onclick=function(){grade("good")};$("gEasy").onclick=function(){grade("easy")};
+  if(!restored)speak(p.ru,1);
+  setTimeout(function(){var b=$(sug==="again"?"gAgain":"gGood");if(b)try{b.focus({preventScroll:true})}catch(e){}},30);
+}
+function ivl(g,id){var ss=S.session,it=ss&&ss.items[ss.i];if(it&&it.kind==="again")return "in 1 day";var c=S.cards[id],box=c?c.box:-1,nb=Math.min(6,Math.max(0,box+(g==="easy"?2:1))),d=INT[nb];return "in "+d+(d===1?" day":" days")}
+function renderDone(){
+  var c=counts(),t=today(),n=S.history[t]||0,ss=S.session;
+  var rows=DATA.islands.map(function(isl){var l=isl.ids.filter(function(id){return S.cards[id]&&S.cards[id].reps>0}).length;
+    return '<div class="irow"><span>'+esc(isl.icon+" "+isl.en)+'<\/span><span>'+l+" / "+isl.ids.length+'<\/span><\/div>'}).join("");
+  card.innerHTML='<div class="done"><h2>'+(ss&&ss.items.length?(ss.extra?"Extra round done! 🎉":"Today’s 10 are done! 🎉"):"All caught up")+'<\/h2>'+
+    '<p class="muted" id="doneMsg">'+n+' answers today · '+c.due+' due · '+c.nw+' new left in this choice. Come back tomorrow for reviews.<\/p>'+
+    '<button class="btn" id="moreBtn" type="button">Practice more (another 10)<\/button>'+
+    '<div class="ilist" id="iList">'+rows+'<\/div><\/div>';
+  $("moreBtn").onclick=function(){buildSession(true);render()};
+}
+
+// ---------- wiring ----------
+load();
+if(!S.session||S.session.date!==today())buildSession(false);
+$("islandSel").addEventListener("change",function(){
+  S.island=this.value;var ss=S.session;
+  // keep what's already been done or started; refill the rest from the chosen island
+  if(ss&&ss.stage!=="done"){
+    var keep=ss.items.slice(0,ss.i+1),have={};keep.forEach(function(x){have[x.id]=1});
+    var rest=ss.items.slice(ss.i+1).filter(function(x){return x.kind!=="new"});
+    rest.forEach(function(x){have[x.id]=1});
+    var scope=S.island==="all"?ORDER:ISL[S.island].ids,target=Math.max(SIZE,keep.length+rest.length),add=[];
+    if(ss.items[ss.i]&&ss.items[ss.i].kind==="new"&&ss.stage==="shadow"&&!ss.answer){keep.pop();delete have[ss.items[ss.i].id]}
+    for(var i=0;i<scope.length&&keep.length+rest.length+add.length<target;i++){var id=scope[i];if(!S.cards[id]&&!have[id]){add.push({id:id,kind:"new"});have[id]=1}}
+    ss.items=keep.concat(rest,add);
+    if(ss.i>=ss.items.length)ss.stage="done";else ss.stage=ss.answer?ss.stage:stageFor(ss.items[ss.i]);
+  }else if(ss&&ss.stage==="done"){/* picker applies to the next round */}
+  save();render();
+});
+$("resetI").addEventListener("click",function(){if(confirm("Reset all Language Islands progress on this device?")){S=blank();buildSession(false);render()}});
+render();
+window.IslandsDebug={state:function(){return S},today:today};
+})();
+
+</script>
+</body>
+</html>

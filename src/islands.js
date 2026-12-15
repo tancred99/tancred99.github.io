@@ -1,0 +1,237 @@
+// Language Islands: daily 10 phrases, listen & shadow -> recall, simple spaced repetition (localStorage).
+(function(){
+"use strict";
+var DATA=JSON.parse(document.getElementById("islandsData").textContent);
+var P={},ORDER=[],ISL={};
+DATA.islands.forEach(function(i){ISL[i.id]=i});
+DATA.phrases.forEach(function(p){P[p.id]=p;ORDER.push(p.id)});
+var KEY="ruDrills.islands.v1",SIZE=10,INT=[1,2,4,7,15,30,60],SLOW=0.6;
+var $=function(id){return document.getElementById(id)};
+var card=$("card");
+
+// ---------- dates ----------
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){var q=new URLSearchParams(location.search).get("today");return q&&/^\d{4}-\d\d-\d\d$/.test(q)?q:ymd(new Date())}
+function addDays(s,n){var a=s.split("-").map(Number),d=new Date(Date.UTC(a[0],a[1]-1,a[2]+n));return d.toISOString().slice(0,10)}
+
+// ---------- state ----------
+function blank(){return {cards:{},streak:{last:"",count:0},island:"all",session:null,history:{}}}
+var S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
+  if(!S||typeof S!=="object")S=blank();var b=blank();for(var k in b)if(!(k in S))S[k]=b[k];
+  if(S.island!=="all"&&!ISL[S.island])S.island="all";}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+// ---------- text checking ----------
+function toks(s){
+  return String(s||"").replace(/\u0301/g,"").split(/[\s\-\u2010-\u2015]+/).map(function(t){
+    var raw=t.replace(/[^\p{L}\p{N}]/gu,"");return {raw:raw,k:raw.toLowerCase().replace(/ё/g,"е")};
+  }).filter(function(t){return t.k});
+}
+function norm(s){return toks(s).map(function(t){return t.k}).join(" ")}
+function lcs(a,b){
+  var n=a.length,m=b.length,L=[],i,j;
+  for(i=0;i<=n;i++){L.push(new Array(m+1).fill(0))}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=a[i].k===b[j].k?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var ua=a.map(function(){return false}),ub=b.map(function(){return false});i=0;j=0;
+  while(i<n&&j<m){if(a[i].k===b[j].k){ua[i]=ub[j]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return {len:L[0][0],ua:ua,ub:ub};
+}
+function check(input,p){
+  var cands=[p.ru].concat(p.alts||[]),u=toks(input),best=null;
+  for(var c=0;c<cands.length;c++){
+    var t=toks(cands[c]);
+    if(u.length&&norm(input)===norm(cands[c]))return {ok:true,match:cands[c],u:u,t:t,d:lcs(u,t)};
+    var d=lcs(u,t),score=d.len*2-Math.abs(t.length-u.length)*0.1;
+    if(!best||score>best.score)best={score:score,t:t,d:d,match:cands[c]};
+  }
+  return {ok:false,match:best.match,u:u,t:best.t,d:best.d};
+}
+window.IslandsCheck={check:check,norm:norm};
+
+// ---------- speech out ----------
+var plays=0;
+function speak(text,rate){
+  window.__islandsLastSpoken={text:text,rate:rate,at:Date.now()};
+  var s=window.speechSynthesis;
+  if(!s||typeof window.SpeechSynthesisUtterance!=="function"){toast("This browser can’t speak text. Try Chrome.");return}
+  var u=new SpeechSynthesisUtterance(String(text).replace(/\u0301/g,""));u.lang="ru-RU";u.rate=rate;
+  var v=window.RuSpeech&&RuSpeech.voice&&RuSpeech.voice();if(v)u.voice=v;
+  try{if(s.speaking||s.pending){s.cancel();setTimeout(function(){s.speak(u)},60)}else s.speak(u)}catch(e){}
+}
+var tt=null;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(tt);tt=setTimeout(function(){t.classList.add("hidden")},3500)}
+
+// ---------- speech in (optional) ----------
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+
+// ---------- SRS ----------
+function isDue(c,t){return c&&c.reps>0&&c.due<=t}
+function counts(){
+  var t=today(),due=0,learned=0;
+  for(var id in S.cards){var c=S.cards[id];if(!P[id])continue;if(c.reps>0)learned++;if(isDue(c,t))due++}
+  var scope=S.island==="all"?ORDER:ISL[S.island].ids,nw=scope.filter(function(id){return !S.cards[id]}).length;
+  return {due:due,learned:learned,nw:nw};
+}
+function buildSession(extra){
+  var t=today(),items=[],have={};
+  var due=Object.keys(S.cards).filter(function(id){return P[id]&&isDue(S.cards[id],t)})
+    .sort(function(a,b){return S.cards[a].due<S.cards[b].due?-1:S.cards[a].due>S.cards[b].due?1:ORDER.indexOf(a)-ORDER.indexOf(b)});
+  due.slice(0,SIZE).forEach(function(id){items.push({id:id,kind:"review"});have[id]=1});
+  var scope=S.island==="all"?ORDER:ISL[S.island].ids;
+  for(var i=0;i<scope.length&&items.length<SIZE;i++){var id=scope[i];if(!S.cards[id]&&!have[id]){items.push({id:id,kind:"new"});have[id]=1}}
+  if(extra&&items.length<SIZE){ // nothing new left: review learned phrases early, soonest due first
+    Object.keys(S.cards).filter(function(id){return P[id]&&!have[id]&&S.cards[id].reps>0})
+      .sort(function(a,b){return S.cards[a].due<S.cards[b].due?-1:1}).slice(0,SIZE-items.length)
+      .forEach(function(id){items.push({id:id,kind:"review"})});
+  }
+  S.session={date:t,items:items,i:0,stage:items.length?stageFor(items[0]):"done",extra:!!extra,answer:null};
+  save();
+}
+function stageFor(it){return it.kind==="new"?"shadow":"recall"}
+function grade(g){
+  var ss=S.session,it=ss.items[ss.i],t=today(),c=S.cards[it.id]||{box:-1,reps:0,lapses:0,due:t};
+  if(g==="again"){c.box=0;c.lapses++;c.due=addDays(t,1);
+    if(!ss.items.some(function(x,k){return k>ss.i&&x.id===it.id})&&it.kind!=="again")ss.items.push({id:it.id,kind:"again"});}
+  else if(it.kind==="again"){c.box=0;c.due=addDays(t,1)} // relearned today: start over tomorrow
+  else{c.box=Math.min(6,Math.max(0,c.box+(g==="easy"?2:1)));c.due=addDays(t,INT[c.box])}
+  c.reps++;c.last=t;S.cards[it.id]=c;
+  if(S.streak.last!==t){S.streak.count=(S.streak.last===addDays(t,-1))?S.streak.count+1:1;S.streak.last=t}
+  S.history[t]=(S.history[t]||0)+1;
+  ss.i++;ss.answer=null;ss.stage=ss.i<ss.items.length?stageFor(ss.items[ss.i]):"done";
+  save();render();
+}
+
+// ---------- rendering ----------
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ruHtml(s){return esc(window.RuSpeech?RuSpeech.accent(s):s)}
+function tagsFor(it,stageLbl){
+  var p=P[it.id],i=ISL[p.island];
+  var k=it.kind==="new"?'<span class="tag pos">New</span>':it.kind==="again"?'<span class="tag again">Again</span>':'<span class="tag">Review</span>';
+  return '<div class="meta">'+k+'<span class="tag">'+esc(i.icon+" "+i.en)+'</span><span>'+esc(stageLbl)+'</span></div>';
+}
+function header(){
+  var c=counts();$("iDue").textContent=c.due;$("iLearned").textContent=c.learned;$("iNew").textContent=c.nw;$("iStreak").textContent=S.streak.last===today()||S.streak.last===addDays(today(),-1)?S.streak.count:0;
+  var ss=S.session,n=ss?ss.items.length:0,i=ss?Math.min(ss.i,n):0;
+  $("iBar").style.width=(n?Math.round(100*i/n):0)+"%";
+  $("iProg").textContent=ss&&n?(ss.extra?"Extra practice: ":"Today: ")+i+" / "+n+" phrases":"";
+  var sel=$("islandSel");sel.innerHTML='<option value="all">New phrases from: all islands, in order</option>'+DATA.islands.map(function(isl){
+    var l=isl.ids.filter(function(id){return S.cards[id]&&S.cards[id].reps>0}).length;
+    return '<option value="'+isl.id+'">'+esc(isl.icon+" "+isl.en+" · "+isl.ru+" ("+l+"/"+isl.ids.length+")")+'</option>'}).join("");
+  sel.value=S.island;
+}
+function render(){
+  header();var ss=S.session;
+  if(!ss||ss.stage==="done"||!ss.items.length)return renderDone();
+  var it=ss.items[ss.i];if(!it||!P[it.id]){ss.i++;ss.stage=ss.i<ss.items.length?stageFor(ss.items[ss.i]):"done";save();return render()}
+  if(ss.stage==="shadow")renderShadow(it);else renderRecall(it);
+}
+function renderShadow(it){
+  var p=P[it.id];plays=0;
+  card.innerHTML=tagsFor(it,"Step 1 of 2 · Listen & shadow")+
+    '<div class="ru-big" id="shRu">'+ruHtml(p.ru)+'</div><div class="en-sub" id="shEn">'+esc(p.en)+'</div>'+
+    (p.note?'<div class="note" id="shNote">'+esc(p.note)+'</div>':'')+
+    '<div class="plays"><button class="btn" id="playN" type="button">▶ Normal</button><button class="btn quiet" id="playS" type="button">🐢 Slow</button></div>'+
+    '<div class="pcount" id="pCount">Play it as often as you like and say it out loud with the voice.</div>'+
+    '<button class="btn" id="repBtn" type="button">I repeated it → Recall</button>';
+  var bump=function(){plays++;$("pCount").textContent="Played "+plays+(plays===1?" time":" times")+" — say it out loud with the voice."};
+  $("playN").onclick=function(){speak(p.ru,1);bump()};
+  $("playS").onclick=function(){speak(p.ru,SLOW);bump()};
+  $("repBtn").onclick=function(){S.session.stage="recall";save();render()};
+}
+function renderRecall(it){
+  var p=P[it.id],ss=S.session;
+  card.innerHTML=tagsFor(it,it.kind==="new"?"Step 2 of 2 · Recall":"Recall")+
+    '<div class="muted">Say it in Russian:</div><div class="en-big" id="rcEn">'+esc(p.en)+'</div>'+
+    '<div class="rcrow"><input type="text" id="rcIn" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the Russian…" aria-label="Your Russian">'+
+    (SR?'<button class="mic" id="micBtn" type="button" aria-label="Say it (speech check)" title="Say it">🎤</button>':'')+'</div>'+
+    '<div class="heard hidden" id="heard"></div>'+
+    '<button class="btn" id="checkBtn" type="button">Check</button>'+
+    '<button class="linkbtn" id="showBtn" type="button">I don’t know — show me</button>'+
+    '<div id="rcRes"></div>';
+  var inp=$("rcIn");
+  if(ss.answer){inp.value=ss.answer.text;showResult(p,ss.answer.text,ss.answer.spoken,true)}
+  else setTimeout(function(){try{inp.focus()}catch(e){}},30);
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();if(!$("rcRes").innerHTML)doCheck(false)}});
+  $("checkBtn").onclick=function(){doCheck(false)};
+  $("showBtn").onclick=function(){doCheck(false,true)};
+  if(SR)$("micBtn").onclick=listen;
+  function doCheck(spoken,giveUp){
+    var v=giveUp?"":inp.value;if(!giveUp&&!v.trim()){inp.focus();return}
+    ss.answer={text:v,spoken:!!spoken};save();showResult(p,v,spoken,false);
+  }
+  var rec=null;
+  function listen(){
+    var b=$("micBtn");if(rec){try{rec.stop()}catch(e){}return}
+    try{rec=new SR()}catch(e){toast("Speech recognition isn’t available here.");return}
+    rec.lang="ru-RU";rec.interimResults=false;rec.maxAlternatives=5;
+    b.classList.add("on");$("heard").classList.remove("hidden");$("heard").textContent="Listening… say the phrase in Russian.";
+    rec.onresult=function(e){
+      var alts=[],r=e.results[0];for(var k=0;k<r.length;k++)alts.push(r[k].transcript);
+      var pick=alts.filter(function(a){return check(a,p).ok})[0]||alts[0]||"";
+      inp.value=pick;$("heard").textContent="Heard: «"+pick+"»";doCheck(true);
+    };
+    rec.onerror=function(e){$("heard").textContent=e.error==="not-allowed"?"Microphone access was blocked. Allow it in the browser settings, or just type.":"Didn’t catch that — try again or type it."};
+    rec.onend=function(){rec=null;b.classList.remove("on")};
+    try{rec.start()}catch(e){rec=null;b.classList.remove("on")}
+  }
+}
+function wordsHtml(list,used,cls){return list.map(function(t,k){return '<span class="w '+(used[k]?"ok":cls)+'">'+esc(t.raw)+'</span>'}).join(" ")}
+function showResult(p,text,spoken,restored){
+  var r=check(text,p),box=$("rcRes"),giveUp=!text.trim();
+  $("checkBtn").classList.add("hidden");$("showBtn").classList.add("hidden");$("rcIn").readOnly=true;
+  if($("micBtn"))$("micBtn").disabled=true;
+  var h='<div class="fb '+(r.ok?"ok":"bad")+'" id="rcFb"><strong>'+(r.ok?"Верно! ✓":giveUp?"Here it is:":"Не совсем — almost!")+'</strong>';
+  if(!r.ok&&!giveUp){
+    h+='<div class="dlbl">You '+(spoken?"said":"wrote")+'</div><div class="diff" id="dUser">'+wordsHtml(r.u,r.d.ua,"bad")+'</div>';
+    h+='<div class="dlbl">Correct</div><div class="diff" id="dRight">'+wordsHtml(r.t,r.d.ub,"miss")+'</div>';
+  }
+  h+='<div class="ru-big" id="rcRu" style="margin-top:8px">'+ruHtml(r.ok?r.match:p.ru)+'</div>';
+  if(r.ok&&norm(r.match)!==norm(p.ru))h+='<div class="muted">Also common: '+ruHtml(p.ru)+'</div>';
+  if(p.note)h+='<div class="note">'+esc(p.note)+'</div>';
+  h+='<div class="plays"><button class="btn" id="playN2" type="button">▶ Normal</button><button class="btn quiet" id="playS2" type="button">🐢 Slow</button></div></div>';
+  var sug=r.ok?"good":"again";
+  h+='<div class="grades" role="group" aria-label="How well did you know it?">'+
+    '<button class="btn again'+(sug==="again"?" sugg":"")+'" id="gAgain" type="button">Again<small>tomorrow + later today</small></button>'+
+    '<button class="btn'+(sug==="good"?" sugg":"")+'" id="gGood" type="button">Good<small>'+ivl("good",p.id)+'</small></button>'+
+    '<button class="btn" id="gEasy" type="button">Easy<small>'+ivl("easy",p.id)+'</small></button></div>';
+  box.innerHTML=h;
+  $("playN2").onclick=function(){speak(p.ru,1)};$("playS2").onclick=function(){speak(p.ru,SLOW)};
+  $("gAgain").onclick=function(){grade("again")};$("gGood").onclick=function(){grade("good")};$("gEasy").onclick=function(){grade("easy")};
+  if(!restored)speak(p.ru,1);
+  setTimeout(function(){var b=$(sug==="again"?"gAgain":"gGood");if(b)try{b.focus({preventScroll:true})}catch(e){}},30);
+}
+function ivl(g,id){var ss=S.session,it=ss&&ss.items[ss.i];if(it&&it.kind==="again")return "in 1 day";var c=S.cards[id],box=c?c.box:-1,nb=Math.min(6,Math.max(0,box+(g==="easy"?2:1))),d=INT[nb];return "in "+d+(d===1?" day":" days")}
+function renderDone(){
+  var c=counts(),t=today(),n=S.history[t]||0,ss=S.session;
+  var rows=DATA.islands.map(function(isl){var l=isl.ids.filter(function(id){return S.cards[id]&&S.cards[id].reps>0}).length;
+    return '<div class="irow"><span>'+esc(isl.icon+" "+isl.en)+'</span><span>'+l+" / "+isl.ids.length+'</span></div>'}).join("");
+  card.innerHTML='<div class="done"><h2>'+(ss&&ss.items.length?(ss.extra?"Extra round done! 🎉":"Today’s 10 are done! 🎉"):"All caught up")+'</h2>'+
+    '<p class="muted" id="doneMsg">'+n+' answers today · '+c.due+' due · '+c.nw+' new left in this choice. Come back tomorrow for reviews.</p>'+
+    '<button class="btn" id="moreBtn" type="button">Practice more (another 10)</button>'+
+    '<div class="ilist" id="iList">'+rows+'</div></div>';
+  $("moreBtn").onclick=function(){buildSession(true);render()};
+}
+
+// ---------- wiring ----------
+load();
+if(!S.session||S.session.date!==today())buildSession(false);
+$("islandSel").addEventListener("change",function(){
+  S.island=this.value;var ss=S.session;
+  // keep what's already been done or started; refill the rest from the chosen island
+  if(ss&&ss.stage!=="done"){
+    var keep=ss.items.slice(0,ss.i+1),have={};keep.forEach(function(x){have[x.id]=1});
+    var rest=ss.items.slice(ss.i+1).filter(function(x){return x.kind!=="new"});
+    rest.forEach(function(x){have[x.id]=1});
+    var scope=S.island==="all"?ORDER:ISL[S.island].ids,target=Math.max(SIZE,keep.length+rest.length),add=[];
+    if(ss.items[ss.i]&&ss.items[ss.i].kind==="new"&&ss.stage==="shadow"&&!ss.answer){keep.pop();delete have[ss.items[ss.i].id]}
+    for(var i=0;i<scope.length&&keep.length+rest.length+add.length<target;i++){var id=scope[i];if(!S.cards[id]&&!have[id]){add.push({id:id,kind:"new"});have[id]=1}}
+    ss.items=keep.concat(rest,add);
+    if(ss.i>=ss.items.length)ss.stage="done";else ss.stage=ss.answer?ss.stage:stageFor(ss.items[ss.i]);
+  }else if(ss&&ss.stage==="done"){/* picker applies to the next round */}
+  save();render();
+});
+$("resetI").addEventListener("click",function(){if(confirm("Reset all Language Islands progress on this device?")){S=blank();buildSession(false);render()}});
+render();
+window.IslandsDebug={state:function(){return S},today:today};
+})();
