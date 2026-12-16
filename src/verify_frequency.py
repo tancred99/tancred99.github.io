@@ -16,9 +16,13 @@ NI = re.compile(r"\b(никогда|ничего|ничто|никто|нико�
 WORD = re.compile(r"[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)?")
 def filled(e, opt): return e["s"].replace("___", opt)
 def clauses(s): return re.split(r"[.!?:—]|, (?:а|но|когда|поэтому|кроме)\b", s)
+def has_verb(c):
+    return any(M.parse(w)[0].tag.POS in ("VERB", "INFN") for w in WORD.findall(c))
 def neg_ok(s):
     # each clause that contains a ни-word must also contain the particle не (not «ни» alone, not «не ни…»)
+    # a verbless one-word answer (— Никому. / — Нигде. / — Ничего особенного.) needs no не
     for c in clauses(s):
+        if NI.search(c) and not has_verb(c) and not re.search(r"\bне(?:т)?\b", c, re.I): continue
         # «нет» (не + есть) also counts: ничего нет, никого нет
         if NI.search(c) and not re.search(r"\bне(?:т)?\b", c, re.I): return False
         if re.search(r"\bне\s+(никогда|ничего|никто)\b", c, re.I): return False
@@ -29,6 +33,7 @@ unknown = set(); meaning = []
 assert neg_ok("Я никогда не пью водку.") and not neg_ok("Я никогда пью водку.") and not neg_ok("Я не никогда пью водку.")
 assert neg_ok("Я иногда не работаю в субботу.") and not neg_ok("Я ни разу был в Москве.")
 assert neg_ok("В холодильнике ничего нет.") and neg_ok("Никого нет дома.")
+assert neg_ok("— Кому ты звонил? — Никому.") and not neg_ok("Я никому звонил.")
 for e in F:
     if e["s"].count("___") != 1: errs.append("blank count %d" % e["id"])
     if e["a"] in e["d"] or len(set(e["d"])) != len(e["d"]) or len(e["d"]) < 2: errs.append("options %d" % e["id"])
@@ -43,7 +48,7 @@ for e in F:
     if re.search(r"\b(всегда|часто|редко)\s+не\b", good, re.I) and e["sub"].startswith("context"):
         errs.append("positive adverb + не in answer %d" % e["id"])
     # gap items whose sentence has «___ не» need a negative answer (никогда, ни разу, почти никогда) and vice versa
-    if e["s"].startswith("___") is False and "___ не " in e["s"] and e["a"].lower() not in ("никогда", "ни разу", "почти никогда", "ничего", "никто", "никого", "никому", "никуда", "нигде", "ничем"):
+    if e["s"].startswith("___") is False and "___ не " in e["s"] and e["a"].lower() not in ("никогда", "ни разу", "почти никогда", "ничего", "никто", "никого", "никому", "никуда", "нигде", "ничем") and not e["a"].lower().startswith("ни "):
         errs.append("blank before не but answer is %s (%d)" % (e["a"], e["id"]))
     # any distractor that keeps a ни-word and is grammatical by this rule would be a second right answer for sentence items
     if e.get("choiceOnly"):

@@ -64,7 +64,7 @@ function newNumbersSession(){
 function lessonItems(L){
   var parts=[];L.exercises.forEach(function(e){if(parts.indexOf(e.part)<0)parts.push(e.part)});
   var out=[];parts.forEach(function(p){
-    out=out.concat(shuffle(L.exercises.map(function(e,i){var x=clone(e);x.id=L.id+":"+i;x.cat="lesson";x.catLabel="Lesson "+L.n;return x}).filter(function(e){return e.part===p})))});
+    out=out.concat(shuffle(L.exercises.map(function(e,i){var x=clone(e);x.id=L.id+":"+i;x.cat="lesson";x.catLabel=(L.n!=null||L.review)?lessonName(L):"Lesson";return x}).filter(function(e){return e.part===p})))});
   return out;
 }
 function pool(){
@@ -367,7 +367,7 @@ function renderLesson(a,L){
 function renderLessonHead(){
   var L=COURSE.lessons[st.lid];if(!L)return;
   var part=st.cur&&st.cur.e.part?L.parts[st.cur.e.part]:"Results";
-  $("lessCtl").innerHTML='<button class="back" data-lread="1">← '+esc(lessonName(L))+'</button><div class="lt2"><b>'+esc(part||"")+'</b>'+esc(L.title)+'</div>';
+  $("lessCtl").innerHTML='<button class="back" data-lread="1">← '+esc((L.n!=null||L.review)?lessonName(L):"Lesson")+'</button><div class="lt2"><b>'+esc(part||"")+'</b>'+esc(L.title)+'</div>';
 }
 function lessonComplete(c){
   var L=COURSE.lessons[st.lid],n=L.exercises.length,first=st.first,pct=Math.round(100*first/n);

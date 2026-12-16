@@ -2279,6 +2279,7 @@ def build():
     build_kotoryy_bank()
     build_indef_bank()
     build_set6_bank()
+    build_negpron_bank()
 
 
 def build_l9_bank():
@@ -6585,6 +6586,98 @@ def build_set6_bank():
     for r in rows:
         lv, cat, sub, snt, base, a, d, ex, tr, gl = r[:10]
         add(lv, cat, sub, snt, base, a, d, ex, tr, gl, alt=(r[10].get("alt") if len(r) > 10 else None))
+
+
+def build_negpron_bank():
+    """Tutor notes set 7: the ни- series (никто / ничто declension, ни с кем split, нигде / никуда,
+    никакой + genitive, short answers, ни одного / ни одной) plus может быть / возможно / вероятно.
+    Append-only: called last from build(), so ids start at 2038. All items go into existing pools.
+    """
+    A, B = "A1-A2", "B1-C1"
+    NEG = "multiple negation: никто, ничего, никуда + не"
+    CTX = "context clues: which adverb?"
+    NI = "A preposition sits in the middle of a ни- pronoun: "
+    DN = " The verb still has не (the Russian double negative)."
+    MPV = " может быть = maybe (everyday); возможно = possibly, it’s possible; вероятно = probably."
+    rows = [
+        # --- никто / ничто in the case the verb wants (10) ---
+        (B, "frequency", NEG, "Я ___ не писал на этой неделе, было много работы.", "никто", "никому", ["никого", "никем", "кому-то"],
+         "писать кому? takes the dative: никому." + DN, "I didn't write to anybody this week; there was a lot of work.", []),
+        (B, "frequency", NEG, "В клубе я ___ не знал, кроме бармена.", "никто", "никого", ["никому", "никем", "кого-нибудь"],
+         "знать кого? — animate direct object, so the accusative = genitive form: никого." + DN, "At the club I didn't know anybody except the bartender.", ["бармен: bartender"]),
+        (B, "frequency", NEG, "Отец ___ не боится, даже быка.", "ничто", "ничего", ["ничему", "ничем", "ничто"],
+         "бояться + genitive: ничего (and быка)." + DN, "Father isn't afraid of anything, not even the bull.", ["бык: bull"]),
+        (B, "frequency", NEG, "Мы ___ не обсуждали на собрании, всё отложили.", "ничто", "ничего", ["ничему", "ничем", "что-нибудь"],
+         "“Nothing” as a direct object after не is the genitive ничего, not ничто.", "We didn't discuss anything at the meeting; we postponed everything.", ["собрание: meeting", "отложить: to postpone"]),
+        (B, "frequency", NEG, "Моя дочь ___ не занимается после школы.", "ничто", "ничем", ["ничего", "ничему", "ни о чём"],
+         "заниматься + instrumental: ничем." + DN, "My daughter doesn't do anything (no activities) after school.", []),
+        (B, "frequency", NEG, "___ из соседей не пришёл помочь с сеном.", "никто", "Никто", ["Никого", "Никому", "Кто-нибудь"],
+         "никто is the subject (nominative) and takes a masculine singular verb: никто не пришёл.", "None of the neighbors came to help with the hay.", ["сено: hay"]),
+        (B, "frequency", NEG, "Сегодня на ферме ___ не случилось, всё спокойно.", "ничто", "ничего", ["ничему", "ничем", "что-то"],
+         "Everyday Russian: Ничего не случилось (genitive of negation). ничто as a subject is bookish.", "Nothing happened on the farm today; everything is calm.", []),
+        (B, "frequency", NEG, "Я ___ не рассказывал о подарке, это сюрприз.", "никто", "никому", ["никого", "никем", "ни о ком"],
+         "рассказывать кому? takes the dative: никому." + DN, "I haven't told anybody about the present; it's a surprise.", []),
+        (B, "frequency", NEG, "Батюшка ___ не отказывает в помощи.", "никто", "никому", ["никого", "никем", "ни с кем"],
+         "отказывать кому? takes the dative: никому." + DN, "Father (the priest) never refuses anybody help.", ["отказывать: to refuse"]),
+        (B, "frequency", NEG, "— Кому ты звонил? — ___.", "никто", "Никому", ["Никого", "Ни с кем", "Кому-то"],
+         "A one-word answer keeps the case of the question: кому? → Никому. No verb, so no не.", "“Who did you call?” “Nobody.”", []),
+        # --- ни + preposition + pronoun (6) ---
+        (B, "frequency", NEG, "Я ___ не спорю, я просто спрашиваю.", "никто", "ни с кем", ["с никем", "никому", "никого"],
+         NI + "спорить с кем? → ни с кем, not *с никем.", "I'm not arguing with anybody; I'm just asking.", []),
+        (B, "frequency", NEG, "Вчера я ___ не был в гостях.", "никто", "ни у кого", ["у никого", "никого", "ни к кому"],
+         NI + "быть в гостях у кого? → ни у кого.", "Yesterday I didn't visit anybody.", ["в гостях: visiting, as a guest"]),
+        (B, "frequency", NEG, "Он ___ не жалуется, хотя у него болит спина.", "ничто", "ни на что", ["на ничто", "ничего", "ни о чём"],
+         NI + "жаловаться на что? → ни на что.", "He doesn't complain about anything, although his back hurts.", ["жаловаться: to complain"]),
+        (B, "frequency", NEG, "Мы ___ не думали, просто отдыхали.", "ничто", "ни о чём", ["о ничём", "ничего", "ни о ком"],
+         NI + "думать о чём? → ни о чём, not *о ничём.", "We didn't think about anything; we just relaxed.", []),
+        (B, "frequency", NEG, "— Ты с кем-нибудь говорил об этом? — Нет, ___.", "никто", "ни с кем", ["с никем", "никем", "никого"],
+         NI + "с кем? → ни с кем. A question takes -нибудь; the negative answer takes the ни- series.", "“Did you talk to anybody about this?” “No, nobody.”", []),
+        (B, "frequency", NEG, "Мы не пойдём ___ ресторан сегодня, будем готовить дома.", "никакой", "ни в какой", ["в никакой", "ни в каком", "никакой"],
+         NI + "пойти в + accusative → ни в какой ресторан.", "We won't go to any restaurant today; we'll cook at home.", []),
+        # --- нигде / никуда / никогда (5) ---
+        (B, "frequency", NEG, "Я ___ не ездил на праздники, был дома с семьёй.", "никуда", "никуда", ["нигде", "ниоткуда", "куда-то"],
+         "ездить answers куда? (direction), so никуда. German: nirgendwohin.", "I didn't go anywhere for the holidays; I was home with my family.", []),
+        (B, "frequency", NEG, "Летом мы ___ не отдыхали, работали на ферме.", "нигде", "нигде", ["никуда", "ниоткуда", "где-нибудь"],
+         "отдыхать answers где? (location), so нигде. German: nirgends.", "In summer we didn't vacation anywhere; we worked on the farm.", []),
+        (B, "frequency", NEG, "Моего телефона ___ нет: ни дома, ни в машине.", "нигде", "нигде", ["никуда", "ниоткуда", "где-то"],
+         "нет + location → нигде (где?). нет takes the genitive: моего телефона.", "My phone is nowhere to be found: not at home, not in the car.", []),
+        (B, "frequency", NEG, "Не спеши, мы ___ не опаздываем.", "никуда", "никуда", ["нигде", "ниоткуда", "куда-нибудь"],
+         "опаздывать answers куда? (late for where), so никуда.", "Don't rush; we're not late for anything.", []),
+        (B, "frequency", NEG, "— Где ты была вчера? — ___. Весь день сидела дома.", "нигде", "Нигде", ["Никуда", "Ниоткуда", "Где-то"],
+         "The question is где?, so the answer is Нигде. No verb in the answer, so no не.", "“Where were you yesterday?” “Nowhere. I sat at home all day.”", []),
+        # --- никакой + genitive after negation (5) ---
+        (B, "frequency", NEG, "В деревне нет ___ магазинов, только заправка.", "никакой", "никаких", ["никакие", "никаким", "какие-то"],
+         "нет always takes the genitive: никаких магазинов (genitive plural).", "There are no stores at all in the village, only a gas station.", ["заправка: gas station"]),
+        (B, "frequency", NEG, "Я не получил ___ письма от банка.", "никакой", "никакого", ["никаком", "никаким", "никакому"],
+         "Genitive of negation: не получил никакого письма (neuter genitive singular).", "I didn't get any letter from the bank.", []),
+        (B, "frequency", NEG, "У меня нет ___ вопросов.", "никакой", "никаких", ["никакие", "никаким", "никаком"],
+         "нет + genitive plural: никаких вопросов.", "I have no questions at all.", []),
+        (B, "frequency", NEG, "Он ___ работой не доволен.", "никакой", "никакой", ["никакая", "никакую", "никаким"],
+         "доволен + instrumental; работа is feminine, so никакой работой.", "He isn't happy with any job.", []),
+        (B, "frequency", NEG, "На встрече мы не говорили ___ проектах.", "никакой", "ни о каких", ["о никаких", "ни о каком", "никаких"],
+         NI + "говорить о + prepositional plural → ни о каких проектах.", "At the meeting we didn't talk about any projects.", []),
+        # --- ни одного / ни одной, ничего особенного (4) ---
+        (B, "frequency", NEG, "— Сколько у вас собак? — ___, только кошки.", "ни один", "Ни одной", ["Ни одного", "Ни один", "Ни одна"],
+         "собака is feminine: ни одной (genitive). Natives say this rather than Ноль.", "“How many dogs do you have?” “Not a single one, only cats.”", []),
+        (B, "frequency", NEG, "На стоянке не было ___ машины.", "ни один", "ни одной", ["ни одного", "ни одна", "ни одну"],
+         "не было + genitive; машина is feminine: ни одной машины.", "There wasn't a single car in the parking lot.", ["стоянка: parking lot"]),
+        (B, "frequency", NEG, "Я не пропустил ___ урока в этом месяце.", "ни один", "ни одного", ["ни одной", "ни один", "ни одним"],
+         "Genitive of negation; урок is masculine: ни одного урока.", "I didn't miss a single lesson this month.", []),
+        (B, "frequency", NEG, "— Что вы делали на выходных? — Ничего ___.", "особенный", "особенного", ["особенное", "особенном", "особенным"],
+         "Ничего is genitive, so the adjective is genitive too: Ничего особенного. Compare Ни о чём особенном (prepositional).", "“What did you do on the weekend?” “Nothing special.”", []),
+        # --- может быть / возможно / вероятно (4) ---
+        (A, "frequency", CTX, "Он, ___, уже дома. (probably)", "может быть · возможно · вероятно", "вероятно", ["возможно", "может быть", "никогда"],
+         "“Probably” (more likely than not) = вероятно." + MPV, "He's probably already home.", []),
+        (A, "frequency", CTX, "Это ___, но очень трудно. (possible)", "может быть · возможно · вероятно", "возможно", ["вероятно", "может быть", "никогда"],
+         "Only возможно works as “it is possible”: Это возможно." + MPV, "It's possible, but very hard.", []),
+        (A, "frequency", CTX, "___, я приеду в субботу, но пока не знаю. (maybe — the everyday word)", "может быть · возможно · вероятно", "может быть", ["вероятно", "никогда", "обычно"],
+         "The everyday “maybe” = может быть (set off with a comma)." + MPV, "Maybe I'll come on Saturday, but I don't know yet.", []),
+        (A, "frequency", CTX, "— Что вы будете пить? — Не знаю, ___ вино. (maybe)", "может быть · возможно · вероятно", "может быть", ["вероятно", "никогда", "всегда"],
+         "Not sure → может быть (maybe). вероятно would mean “probably.”" + MPV, "“What will you drink?” “I don't know, maybe wine.”", []),
+    ]
+    for r in rows:
+        lv, cat, sub, snt, base, a, d, ex, tr, gl = r[:10]
+        add(lv, cat, sub, snt, base, a, d, ex, tr, gl)
 
 
 if __name__ == "__main__":

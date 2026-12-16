@@ -526,6 +526,23 @@
 Хорошего вечера!|Have a good evening!|phrase|note=A_wish_in_the_genitive,_short_for_Желаю_хорошего_вечера_(желать_+_genitive),_like_Удачи!_and_Счастливого_пути!
 И тебе того же!|Same to you!|phrase|note=The_reply_to_a_wish_such_as_Хорошего_вечера!_Short_form:_И_тебе!_Polite:_И_вам_того_же!
 
+свиная отбивная|pork chop|phrase|note=отбивная_=_a_chop_or_cutlet_(an_adjective_used_as_a_noun)._«Я_готовлю_свиную_отбивную.»_Accusative:_свиную_отбивную.
+совет директоров|board of directors|phrase|note=«У_нас_была_встреча_совета_директоров.»_=_We_had_a_board_meeting._директоров_is_genitive_plural.
+собрание|meeting, assembly|n|event|pp=на note=A_formal_meeting_of_a_group_(staff,_board,_parish)._встреча_is_any_meeting_or_get-together._«У_нас_было_собрание.»|собрания|собранию|собрание|собранием|собрании|собрания|собраний
+вечеринка|party|f|event|pp=на gpl=вечеринок note=An_informal_party._«У_вас_была_вечеринка?»_На_вечеринке_=_at_the_party.|вечеринки|вечеринке|вечеринку|вечеринкой|вечеринке|вечеринки|вечеринок
+слишком много|too many, too much|adv|note=+_genitive:_слишком_много_котов,_слишком_много_работы._«Сколько_у_вас_котов?_—_Слишком_много!»
+вероятно|probably|adv|note=More_likely_than_not,_like_German_wahrscheinlich._«Он,_вероятно,_уже_дома.»
+возможно|possibly; it’s possible|adv|note=Weaker_than_вероятно,_like_German_möglicherweise._«Это_возможно.»_=_It’s_possible.
+может быть|maybe|adv|note=The_everyday_“maybe”,_German_vielleicht._Set_off_with_a_comma:_«Может_быть,_я_приеду.»
+ни одного / ни одной|not a single one|phrase|note=Answer_to_Сколько…?_instead_of_«Ноль»._ни_одного_for_masculine/neuter,_ни_одной_for_feminine:_Сколько_у_вас_собак?_—_Ни_одной.
+никто|nobody, no one|adv|note=Needs_не_on_the_verb:_«Никто_мне_не_звонил.»_Forms:_никого,_никому,_никем,_ни_о_ком.
+ничего|nothing (not anything)|adv|note=Genitive_of_ничто,_the_usual_form_after_не:_«Я_ничего_не_видел.»_Also_“okay,_not_bad”:_Как_дела?_—_Ничего.
+никогда|never|adv|note=Needs_не:_«Я_никогда_не_был_в_Москве.»_«Никогда_не_покупайте_там_продукты!»
+никуда|(to) nowhere, not anywhere (direction)|adv|note=Answers_куда?_with_motion_verbs:_«Мы_никуда_не_ходили.»_Куда_вы_ездили?_—_Никуда.
+нигде|nowhere, not anywhere (location)|adv|note=Answers_где?:_«Он_нигде_не_был_в_России.»_«Нигде_не_было_больших_зданий.»
+никакой|no, not any (at all)|adj|note=Agrees_like_какой;_genitive_after_не_/_нет:_«Там_нет_никаких_ресторанов.»_With_a_preposition:_ни_в_какой.
+Ни о чём особенном.|Nothing special. (About nothing in particular.)|phrase|note=Answer_to_«О_чём_вы_говорили?»_—_prepositional_after_ни_о_чём._To_«Что_нового?»_say_«Ничего_особенного.»
+Я ездил в Литл-Рок.|I went to Little Rock.|phrase|note=ездить_в_+_accusative_for_a_round_trip._A_woman:_ездила.
 @Films, music and food
 фильм|film, movie|m|thing||фильма|фильму|фильм|фильмом|фильме|фильмы|фильмов
 жанр|genre|m|thing||жанра|жанру|жанр|жанром|жанре|жанры|жанров

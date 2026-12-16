@@ -26,6 +26,7 @@ COURSE = [
   {"n": 9, "id": "L9", "title": "Plurals and the genitive plural", "topic": "пять коров, много друзей; для, кроме, напротив"},
   {"id": "LK", "title": "The relative pronoun который", "topic": "дом, который я купил; друг, которого я видел"},
   {"id": "LI", "title": "Indefinite pronouns: -то, -нибудь, кое-", "topic": "кто-то звонит; купи что-нибудь; я купил кое-что"},
+  {"id": "LN", "title": "Negative pronouns: никто, ничто, никогда, никуда, нигде, никакой", "topic": "я никого не видел; никуда; ни с кем"},
   {"n": 10, "id": "L10", "title": "Adjective agreement", "topic": "новый храм, новая церковь"},
   {"n": 11, "id": "L11", "title": "Aspect: an introduction", "topic": "делать / сделать"},
   {"n": 12, "id": "L12", "title": "Verbs of motion: an introduction", "topic": "идти / ходить, ехать / ездить"},
@@ -1623,6 +1624,9 @@ LESSONS["LK"] = lesson_kotoryy.build(t, ru, exl)
 
 import lesson_indef
 LESSONS["LI"] = lesson_indef.build(t, ru, exl)
+
+import lesson_neg
+LESSONS["LN"] = lesson_neg.build(t, ru, exl)
 
 import numbers_lesson
 NUMBERS = numbers_lesson.build(t, ru, exl)

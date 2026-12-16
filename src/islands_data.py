@@ -80,6 +80,8 @@ ISLANDS = [
    "счёт = bill/check (and also “score”, “account”).",["Можно счёт?","Принесите счёт, пожалуйста."]),
   ("food-10","Можно оплатить картой?","Can I pay by card?",
    "картой = instrumental (by means of a card). Cash: наличными.",["Можно картой?"]),
+  ("food-11","Что вы будете пить? — Я буду пить вино.","What will you have to drink? — I'll have wine.",
+   "будете / буду + imperfective infinitive = compound future. вино = accusative (same as nominative for a neuter thing).",["Что будете пить? — Я буду пить вино.","Что ты будешь пить? — Я буду пить вино."]),
  ]),
  dict(id="shop", ru="В магазине", en="Shopping", icon="🛒", phrases=[
   ("shop-01","Сколько это стоит?","How much does this cost?","стоить agrees with the thing: Сколько стоят яблоки? (plural)",[]),
@@ -129,6 +131,8 @@ ISLANDS = [
    "Animate accusative plural = genitive plural: олени → оленей, дикие индюки → диких индюков.",[]),
   ("farm-10","Может быть, потом заведём коз или овец.","Maybe later we'll get goats or sheep.",
    "завести (животных) = to get/start keeping animals. Animate accusative plural: козы → коз, овцы → овец.",["Может, потом заведём коз или овец."]),
+  ("farm-11","Сколько у вас котов? — Слишком много!","How many cats do you have? — Too many!",
+   "сколько + genitive plural: коты → котов. слишком много = too many. Zero would be «Ни одного».",["Сколько у тебя котов? — Слишком много!"]),
  ]),
  dict(id="family", ru="Семья и дом", en="Family & home", icon="🏡", phrases=[
   ("family-01","Это моя жена.","This is my wife.","это never changes when introducing: Это мой друг, Это моя дочь.",[]),
@@ -178,6 +182,10 @@ ISLANDS = [
    "два/три/четыре + genitive singular (бутылки). вина is genitive (“of wine”). A woman: купила.",["Я купила три бутылки грузинского вина."]),
   ("hol-09","Мы будем готовить баранину.","We're going to cook lamb.","будем + imperfective infinitive = compound future. баранина → баранину (accusative).",[]),
   ("hol-10","Поздравляю с днём рождения!","Happy birthday!","Literally “I congratulate you on your birthday”: с + instrumental (день → днём).",["С днём рождения!"]),
+  ("hol-11","Будет много людей?","Will there be a lot of people?",
+   "будет (singular) with много. After много use людей; after a number use человек (тридцать человек).",["Много людей будет?"]),
+  ("hol-12","Кто к вам придёт в гости?","Who's coming to visit you?",
+   "прийти в гости к + dative = to come to visit someone. кто takes a masculine singular verb: придёт.",["Кто к тебе придёт в гости?"]),
  ]),
  dict(id="plans", ru="Телефон и планы", en="Phone & plans", icon="📱", phrases=[
   ("plans-01","Алло, привет! Ты можешь говорить?","Hello? Hi! Can you talk?","Алло is only for the phone.",["Привет! Ты можешь говорить?","Алло, привет! Можешь говорить?"]),
@@ -195,6 +203,8 @@ ISLANDS = [
   ("plans-09","Напиши мне, когда будешь свободен.","Text me when you're free.",
    "Russian uses the FUTURE after когда when the action is in the future (English uses present). A woman: свободна.",["Напишите мне, когда будете свободны.","Напиши мне, когда будешь свободна."]),
   ("plans-10","Договорились!","Deal! / Agreed!","Past tense of договориться, used to mean “it's settled”.",[]),
+  ("plans-11","У нас было собрание.","We had a meeting.",
+   "у нас было + nominative: собрание is neuter, so было. A board meeting: встреча совета директоров.",["У нас была встреча."]),
  ]),
  dict(id="talk", ru="Погода и разговоры", en="Weather & small talk", icon="☁️", phrases=[
   ("talk-01","Как дела? — Нормально, а у тебя?","How are you? — Fine, and you?","«а у тебя?» = “and with you?” (у + genitive).",["Как дела? — Хорошо, а у тебя?","Как дела? — Нормально, а у вас?"]),
@@ -207,6 +217,12 @@ ISLANDS = [
   ("talk-08","Чем вы занимаетесь?","What do you do?","заниматься + instrumental: что → чем. Asks about work or activities.",["Чем ты занимаешься?"]),
   ("talk-09","Вы давно здесь живёте?","Have you lived here long?","Present tense + давно = “have been doing for a long time”.",["Ты давно здесь живёшь?","Вы здесь давно живёте?"]),
   ("talk-10","Мне пора. Рад был поговорить!","I have to go. It was nice talking!","Мне пора = it's time for me (dative). A woman: Рада была поговорить.",["Мне пора. Рада была поговорить!"]),
+  ("talk-11","Вы куда-нибудь ходили на этой неделе?","Did you go anywhere this week?",
+   "A question → -нибудь. на этой неделе: на + prepositional for weeks.",["Ты куда-нибудь ходил на этой неделе?","Вы куда-нибудь ездили на этой неделе?"]),
+  ("talk-12","Никуда. Я весь день был дома.","Nowhere. I was home all day.",
+   "куда? → никуда (one word, no не without a verb). A woman: была дома.",["Никуда. Я весь день была дома."]),
+  ("talk-13","Ни о чём особенном.","Nothing special. (About nothing in particular.)",
+   "The answer to «О чём вы говорили?»: ни + о + prepositional, and особенном agrees. To «Что нового?» say «Ничего особенного».",["Ничего особенного."]),
  ]),
  dict(id="feel", ru="Чувства и мнения", en="Feelings & opinions", icon="💭", phrases=[
   ("feel-01","Мне кажется, это хорошая идея.","I think that's a good idea.","Мне кажется = “it seems to me” (dative).",[]),

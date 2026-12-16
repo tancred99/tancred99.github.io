@@ -18,7 +18,7 @@ def build(t, ru, exl):
         [ru("кое-"), "the speaker <b>knows</b> who, what or where, but <b>will not say</b>", "hints, understatement, “a certain…”", ru("Я купил кое-что.") + " I bought a certain something (I know what; I’m not telling)."],
         [ru("-либо"), "same idea as " + ru("-нибудь") + ", but more formal or written", "official style, careful speech; you can usually treat it as a formal twin of " + ru("-нибудь"), ru("кто-либо") + " = formal " + ru("кто-нибудь")],
       ])
-      + "<p>These are not the same as the negative series " + ru("никто, ничто, никогда, нигде") + ". After " + ru("не") + " you need the negative word, not an indefinite: " + ru("Никто не звонил") + " — nobody rang. Never " + ru("*не кто-нибудь") + ".</p>"
+      + "<p>These are not the same as the negative series " + ru("никто, ничто, никогда, нигде") + ". After " + ru("не") + " you need the negative word, not an indefinite: " + ru("Никто не звонил") + " — nobody rang. Never " + ru("*не кто-нибудь") + ". The whole " + ru("ни-") + " series (double negative, declension, никуда vs нигде, никакой) has its own lesson right after this one: " + '<button type="button" class="xlink" data-lopen="LN" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Negative pronouns</button>' + ".</p>"
       + exl([("Кто-то оставил тебе записку.", "Somebody left you a note. (a specific person, identity unknown)"),
              ("Тебе кто-нибудь звонил?", "Did anybody ring you? (we don’t even know whether anyone did)"),
              ("Я купил кое-что к ужину.", "I bought a certain something for dinner. (I know what; I’m not saying)"),
@@ -147,7 +147,7 @@ def build(t, ru, exl):
       "<p>A short box to check before you lock in a form.</p>"
       + rv(t(["Trap", "Right form", "Why"], [
         [ru("*не кто-нибудь / *не что-то") + " after a negation", ru("Никто не звонил.") + " · " + ru("Я ничего не слышал.") + " · " + ru("Я никогда не был в Париже."),
-         "Negation takes the " + ru("ни-") + " series (" + ru("никто, ничто, никогда, нигде, никакой") + "), usually with a genitive after " + ru("не") + " for " + ru("ничто") + " → " + ru("ничего") + ". Do not combine " + ru("не") + " with " + ru("-то / -нибудь") + "."],
+         "Negation takes the " + ru("ни-") + " series (full lesson: " + '<button type="button" class="xlink" data-lopen="LN" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Negative pronouns</button>' + "; " + ru("никто, ничто, никогда, нигде, никакой") + "), usually with a genitive after " + ru("не") + " for " + ru("ничто") + " → " + ru("ничего") + ". Do not combine " + ru("не") + " with " + ru("-то / -нибудь") + "."],
         [ru("кое-как") + " ≠ “in a certain way”", ru("Он сделал работу кое-как."),
          "Idiom: <b>sloppily, in a slapdash way</b>. The “I know but won’t say” meaning of " + ru("кое-") + " is lost here."],
         [ru("как-то") + " can mean “once / one time”", ru("Как-то раз мы ездили в Брест.") + " · " + ru("Я как-то был в театре."),
@@ -159,7 +159,7 @@ def build(t, ru, exl):
         ["Writing " + ru("*с кое-кем") + ", " + ru("*у кое-кого"), ru("кое с кем") + ", " + ru("кое у кого") + ", " + ru("кое о чём"),
          "The preposition splits " + ru("кое-") + " and the pronoun. The pronoun still declines."],
         ["The " + ru("ни-") + " series splits the same way", ru("О чём ты думаешь? — Ни о чём.") + " · " + ru("Я ни с кем не говорил.") + " · " + ru("ни у кого"),
-         "Just like " + ru("кое-") + ", a preposition sits <b>in the middle</b> of a " + ru("ни-") + " pronoun: " + ru("ни о чём, ни с кем, ни у кого, ни о ком") + ". Not *" + ru("о ничём") + " or *" + ru("с никем") + ". When there is a verb, " + ru("не") + " still goes before it."],
+         "Just like " + ru("кое-") + ", a preposition sits <b>in the middle</b> of a " + ru("ни-") + " pronoun: " + ru("ни о чём, ни с кем, ни у кого, ни о ком") + ". Not *" + ru("о ничём") + " or *" + ru("с никем") + ". When there is a verb, " + ru("не") + " still goes before it. More in " + '<button type="button" class="xlink" data-lopen="LN" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Negative pronouns</button>' + ", Step 3."],
         [ru("где-то") + " vs " + ru("куда-то"), ru("лежит где-то") + " · " + ru("едем куда-то"),
          ru("где") + " is location; " + ru("куда") + " is destination; " + ru("откуда") + " is source. The verb tells you which row to use."],
       ]))

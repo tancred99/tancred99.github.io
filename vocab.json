@@ -5513,6 +5513,134 @@
   "note": "The reply to a wish such as Хорошего вечера! Short form: И тебе! Polite: И вам того же!"
  },
  {
+  "ru": "свиная отбивная",
+  "en": "pork chop",
+  "theme": "In town and daily life",
+  "pos": "phrase",
+  "note": "отбивная = a chop or cutlet (an adjective used as a noun). «Я готовлю свиную отбивную.» Accusative: свиную отбивную."
+ },
+ {
+  "ru": "совет директоров",
+  "en": "board of directors",
+  "theme": "In town and daily life",
+  "pos": "phrase",
+  "note": "«У нас была встреча совета директоров.» = We had a board meeting. директоров is genitive plural."
+ },
+ {
+  "ru": "собрание",
+  "en": "meeting, assembly",
+  "theme": "In town and daily life",
+  "pos": "noun",
+  "g": "n",
+  "kind": "event",
+  "pp": "на",
+  "note": "A formal meeting of a group (staff, board, parish). встреча is any meeting or get-together. «У нас было собрание.»"
+ },
+ {
+  "ru": "вечеринка",
+  "en": "party",
+  "theme": "In town and daily life",
+  "pos": "noun",
+  "g": "f",
+  "kind": "event",
+  "pp": "на",
+  "note": "An informal party. «У вас была вечеринка?» На вечеринке = at the party.",
+  "forms": {
+   "gpl": "вечеринок"
+  }
+ },
+ {
+  "ru": "слишком много",
+  "en": "too many, too much",
+  "theme": "In town and daily life",
+  "pos": "adv",
+  "note": "+ genitive: слишком много котов, слишком много работы. «Сколько у вас котов? — Слишком много!»"
+ },
+ {
+  "ru": "вероятно",
+  "en": "probably",
+  "theme": "In town and daily life",
+  "pos": "adv",
+  "note": "More likely than not, like German wahrscheinlich. «Он, вероятно, уже дома.»"
+ },
+ {
+  "ru": "возможно",
+  "en": "possibly; it’s possible",
+  "theme": "In town and daily life",
+  "pos": "adv",
+  "note": "Weaker than вероятно, like German möglicherweise. «Это возможно.» = It’s possible."
+ },
+ {
+  "ru": "может быть",
+  "en": "maybe",
+  "theme": "In town and daily life",
+  "pos": "adv",
+  "note": "The everyday “maybe”, German vielleicht. Set off with a comma: «Может быть, я приеду.»"
+ },
+ {
+  "ru": "ни одного / ни одной",
+  "en": "not a single one",
+  "theme": "In town and daily life",
+  "pos": "phrase",
+  "note": "Answer to Сколько…? instead of «Ноль». ни одного for masculine/neuter, ни одной for feminine: Сколько у вас собак? — Ни одной."
+ },
+ {
+  "ru": "никто",
+  "en": "nobody, no one",
+  "theme": "In town and daily life",
+  "pos": "adv",
+  "note": "Needs не on the verb: «Никто мне не звонил.» Forms: никого, никому, никем, ни о ком."
+ },
+ {
+  "ru": "ничего",
+  "en": "nothing (not anything)",
+  "theme": "In town and daily life",
+  "pos": "adv",
+  "note": "Genitive of ничто, the usual form after не: «Я ничего не видел.» Also “okay, not bad”: Как дела? — Ничего."
+ },
+ {
+  "ru": "никогда",
+  "en": "never",
+  "theme": "In town and daily life",
+  "pos": "adv",
+  "note": "Needs не: «Я никогда не был в Москве.» «Никогда не покупайте там продукты!»"
+ },
+ {
+  "ru": "никуда",
+  "en": "(to) nowhere, not anywhere (direction)",
+  "theme": "In town and daily life",
+  "pos": "adv",
+  "note": "Answers куда? with motion verbs: «Мы никуда не ходили.» Куда вы ездили? — Никуда."
+ },
+ {
+  "ru": "нигде",
+  "en": "nowhere, not anywhere (location)",
+  "theme": "In town and daily life",
+  "pos": "adv",
+  "note": "Answers где?: «Он нигде не был в России.» «Нигде не было больших зданий.»"
+ },
+ {
+  "ru": "никакой",
+  "en": "no, not any (at all)",
+  "theme": "In town and daily life",
+  "pos": "adj",
+  "note": "Agrees like какой; genitive after не / нет: «Там нет никаких ресторанов.» With a preposition: ни в какой."
+ },
+ {
+  "ru": "Ни о чём особенном.",
+  "en": "Nothing special. (About nothing in particular.)",
+  "theme": "In town and daily life",
+  "pos": "phrase",
+  "note": "Answer to «О чём вы говорили?» — prepositional after ни о чём. To «Что нового?» say «Ничего особенного.»"
+ },
+ {
+  "ru": "Я ездил в Литл-Рок.",
+  "en": "I went to Little Rock.",
+  "theme": "In town and daily life",
+  "pos": "phrase",
+  "note": "ездить в + accusative for a round trip. A woman: ездила."
+ },
+ {
   "ru": "фильм",
   "en": "film, movie",
   "theme": "Films, music and food",

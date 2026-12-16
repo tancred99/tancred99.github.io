@@ -39802,5 +39802,670 @@
   "glosses": [],
   "src": "bank",
   "id": 2037
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Я ___ не писал на этой неделе, было много работы.",
+  "base": "никто",
+  "a": "никому",
+  "alt": [],
+  "d": [
+   "никого",
+   "никем",
+   "кому-то"
+  ],
+  "ex": "писать кому? takes the dative: никому. The verb still has не (the Russian double negative).",
+  "translation": "I didn't write to anybody this week; there was a lot of work.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2038
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "В клубе я ___ не знал, кроме бармена.",
+  "base": "никто",
+  "a": "никого",
+  "alt": [],
+  "d": [
+   "никому",
+   "никем",
+   "кого-нибудь"
+  ],
+  "ex": "знать кого? — animate direct object, so the accusative = genitive form: никого. The verb still has не (the Russian double negative).",
+  "translation": "At the club I didn't know anybody except the bartender.",
+  "glosses": [
+   "бармен: bartender"
+  ],
+  "src": "bank",
+  "id": 2039
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Отец ___ не боится, даже быка.",
+  "base": "ничто",
+  "a": "ничего",
+  "alt": [],
+  "d": [
+   "ничему",
+   "ничем",
+   "ничто"
+  ],
+  "ex": "бояться + genitive: ничего (and быка). The verb still has не (the Russian double negative).",
+  "translation": "Father isn't afraid of anything, not even the bull.",
+  "glosses": [
+   "бык: bull"
+  ],
+  "src": "bank",
+  "id": 2040
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Мы ___ не обсуждали на собрании, всё отложили.",
+  "base": "ничто",
+  "a": "ничего",
+  "alt": [],
+  "d": [
+   "ничему",
+   "ничем",
+   "что-нибудь"
+  ],
+  "ex": "“Nothing” as a direct object after не is the genitive ничего, not ничто.",
+  "translation": "We didn't discuss anything at the meeting; we postponed everything.",
+  "glosses": [
+   "собрание: meeting",
+   "отложить: to postpone"
+  ],
+  "src": "bank",
+  "id": 2041
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Моя дочь ___ не занимается после школы.",
+  "base": "ничто",
+  "a": "ничем",
+  "alt": [],
+  "d": [
+   "ничего",
+   "ничему",
+   "ни о чём"
+  ],
+  "ex": "заниматься + instrumental: ничем. The verb still has не (the Russian double negative).",
+  "translation": "My daughter doesn't do anything (no activities) after school.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2042
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "___ из соседей не пришёл помочь с сеном.",
+  "base": "никто",
+  "a": "Никто",
+  "alt": [],
+  "d": [
+   "Никого",
+   "Никому",
+   "Кто-нибудь"
+  ],
+  "ex": "никто is the subject (nominative) and takes a masculine singular verb: никто не пришёл.",
+  "translation": "None of the neighbors came to help with the hay.",
+  "glosses": [
+   "сено: hay"
+  ],
+  "src": "bank",
+  "id": 2043
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Сегодня на ферме ___ не случилось, всё спокойно.",
+  "base": "ничто",
+  "a": "ничего",
+  "alt": [],
+  "d": [
+   "ничему",
+   "ничем",
+   "что-то"
+  ],
+  "ex": "Everyday Russian: Ничего не случилось (genitive of negation). ничто as a subject is bookish.",
+  "translation": "Nothing happened on the farm today; everything is calm.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2044
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Я ___ не рассказывал о подарке, это сюрприз.",
+  "base": "никто",
+  "a": "никому",
+  "alt": [],
+  "d": [
+   "никого",
+   "никем",
+   "ни о ком"
+  ],
+  "ex": "рассказывать кому? takes the dative: никому. The verb still has не (the Russian double negative).",
+  "translation": "I haven't told anybody about the present; it's a surprise.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2045
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Батюшка ___ не отказывает в помощи.",
+  "base": "никто",
+  "a": "никому",
+  "alt": [],
+  "d": [
+   "никого",
+   "никем",
+   "ни с кем"
+  ],
+  "ex": "отказывать кому? takes the dative: никому. The verb still has не (the Russian double negative).",
+  "translation": "Father (the priest) never refuses anybody help.",
+  "glosses": [
+   "отказывать: to refuse"
+  ],
+  "src": "bank",
+  "id": 2046
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "— Кому ты звонил? — ___.",
+  "base": "никто",
+  "a": "Никому",
+  "alt": [],
+  "d": [
+   "Никого",
+   "Ни с кем",
+   "Кому-то"
+  ],
+  "ex": "A one-word answer keeps the case of the question: кому? → Никому. No verb, so no не.",
+  "translation": "“Who did you call?” “Nobody.”",
+  "glosses": [],
+  "src": "bank",
+  "id": 2047
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Я ___ не спорю, я просто спрашиваю.",
+  "base": "никто",
+  "a": "ни с кем",
+  "alt": [],
+  "d": [
+   "с никем",
+   "никому",
+   "никого"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun: спорить с кем? → ни с кем, not *с никем.",
+  "translation": "I'm not arguing with anybody; I'm just asking.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2048
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Вчера я ___ не был в гостях.",
+  "base": "никто",
+  "a": "ни у кого",
+  "alt": [],
+  "d": [
+   "у никого",
+   "никого",
+   "ни к кому"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun: быть в гостях у кого? → ни у кого.",
+  "translation": "Yesterday I didn't visit anybody.",
+  "glosses": [
+   "в гостях: visiting, as a guest"
+  ],
+  "src": "bank",
+  "id": 2049
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Он ___ не жалуется, хотя у него болит спина.",
+  "base": "ничто",
+  "a": "ни на что",
+  "alt": [],
+  "d": [
+   "на ничто",
+   "ничего",
+   "ни о чём"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun: жаловаться на что? → ни на что.",
+  "translation": "He doesn't complain about anything, although his back hurts.",
+  "glosses": [
+   "жаловаться: to complain"
+  ],
+  "src": "bank",
+  "id": 2050
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Мы ___ не думали, просто отдыхали.",
+  "base": "ничто",
+  "a": "ни о чём",
+  "alt": [],
+  "d": [
+   "о ничём",
+   "ничего",
+   "ни о ком"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun: думать о чём? → ни о чём, not *о ничём.",
+  "translation": "We didn't think about anything; we just relaxed.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2051
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "— Ты с кем-нибудь говорил об этом? — Нет, ___.",
+  "base": "никто",
+  "a": "ни с кем",
+  "alt": [],
+  "d": [
+   "с никем",
+   "никем",
+   "никого"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun: с кем? → ни с кем. A question takes -нибудь; the negative answer takes the ни- series.",
+  "translation": "“Did you talk to anybody about this?” “No, nobody.”",
+  "glosses": [],
+  "src": "bank",
+  "id": 2052
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Мы не пойдём ___ ресторан сегодня, будем готовить дома.",
+  "base": "никакой",
+  "a": "ни в какой",
+  "alt": [],
+  "d": [
+   "в никакой",
+   "ни в каком",
+   "никакой"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun: пойти в + accusative → ни в какой ресторан.",
+  "translation": "We won't go to any restaurant today; we'll cook at home.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2053
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Я ___ не ездил на праздники, был дома с семьёй.",
+  "base": "никуда",
+  "a": "никуда",
+  "alt": [],
+  "d": [
+   "нигде",
+   "ниоткуда",
+   "куда-то"
+  ],
+  "ex": "ездить answers куда? (direction), so никуда. German: nirgendwohin.",
+  "translation": "I didn't go anywhere for the holidays; I was home with my family.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2054
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Летом мы ___ не отдыхали, работали на ферме.",
+  "base": "нигде",
+  "a": "нигде",
+  "alt": [],
+  "d": [
+   "никуда",
+   "ниоткуда",
+   "где-нибудь"
+  ],
+  "ex": "отдыхать answers где? (location), so нигде. German: nirgends.",
+  "translation": "In summer we didn't vacation anywhere; we worked on the farm.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2055
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Моего телефона ___ нет: ни дома, ни в машине.",
+  "base": "нигде",
+  "a": "нигде",
+  "alt": [],
+  "d": [
+   "никуда",
+   "ниоткуда",
+   "где-то"
+  ],
+  "ex": "нет + location → нигде (где?). нет takes the genitive: моего телефона.",
+  "translation": "My phone is nowhere to be found: not at home, not in the car.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2056
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Не спеши, мы ___ не опаздываем.",
+  "base": "никуда",
+  "a": "никуда",
+  "alt": [],
+  "d": [
+   "нигде",
+   "ниоткуда",
+   "куда-нибудь"
+  ],
+  "ex": "опаздывать answers куда? (late for where), so никуда.",
+  "translation": "Don't rush; we're not late for anything.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2057
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "— Где ты была вчера? — ___. Весь день сидела дома.",
+  "base": "нигде",
+  "a": "Нигде",
+  "alt": [],
+  "d": [
+   "Никуда",
+   "Ниоткуда",
+   "Где-то"
+  ],
+  "ex": "The question is где?, so the answer is Нигде. No verb in the answer, so no не.",
+  "translation": "“Where were you yesterday?” “Nowhere. I sat at home all day.”",
+  "glosses": [],
+  "src": "bank",
+  "id": 2058
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "В деревне нет ___ магазинов, только заправка.",
+  "base": "никакой",
+  "a": "никаких",
+  "alt": [],
+  "d": [
+   "никакие",
+   "никаким",
+   "какие-то"
+  ],
+  "ex": "нет always takes the genitive: никаких магазинов (genitive plural).",
+  "translation": "There are no stores at all in the village, only a gas station.",
+  "glosses": [
+   "заправка: gas station"
+  ],
+  "src": "bank",
+  "id": 2059
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Я не получил ___ письма от банка.",
+  "base": "никакой",
+  "a": "никакого",
+  "alt": [],
+  "d": [
+   "никаком",
+   "никаким",
+   "никакому"
+  ],
+  "ex": "Genitive of negation: не получил никакого письма (neuter genitive singular).",
+  "translation": "I didn't get any letter from the bank.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2060
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "У меня нет ___ вопросов.",
+  "base": "никакой",
+  "a": "никаких",
+  "alt": [],
+  "d": [
+   "никакие",
+   "никаким",
+   "никаком"
+  ],
+  "ex": "нет + genitive plural: никаких вопросов.",
+  "translation": "I have no questions at all.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2061
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Он ___ работой не доволен.",
+  "base": "никакой",
+  "a": "никакой",
+  "alt": [],
+  "d": [
+   "никакая",
+   "никакую",
+   "никаким"
+  ],
+  "ex": "доволен + instrumental; работа is feminine, so никакой работой.",
+  "translation": "He isn't happy with any job.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2062
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "На встрече мы не говорили ___ проектах.",
+  "base": "никакой",
+  "a": "ни о каких",
+  "alt": [],
+  "d": [
+   "о никаких",
+   "ни о каком",
+   "никаких"
+  ],
+  "ex": "A preposition sits in the middle of a ни- pronoun: говорить о + prepositional plural → ни о каких проектах.",
+  "translation": "At the meeting we didn't talk about any projects.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2063
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "— Сколько у вас собак? — ___, только кошки.",
+  "base": "ни один",
+  "a": "Ни одной",
+  "alt": [],
+  "d": [
+   "Ни одного",
+   "Ни один",
+   "Ни одна"
+  ],
+  "ex": "собака is feminine: ни одной (genitive). Natives say this rather than Ноль.",
+  "translation": "“How many dogs do you have?” “Not a single one, only cats.”",
+  "glosses": [],
+  "src": "bank",
+  "id": 2064
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "На стоянке не было ___ машины.",
+  "base": "ни один",
+  "a": "ни одной",
+  "alt": [],
+  "d": [
+   "ни одного",
+   "ни одна",
+   "ни одну"
+  ],
+  "ex": "не было + genitive; машина is feminine: ни одной машины.",
+  "translation": "There wasn't a single car in the parking lot.",
+  "glosses": [
+   "стоянка: parking lot"
+  ],
+  "src": "bank",
+  "id": 2065
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "Я не пропустил ___ урока в этом месяце.",
+  "base": "ни один",
+  "a": "ни одного",
+  "alt": [],
+  "d": [
+   "ни одной",
+   "ни один",
+   "ни одним"
+  ],
+  "ex": "Genitive of negation; урок is masculine: ни одного урока.",
+  "translation": "I didn't miss a single lesson this month.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2066
+ },
+ {
+  "level": "B1-C1",
+  "cat": "frequency",
+  "sub": "multiple negation: никто, ничего, никуда + не",
+  "s": "— Что вы делали на выходных? — Ничего ___.",
+  "base": "особенный",
+  "a": "особенного",
+  "alt": [],
+  "d": [
+   "особенное",
+   "особенном",
+   "особенным"
+  ],
+  "ex": "Ничего is genitive, so the adjective is genitive too: Ничего особенного. Compare Ни о чём особенном (prepositional).",
+  "translation": "“What did you do on the weekend?” “Nothing special.”",
+  "glosses": [],
+  "src": "bank",
+  "id": 2067
+ },
+ {
+  "level": "A1-A2",
+  "cat": "frequency",
+  "sub": "context clues: which adverb?",
+  "s": "Он, ___, уже дома. (probably)",
+  "base": "может быть · возможно · вероятно",
+  "a": "вероятно",
+  "alt": [],
+  "d": [
+   "возможно",
+   "может быть",
+   "никогда"
+  ],
+  "ex": "“Probably” (more likely than not) = вероятно. может быть = maybe (everyday); возможно = possibly, it’s possible; вероятно = probably.",
+  "translation": "He's probably already home.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2068
+ },
+ {
+  "level": "A1-A2",
+  "cat": "frequency",
+  "sub": "context clues: which adverb?",
+  "s": "Это ___, но очень трудно. (possible)",
+  "base": "может быть · возможно · вероятно",
+  "a": "возможно",
+  "alt": [],
+  "d": [
+   "вероятно",
+   "может быть",
+   "никогда"
+  ],
+  "ex": "Only возможно works as “it is possible”: Это возможно. может быть = maybe (everyday); возможно = possibly, it’s possible; вероятно = probably.",
+  "translation": "It's possible, but very hard.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2069
+ },
+ {
+  "level": "A1-A2",
+  "cat": "frequency",
+  "sub": "context clues: which adverb?",
+  "s": "___, я приеду в субботу, но пока не знаю. (maybe — the everyday word)",
+  "base": "может быть · возможно · вероятно",
+  "a": "Может быть",
+  "alt": [],
+  "d": [
+   "Вероятно",
+   "Никогда",
+   "Обычно"
+  ],
+  "ex": "The everyday “maybe” = может быть (set off with a comma). может быть = maybe (everyday); возможно = possibly, it’s possible; вероятно = probably.",
+  "translation": "Maybe I'll come on Saturday, but I don't know yet.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2070
+ },
+ {
+  "level": "A1-A2",
+  "cat": "frequency",
+  "sub": "context clues: which adverb?",
+  "s": "— Что вы будете пить? — Не знаю, ___ вино. (maybe)",
+  "base": "может быть · возможно · вероятно",
+  "a": "может быть",
+  "alt": [],
+  "d": [
+   "вероятно",
+   "никогда",
+   "всегда"
+  ],
+  "ex": "Not sure → может быть (maybe). вероятно would mean “probably.” может быть = maybe (everyday); возможно = possibly, it’s possible; вероятно = probably.",
+  "translation": "“What will you drink?” “I don't know, maybe wine.”",
+  "glosses": [],
+  "src": "bank",
+  "id": 2071
  }
 ]

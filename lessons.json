@@ -78,6 +78,11 @@
    "topic": "кто-то звонит; купи что-нибудь; я купил кое-что"
   },
   {
+   "id": "LN",
+   "title": "Negative pronouns: никто, ничто, никогда, никуда, нигде, никакой",
+   "topic": "я никого не видел; никуда; ни с кем"
+  },
+  {
    "n": 10,
    "id": "L10",
    "title": "Adjective agreement",
@@ -7718,7 +7723,7 @@
     {
      "h": "Step 1 · Someone, anyone, I won’t say who",
      "open": true,
-     "html": "<p>Russian builds its <b>indefinite pronouns</b> and <b>indefinite adverbs</b> (<span lang=\"ru\" class=\"r\">неопределённые местоимения</span> and <span lang=\"ru\" class=\"r\">неопределённые наречия</span>) by taking a question word — <span lang=\"ru\" class=\"r\">кто, что, где, куда, когда…</span> — and adding a suffix: <span lang=\"ru\" class=\"r\">-то</span>, <span lang=\"ru\" class=\"r\">-нибудь</span>, <span lang=\"ru\" class=\"r\">-либо</span>, or the prefix <span lang=\"ru\" class=\"r\">кое-</span>.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Suffix</th><th>Meaning</th><th>Typical use</th><th>Example</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">-то</span></td><td>a <b>specific</b> person, thing, place or time, but the speaker does not know (or has forgotten) which</td><td>statements about a real event, especially in the past or present</td><td><span lang=\"ru\" class=\"r\">Кто-то звонит.</span> Somebody is ringing (a real person, identity unknown).</td></tr><tr><td><span lang=\"ru\" class=\"r\">-нибудь</span></td><td><b>any</b> person, thing, place or time — unspecified, not picked out</td><td>questions, imperatives, <span lang=\"ru\" class=\"r\">давай</span>, <span lang=\"ru\" class=\"r\">хочу</span>, conditions (<span lang=\"ru\" class=\"r\">если</span>), the future when nothing is fixed yet</td><td><span lang=\"ru\" class=\"r\">Купи что-нибудь к чаю.</span> Buy something (anything suitable) to go with the tea.</td></tr><tr><td><span lang=\"ru\" class=\"r\">кое-</span></td><td>the speaker <b>knows</b> who, what or where, but <b>will not say</b></td><td>hints, understatement, “a certain…”</td><td><span lang=\"ru\" class=\"r\">Я купил кое-что.</span> I bought a certain something (I know what; I’m not telling).</td></tr><tr><td><span lang=\"ru\" class=\"r\">-либо</span></td><td>same idea as <span lang=\"ru\" class=\"r\">-нибудь</span>, but more formal or written</td><td>official style, careful speech; you can usually treat it as a formal twin of <span lang=\"ru\" class=\"r\">-нибудь</span></td><td><span lang=\"ru\" class=\"r\">кто-либо</span> = formal <span lang=\"ru\" class=\"r\">кто-нибудь</span></td></tr></tbody></table></div><p>These are not the same as the negative series <span lang=\"ru\" class=\"r\">никто, ничто, никогда, нигде</span>. After <span lang=\"ru\" class=\"r\">не</span> you need the negative word, not an indefinite: <span lang=\"ru\" class=\"r\">Никто не звонил</span> — nobody rang. Never <span lang=\"ru\" class=\"r\">*не кто-нибудь</span>.</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Кто-то оставил тебе записку.</span><span class=\"g\">Somebody left you a note. (a specific person, identity unknown)</span></li><li><span lang=\"ru\" class=\"r\">Тебе кто-нибудь звонил?</span><span class=\"g\">Did anybody ring you? (we don’t even know whether anyone did)</span></li><li><span lang=\"ru\" class=\"r\">Я купил кое-что к ужину.</span><span class=\"g\">I bought a certain something for dinner. (I know what; I’m not saying)</span></li><li><span lang=\"ru\" class=\"r\">Никто не звонил вечером.</span><span class=\"g\">Nobody rang in the evening.</span></li></ul><p class=\"tip\"><b>German hook.</b> <span lang=\"ru\" class=\"r\">-то</span> is closest to <i>jemand / etwas / irgendwo</i> used of a concrete but unidentified thing: <i>jemand hat angerufen, ich habe etwas gehört</i>. <span lang=\"ru\" class=\"r\">-нибудь</span> is closer to <i>irgendjemand / irgendetwas / irgendwo / irgendwann</i> in questions and offers: <i>hat irgendjemand angerufen? kauf irgendwas zum Tee</i>. <span lang=\"ru\" class=\"r\">кое-</span> has no one-word German match — it is “a certain person / thing I know but won’t name” (a bit like <i>jemand Bestimmtes</i> or <i>gewisses etwas</i>).</p>"
+     "html": "<p>Russian builds its <b>indefinite pronouns</b> and <b>indefinite adverbs</b> (<span lang=\"ru\" class=\"r\">неопределённые местоимения</span> and <span lang=\"ru\" class=\"r\">неопределённые наречия</span>) by taking a question word — <span lang=\"ru\" class=\"r\">кто, что, где, куда, когда…</span> — and adding a suffix: <span lang=\"ru\" class=\"r\">-то</span>, <span lang=\"ru\" class=\"r\">-нибудь</span>, <span lang=\"ru\" class=\"r\">-либо</span>, or the prefix <span lang=\"ru\" class=\"r\">кое-</span>.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Suffix</th><th>Meaning</th><th>Typical use</th><th>Example</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">-то</span></td><td>a <b>specific</b> person, thing, place or time, but the speaker does not know (or has forgotten) which</td><td>statements about a real event, especially in the past or present</td><td><span lang=\"ru\" class=\"r\">Кто-то звонит.</span> Somebody is ringing (a real person, identity unknown).</td></tr><tr><td><span lang=\"ru\" class=\"r\">-нибудь</span></td><td><b>any</b> person, thing, place or time — unspecified, not picked out</td><td>questions, imperatives, <span lang=\"ru\" class=\"r\">давай</span>, <span lang=\"ru\" class=\"r\">хочу</span>, conditions (<span lang=\"ru\" class=\"r\">если</span>), the future when nothing is fixed yet</td><td><span lang=\"ru\" class=\"r\">Купи что-нибудь к чаю.</span> Buy something (anything suitable) to go with the tea.</td></tr><tr><td><span lang=\"ru\" class=\"r\">кое-</span></td><td>the speaker <b>knows</b> who, what or where, but <b>will not say</b></td><td>hints, understatement, “a certain…”</td><td><span lang=\"ru\" class=\"r\">Я купил кое-что.</span> I bought a certain something (I know what; I’m not telling).</td></tr><tr><td><span lang=\"ru\" class=\"r\">-либо</span></td><td>same idea as <span lang=\"ru\" class=\"r\">-нибудь</span>, but more formal or written</td><td>official style, careful speech; you can usually treat it as a formal twin of <span lang=\"ru\" class=\"r\">-нибудь</span></td><td><span lang=\"ru\" class=\"r\">кто-либо</span> = formal <span lang=\"ru\" class=\"r\">кто-нибудь</span></td></tr></tbody></table></div><p>These are not the same as the negative series <span lang=\"ru\" class=\"r\">никто, ничто, никогда, нигде</span>. After <span lang=\"ru\" class=\"r\">не</span> you need the negative word, not an indefinite: <span lang=\"ru\" class=\"r\">Никто не звонил</span> — nobody rang. Never <span lang=\"ru\" class=\"r\">*не кто-нибудь</span>. The whole <span lang=\"ru\" class=\"r\">ни-</span> series (double negative, declension, никуда vs нигде, никакой) has its own lesson right after this one: <button type=\"button\" class=\"xlink\" data-lopen=\"LN\" style=\"background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer\">Negative pronouns</button>.</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Кто-то оставил тебе записку.</span><span class=\"g\">Somebody left you a note. (a specific person, identity unknown)</span></li><li><span lang=\"ru\" class=\"r\">Тебе кто-нибудь звонил?</span><span class=\"g\">Did anybody ring you? (we don’t even know whether anyone did)</span></li><li><span lang=\"ru\" class=\"r\">Я купил кое-что к ужину.</span><span class=\"g\">I bought a certain something for dinner. (I know what; I’m not saying)</span></li><li><span lang=\"ru\" class=\"r\">Никто не звонил вечером.</span><span class=\"g\">Nobody rang in the evening.</span></li></ul><p class=\"tip\"><b>German hook.</b> <span lang=\"ru\" class=\"r\">-то</span> is closest to <i>jemand / etwas / irgendwo</i> used of a concrete but unidentified thing: <i>jemand hat angerufen, ich habe etwas gehört</i>. <span lang=\"ru\" class=\"r\">-нибудь</span> is closer to <i>irgendjemand / irgendetwas / irgendwo / irgendwann</i> in questions and offers: <i>hat irgendjemand angerufen? kauf irgendwas zum Tee</i>. <span lang=\"ru\" class=\"r\">кое-</span> has no one-word German match — it is “a certain person / thing I know but won’t name” (a bit like <i>jemand Bestimmtes</i> or <i>gewisses etwas</i>).</p>"
     },
     {
      "h": "Step 2 · The full family",
@@ -7753,7 +7758,7 @@
     {
      "h": "Step 8 · Exceptions and traps",
      "open": false,
-     "html": "<p>A short box to check before you lock in a form.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Trap</th><th>Right form</th><th>Why</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">*не кто-нибудь / *не что-то</span> after a negation</td><td><span lang=\"ru\" class=\"r\">Никто не звонил.</span> · <span lang=\"ru\" class=\"r\">Я ничего не слышал.</span> · <span lang=\"ru\" class=\"r\">Я никогда не был в Париже.</span></td><td>Negation takes the <span lang=\"ru\" class=\"r\">ни-</span> series (<span lang=\"ru\" class=\"r\">никто, ничто, никогда, нигде, никакой</span>), usually with a genitive after <span lang=\"ru\" class=\"r\">не</span> for <span lang=\"ru\" class=\"r\">ничто</span> → <span lang=\"ru\" class=\"r\">ничего</span>. Do not combine <span lang=\"ru\" class=\"r\">не</span> with <span lang=\"ru\" class=\"r\">-то / -нибудь</span>.</td></tr><tr><td><span lang=\"ru\" class=\"r\">кое-как</span> ≠ “in a certain way”</td><td><span lang=\"ru\" class=\"r\">Он сделал работу кое-как.</span></td><td>Idiom: <b>sloppily, in a slapdash way</b>. The “I know but won’t say” meaning of <span lang=\"ru\" class=\"r\">кое-</span> is lost here.</td></tr><tr><td><span lang=\"ru\" class=\"r\">как-то</span> can mean “once / one time”</td><td><span lang=\"ru\" class=\"r\">Как-то раз мы ездили в Брест.</span> · <span lang=\"ru\" class=\"r\">Я как-то был в театре.</span></td><td><span lang=\"ru\" class=\"r\">как-то</span> is also “somehow.” <span lang=\"ru\" class=\"r\">Как-то раз</span> is a set phrase for “once, one day.” <span lang=\"ru\" class=\"r\">как-нибудь</span> is “somehow / sometime (any old way, or at some later point).”</td></tr><tr><td><span lang=\"ru\" class=\"r\">когда-то</span> is often just “once, formerly”</td><td><span lang=\"ru\" class=\"r\">Я когда-то был в Париже.</span></td><td>Not “at an unknown hour.” <span lang=\"ru\" class=\"r\">когда-нибудь</span> in a question is “ever.”</td></tr><tr><td><span lang=\"ru\" class=\"r\">почему-то</span> is the everyday “for some reason”</td><td><span lang=\"ru\" class=\"r\">Он почему-то молчит.</span></td><td><span lang=\"ru\" class=\"r\">почему-нибудь</span> and <span lang=\"ru\" class=\"r\">зачем-нибудь</span> are rare. Prefer <span lang=\"ru\" class=\"r\">почему-то</span> / <span lang=\"ru\" class=\"r\">зачем-то</span>.</td></tr><tr><td>Writing <span lang=\"ru\" class=\"r\">*с кое-кем</span>, <span lang=\"ru\" class=\"r\">*у кое-кого</span></td><td><span lang=\"ru\" class=\"r\">кое с кем</span>, <span lang=\"ru\" class=\"r\">кое у кого</span>, <span lang=\"ru\" class=\"r\">кое о чём</span></td><td>The preposition splits <span lang=\"ru\" class=\"r\">кое-</span> and the pronoun. The pronoun still declines.</td></tr><tr><td>The <span lang=\"ru\" class=\"r\">ни-</span> series splits the same way</td><td><span lang=\"ru\" class=\"r\">О чём ты думаешь? — Ни о чём.</span> · <span lang=\"ru\" class=\"r\">Я ни с кем не говорил.</span> · <span lang=\"ru\" class=\"r\">ни у кого</span></td><td>Just like <span lang=\"ru\" class=\"r\">кое-</span>, a preposition sits <b>in the middle</b> of a <span lang=\"ru\" class=\"r\">ни-</span> pronoun: <span lang=\"ru\" class=\"r\">ни о чём, ни с кем, ни у кого, ни о ком</span>. Not *<span lang=\"ru\" class=\"r\">о ничём</span> or *<span lang=\"ru\" class=\"r\">с никем</span>. When there is a verb, <span lang=\"ru\" class=\"r\">не</span> still goes before it.</td></tr><tr><td><span lang=\"ru\" class=\"r\">где-то</span> vs <span lang=\"ru\" class=\"r\">куда-то</span></td><td><span lang=\"ru\" class=\"r\">лежит где-то</span> · <span lang=\"ru\" class=\"r\">едем куда-то</span></td><td><span lang=\"ru\" class=\"r\">где</span> is location; <span lang=\"ru\" class=\"r\">куда</span> is destination; <span lang=\"ru\" class=\"r\">откуда</span> is source. The verb tells you which row to use.</td></tr></tbody></table></div></div><p class=\"tip\"><b>German reminders.</b> <i>niemand hat angerufen</i> = <span lang=\"ru\" class=\"r\">никто не звонил</span>, never *nicht irgendjemand. <i>irgendwo / irgendwohin / irgendwoher</i> = <span lang=\"ru\" class=\"r\">где-то / куда-то / откуда-то</span>. There is no German shortcut for the mid-preposition split of <span lang=\"ru\" class=\"r\">кое-</span>: you just have to write <span lang=\"ru\" class=\"r\">кое с кем</span>, not *mit кое-кем.</p>"
+     "html": "<p>A short box to check before you lock in a form.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Trap</th><th>Right form</th><th>Why</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">*не кто-нибудь / *не что-то</span> after a negation</td><td><span lang=\"ru\" class=\"r\">Никто не звонил.</span> · <span lang=\"ru\" class=\"r\">Я ничего не слышал.</span> · <span lang=\"ru\" class=\"r\">Я никогда не был в Париже.</span></td><td>Negation takes the <span lang=\"ru\" class=\"r\">ни-</span> series (full lesson: <button type=\"button\" class=\"xlink\" data-lopen=\"LN\" style=\"background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer\">Negative pronouns</button>; <span lang=\"ru\" class=\"r\">никто, ничто, никогда, нигде, никакой</span>), usually with a genitive after <span lang=\"ru\" class=\"r\">не</span> for <span lang=\"ru\" class=\"r\">ничто</span> → <span lang=\"ru\" class=\"r\">ничего</span>. Do not combine <span lang=\"ru\" class=\"r\">не</span> with <span lang=\"ru\" class=\"r\">-то / -нибудь</span>.</td></tr><tr><td><span lang=\"ru\" class=\"r\">кое-как</span> ≠ “in a certain way”</td><td><span lang=\"ru\" class=\"r\">Он сделал работу кое-как.</span></td><td>Idiom: <b>sloppily, in a slapdash way</b>. The “I know but won’t say” meaning of <span lang=\"ru\" class=\"r\">кое-</span> is lost here.</td></tr><tr><td><span lang=\"ru\" class=\"r\">как-то</span> can mean “once / one time”</td><td><span lang=\"ru\" class=\"r\">Как-то раз мы ездили в Брест.</span> · <span lang=\"ru\" class=\"r\">Я как-то был в театре.</span></td><td><span lang=\"ru\" class=\"r\">как-то</span> is also “somehow.” <span lang=\"ru\" class=\"r\">Как-то раз</span> is a set phrase for “once, one day.” <span lang=\"ru\" class=\"r\">как-нибудь</span> is “somehow / sometime (any old way, or at some later point).”</td></tr><tr><td><span lang=\"ru\" class=\"r\">когда-то</span> is often just “once, formerly”</td><td><span lang=\"ru\" class=\"r\">Я когда-то был в Париже.</span></td><td>Not “at an unknown hour.” <span lang=\"ru\" class=\"r\">когда-нибудь</span> in a question is “ever.”</td></tr><tr><td><span lang=\"ru\" class=\"r\">почему-то</span> is the everyday “for some reason”</td><td><span lang=\"ru\" class=\"r\">Он почему-то молчит.</span></td><td><span lang=\"ru\" class=\"r\">почему-нибудь</span> and <span lang=\"ru\" class=\"r\">зачем-нибудь</span> are rare. Prefer <span lang=\"ru\" class=\"r\">почему-то</span> / <span lang=\"ru\" class=\"r\">зачем-то</span>.</td></tr><tr><td>Writing <span lang=\"ru\" class=\"r\">*с кое-кем</span>, <span lang=\"ru\" class=\"r\">*у кое-кого</span></td><td><span lang=\"ru\" class=\"r\">кое с кем</span>, <span lang=\"ru\" class=\"r\">кое у кого</span>, <span lang=\"ru\" class=\"r\">кое о чём</span></td><td>The preposition splits <span lang=\"ru\" class=\"r\">кое-</span> and the pronoun. The pronoun still declines.</td></tr><tr><td>The <span lang=\"ru\" class=\"r\">ни-</span> series splits the same way</td><td><span lang=\"ru\" class=\"r\">О чём ты думаешь? — Ни о чём.</span> · <span lang=\"ru\" class=\"r\">Я ни с кем не говорил.</span> · <span lang=\"ru\" class=\"r\">ни у кого</span></td><td>Just like <span lang=\"ru\" class=\"r\">кое-</span>, a preposition sits <b>in the middle</b> of a <span lang=\"ru\" class=\"r\">ни-</span> pronoun: <span lang=\"ru\" class=\"r\">ни о чём, ни с кем, ни у кого, ни о ком</span>. Not *<span lang=\"ru\" class=\"r\">о ничём</span> or *<span lang=\"ru\" class=\"r\">с никем</span>. When there is a verb, <span lang=\"ru\" class=\"r\">не</span> still goes before it. More in <button type=\"button\" class=\"xlink\" data-lopen=\"LN\" style=\"background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer\">Negative pronouns</button>, Step 3.</td></tr><tr><td><span lang=\"ru\" class=\"r\">где-то</span> vs <span lang=\"ru\" class=\"r\">куда-то</span></td><td><span lang=\"ru\" class=\"r\">лежит где-то</span> · <span lang=\"ru\" class=\"r\">едем куда-то</span></td><td><span lang=\"ru\" class=\"r\">где</span> is location; <span lang=\"ru\" class=\"r\">куда</span> is destination; <span lang=\"ru\" class=\"r\">откуда</span> is source. The verb tells you which row to use.</td></tr></tbody></table></div></div><p class=\"tip\"><b>German reminders.</b> <i>niemand hat angerufen</i> = <span lang=\"ru\" class=\"r\">никто не звонил</span>, never *nicht irgendjemand. <i>irgendwo / irgendwohin / irgendwoher</i> = <span lang=\"ru\" class=\"r\">где-то / куда-то / откуда-то</span>. There is no German shortcut for the mid-preposition split of <span lang=\"ru\" class=\"r\">кое-</span>: you just have to write <span lang=\"ru\" class=\"r\">кое с кем</span>, not *mit кое-кем.</p>"
     },
     {
      "h": "Step 9 · Summary",
@@ -8456,6 +8461,778 @@
      ],
      "ex": "как-нибудь here is “sometime / in some way, later.” как-то would be “somehow (in a particular way)” or “once.” кое-как would mean “sloppily.” (Steps 6 and 8)",
      "translation": "Do the homework sometime / some way or other — not today.",
+     "glosses": []
+    }
+   ]
+  },
+  "LN": {
+   "id": "LN",
+   "title": "Negative pronouns: никто, ничто, никогда, никуда, нигде, никакой",
+   "goal": "By the end you'll use the double negative (ни- word + не), decline никто / ничто / никакой, split a preposition (ни с кем, ни о чём), choose нигде (где?) or никуда (куда?), and give short answers: Я никого не видел. Мы ни о чём не говорили. Куда вы ездили? — Никуда. Сколько у вас собак? — Ни одной.",
+   "minutes": "20–25 min to read, then 40 exercises",
+   "sections": [
+    {
+     "h": "Step 1 · Nobody, nothing, never: the double negative",
+     "open": true,
+     "html": "<p>Russian builds its <b>negative pronouns</b> and <b>negative adverbs</b> (<span lang=\"ru\" class=\"r\">отрицательные местоимения</span> and <span lang=\"ru\" class=\"r\">отрицательные наречия</span>) by putting <span lang=\"ru\" class=\"r\">ни-</span> in front of a question word: <span lang=\"ru\" class=\"r\">кто → никто</span>, <span lang=\"ru\" class=\"r\">что → ничто</span>, <span lang=\"ru\" class=\"r\">когда → никогда</span>, <span lang=\"ru\" class=\"r\">где → нигде</span>, <span lang=\"ru\" class=\"r\">куда → никуда</span>, <span lang=\"ru\" class=\"r\">какой → никакой</span>.</p><p><b>The rule:</b> a <span lang=\"ru\" class=\"r\">ни-</span> word never works alone. The verb must also carry <span lang=\"ru\" class=\"r\">не</span>. Two negatives do <b>not</b> cancel out — they reinforce each other.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>German / English (one negative)</th><th>Russian (ни- word + не)</th></tr></thead><tbody><tr><td><i>Ich habe niemanden gesehen.</i> · I saw nobody.</td><td><span lang=\"ru\" class=\"r\">Я никого не видел.</span></td></tr><tr><td><i>Niemand hat mich angerufen.</i> · Nobody called me.</td><td><span lang=\"ru\" class=\"r\">Никто мне не звонил.</span></td></tr><tr><td><i>Ich weiß nichts darüber.</i> · I know nothing about it.</td><td><span lang=\"ru\" class=\"r\">Я ничего не знаю об этом.</span></td></tr><tr><td><i>Wir sind heute nirgendwohin gegangen.</i> · We didn’t go anywhere today.</td><td><span lang=\"ru\" class=\"r\">Мы никуда сегодня не ходили.</span></td></tr></tbody></table></div><p>German and standard English allow only <b>one</b> negative word per clause (<i>niemanden</i> already does the job, so no <i>nicht</i>). Russian is the opposite: every <span lang=\"ru\" class=\"r\">ни-</span> word is paired with <span lang=\"ru\" class=\"r\">не</span> on the verb, and you can stack as many <span lang=\"ru\" class=\"r\">ни-</span> words as you like:</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Я никогда никому ничего не говорил.</span><span class=\"g\">I never told anybody anything. (three ни- words, one не)</span></li><li><span lang=\"ru\" class=\"r\">Никто мне не звонил вчера.</span><span class=\"g\">Nobody called me yesterday.</span></li><li><span lang=\"ru\" class=\"r\">Я ничего не видел.</span><span class=\"g\">I didn’t see anything.</span></li><li><span lang=\"ru\" class=\"r\">Мы ни о чём не говорили на встрече.</span><span class=\"g\">We didn’t talk about anything at the meeting.</span></li></ul><p><b>Agreement.</b> <span lang=\"ru\" class=\"r\">никто</span> as the <b>subject</b> (nominative) takes a <b>masculine singular</b> verb, even when the people meant are women: <span lang=\"ru\" class=\"r\">Никто не пришёл.</span> · <span lang=\"ru\" class=\"r\">Никто из девушек не позвонил.</span> Same rule you learned for <span lang=\"ru\" class=\"r\">кто-то</span> in <button type=\"button\" class=\"xlink\" data-lopen=\"LI\" style=\"background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer\">Indefinite pronouns</button>.</p><p><b>Stress.</b> In this series <span lang=\"ru\" class=\"r\">ни-</span> is never stressed: <span lang=\"ru\" class=\"r\">никто́, ничего́, никогда́, нигде́, никуда́, никако́й</span>. (A stressed <span lang=\"ru\" class=\"r\">не́-</span> belongs to a different series — see Step 7.)</p><p class=\"tip\"><b>German hook.</b> Think of <span lang=\"ru\" class=\"r\">не</span> as a switch on the verb that must be flipped whenever a <span lang=\"ru\" class=\"r\">ни-</span> word is in the clause. <i>niemand / nichts / nie / nirgends / nirgendwohin / kein</i> = <span lang=\"ru\" class=\"r\">никто / ничто (ничего) / никогда / нигде / никуда / никакой</span>, each <b>plus</b> <span lang=\"ru\" class=\"r\">не</span>. Russian sounds like “I did <u>not</u> see <u>nobody</u>,” and in Russian that is the only correct way.</p>"
+    },
+    {
+     "h": "Step 2 · Declension: никто and ничто",
+     "open": false,
+     "html": "<p><span lang=\"ru\" class=\"r\">никто</span> declines exactly like <span lang=\"ru\" class=\"r\">кто</span>, and <span lang=\"ru\" class=\"r\">ничто</span> like <span lang=\"ru\" class=\"r\">что</span>. <span lang=\"ru\" class=\"r\">ни-</span> is just glued to the front.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Case <span lang=\"ru\" class=\"r\">(падеж)</span></th><th>Question</th><th><span lang=\"ru\" class=\"r\">никто</span> (nobody)</th><th><span lang=\"ru\" class=\"r\">ничто</span> (nothing)</th></tr></thead><tbody><tr><td>nominative <span lang=\"ru\" class=\"r\">(именительный)</span> — subject</td><td><span lang=\"ru\" class=\"r\">кто? что?</span></td><td><span lang=\"ru\" class=\"r\">никто</span></td><td><span lang=\"ru\" class=\"r\">ничто</span></td></tr><tr><td>genitive <span lang=\"ru\" class=\"r\">(родительный)</span></td><td><span lang=\"ru\" class=\"r\">кого? чего?</span></td><td><span lang=\"ru\" class=\"r\">никого</span></td><td><span lang=\"ru\" class=\"r\">ничего</span></td></tr><tr><td>dative <span lang=\"ru\" class=\"r\">(дательный)</span> — indirect object</td><td><span lang=\"ru\" class=\"r\">кому? чему?</span></td><td><span lang=\"ru\" class=\"r\">никому</span></td><td><span lang=\"ru\" class=\"r\">ничему</span></td></tr><tr><td>accusative <span lang=\"ru\" class=\"r\">(винительный)</span> — direct object</td><td><span lang=\"ru\" class=\"r\">кого? что?</span></td><td><span lang=\"ru\" class=\"r\">никого</span></td><td><span lang=\"ru\" class=\"r\">ничего</span> (after <span lang=\"ru\" class=\"r\">не</span>)</td></tr><tr><td>instrumental <span lang=\"ru\" class=\"r\">(творительный)</span></td><td><span lang=\"ru\" class=\"r\">кем? чем?</span></td><td><span lang=\"ru\" class=\"r\">никем</span></td><td><span lang=\"ru\" class=\"r\">ничем</span></td></tr><tr><td>prepositional <span lang=\"ru\" class=\"r\">(предложный)</span></td><td><span lang=\"ru\" class=\"r\">о ком? о чём?</span></td><td><span lang=\"ru\" class=\"r\">ни о ком</span></td><td><span lang=\"ru\" class=\"r\">ни о чём</span></td></tr></tbody></table></div></div><p><b>Pick the case the verb wants</b>, exactly as with a noun, then use that form of <span lang=\"ru\" class=\"r\">никто / ничто</span>:</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Verb + case</th><th>Example</th><th>Meaning</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">звонить</span> + dative</td><td><span lang=\"ru\" class=\"r\">Я никому не звонил.</span></td><td>I didn’t call anybody.</td></tr><tr><td><span lang=\"ru\" class=\"r\">видеть</span> + accusative (animate = genitive form)</td><td><span lang=\"ru\" class=\"r\">Я никого не видел в клубе.</span></td><td>I didn’t see anybody at the club.</td></tr><tr><td><span lang=\"ru\" class=\"r\">знать</span> + accusative → <span lang=\"ru\" class=\"r\">ничего</span></td><td><span lang=\"ru\" class=\"r\">Я ничего не знаю об этом.</span></td><td>I don’t know anything about it.</td></tr><tr><td><span lang=\"ru\" class=\"r\">дарить</span> + dative (to whom)</td><td><span lang=\"ru\" class=\"r\">Я никому не дарил подарки в этом году.</span></td><td>I didn’t give anybody presents this year.</td></tr><tr><td><span lang=\"ru\" class=\"r\">интересоваться</span> + instrumental</td><td><span lang=\"ru\" class=\"r\">Он ничем не интересуется.</span></td><td>He isn’t interested in anything.</td></tr><tr><td><span lang=\"ru\" class=\"r\">бояться</span> + genitive</td><td><span lang=\"ru\" class=\"r\">Я ничего не боюсь.</span></td><td>I’m not afraid of anything.</td></tr></tbody></table></div><p><b>Two things to notice.</b></p><p>1. <span lang=\"ru\" class=\"r\">никого</span> is both genitive and animate accusative (people and animals), just like <span lang=\"ru\" class=\"r\">кого</span>. So <span lang=\"ru\" class=\"r\">видеть кого? → никого не видел</span>.</p><p>2. For “nothing” as a direct object you say <span lang=\"ru\" class=\"r\">ничего</span>, not <span lang=\"ru\" class=\"r\">ничто</span>: <span lang=\"ru\" class=\"r\">Я ничего не видел.</span> This is the <b>genitive of negation</b> — after <span lang=\"ru\" class=\"r\">не</span> Russian likes the genitive (compare <span lang=\"ru\" class=\"r\">нет времени, нет денег</span>). Even as a subject, everyday speech says <span lang=\"ru\" class=\"r\">Ничего не случилось</span> (nothing happened). <span lang=\"ru\" class=\"r\">ничто</span> as a subject is bookish: <span lang=\"ru\" class=\"r\">Ничто не вечно.</span> (Nothing lasts forever.)</p><p class=\"tip\"><b>Bonus.</b> On its own, <span lang=\"ru\" class=\"r\">ничего</span> also means “okay, not bad”: <span lang=\"ru\" class=\"r\">Как дела? — Ничего.</span> And <span lang=\"ru\" class=\"r\">Ничего!</span> = “Never mind / No problem.”</p>"
+    },
+    {
+     "h": "Step 3 · The preposition goes in the middle: ни с кем",
+     "open": false,
+     "html": "<p>When a preposition is needed, it does not go in front of <span lang=\"ru\" class=\"r\">никто / ничто / никакой</span>. It <b>splits</b> the word: <span lang=\"ru\" class=\"r\">ни</span> + preposition + the declined pronoun, written as <b>three separate words</b>. You already saw the same thing with <span lang=\"ru\" class=\"r\">кое с кем</span> in <button type=\"button\" class=\"xlink\" data-lopen=\"LI\" style=\"background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer\">Indefinite pronouns</button>.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Preposition + case</th><th>Wrong</th><th>Right</th><th>Example</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">с</span> + instrumental</td><td><span lang=\"ru\" class=\"r\">*с никем</span></td><td><span lang=\"ru\" class=\"r\">ни с кем</span></td><td><span lang=\"ru\" class=\"r\">Мы ни с кем не виделись вчера.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">о</span> + prepositional</td><td><span lang=\"ru\" class=\"r\">*о ничём</span></td><td><span lang=\"ru\" class=\"r\">ни о чём</span></td><td><span lang=\"ru\" class=\"r\">Мы ни о чём не говорили на встрече.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">о</span> + prepositional</td><td><span lang=\"ru\" class=\"r\">*о ником</span></td><td><span lang=\"ru\" class=\"r\">ни о ком</span></td><td><span lang=\"ru\" class=\"r\">Она ни о ком не думает.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">у</span> + genitive</td><td><span lang=\"ru\" class=\"r\">*у никого</span></td><td><span lang=\"ru\" class=\"r\">ни у кого</span></td><td><span lang=\"ru\" class=\"r\">Я ни у кого не был в гостях.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">к</span> + dative</td><td><span lang=\"ru\" class=\"r\">*к никому</span></td><td><span lang=\"ru\" class=\"r\">ни к кому</span></td><td><span lang=\"ru\" class=\"r\">Я ни к кому не ходил.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">от</span> + genitive</td><td><span lang=\"ru\" class=\"r\">*от никого</span></td><td><span lang=\"ru\" class=\"r\">ни от кого</span></td><td><span lang=\"ru\" class=\"r\">У меня нет новостей ни от кого.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">на</span> + accusative</td><td><span lang=\"ru\" class=\"r\">*на ничто</span></td><td><span lang=\"ru\" class=\"r\">ни на что</span></td><td><span lang=\"ru\" class=\"r\">Он ни на что не жалуется.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">в</span> + accusative</td><td><span lang=\"ru\" class=\"r\">*в никакой</span></td><td><span lang=\"ru\" class=\"r\">ни в какой</span></td><td><span lang=\"ru\" class=\"r\">Мы не пойдём ни в какой ресторан.</span></td></tr></tbody></table></div></div><p>The verb still takes <span lang=\"ru\" class=\"r\">не</span>, and the pronoun is still in the case the preposition governs: <span lang=\"ru\" class=\"r\">с</span> → instrumental (<span lang=\"ru\" class=\"r\">кем</span>), <span lang=\"ru\" class=\"r\">о</span> → prepositional (<span lang=\"ru\" class=\"r\">чём</span>), <span lang=\"ru\" class=\"r\">у</span> → genitive (<span lang=\"ru\" class=\"r\">кого</span>).</p><p>Without a preposition there is no split: <span lang=\"ru\" class=\"r\">никого, никому, ничего</span> stay one word.</p><p class=\"tip\"><b>German hook.</b> German keeps the preposition outside: <i>mit niemandem, über nichts, bei niemandem</i>. Russian tucks it inside: <span lang=\"ru\" class=\"r\">ни с кем, ни о чём, ни у кого</span>. Read <span lang=\"ru\" class=\"r\">ни с кем</span> as “not-even with whom.”</p>"
+    },
+    {
+     "h": "Step 4 · никогда, нигде, никуда: где or куда?",
+     "open": false,
+     "html": "<p>Three negative adverbs come up constantly. They never decline and never take a preposition.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Adverb</th><th>Question it answers</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">никогда</span></td><td><span lang=\"ru\" class=\"r\">когда?</span> when?</td><td>never</td><td><span lang=\"ru\" class=\"r\">Никогда не покупайте там продукты!</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">нигде</span></td><td><span lang=\"ru\" class=\"r\">где?</span> where? (location)</td><td>nowhere, not anywhere</td><td><span lang=\"ru\" class=\"r\">Нигде не было больших зданий.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">никуда</span></td><td><span lang=\"ru\" class=\"r\">куда?</span> where to? (direction)</td><td>(to) nowhere, not anywhere</td><td><span lang=\"ru\" class=\"r\">Мы никуда сегодня не ходили.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">ниоткуда</span></td><td><span lang=\"ru\" class=\"r\">откуда?</span> where from?</td><td>from nowhere</td><td><span lang=\"ru\" class=\"r\">Я ниоткуда не жду писем.</span></td></tr></tbody></table></div></div><p><b>The test is the question word, not the case.</b> Ask yourself whether the sentence answers <span lang=\"ru\" class=\"r\">где?</span> (being somewhere: <span lang=\"ru\" class=\"r\">быть, жить, работать, лежать, стоять, видеть</span>…) or <span lang=\"ru\" class=\"r\">куда?</span> (going somewhere: <span lang=\"ru\" class=\"r\">идти, ходить, ехать, ездить, спешить, опаздывать</span>…).</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Question</th><th>Short answer</th><th>Full sentence</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">Где ты был?</span></td><td><span lang=\"ru\" class=\"r\">Нигде.</span></td><td><span lang=\"ru\" class=\"r\">Он не был нигде в России.</span> (<span lang=\"ru\" class=\"r\">быть</span> → <span lang=\"ru\" class=\"r\">где?</span>)</td></tr><tr><td><span lang=\"ru\" class=\"r\">Куда ты ходил?</span></td><td><span lang=\"ru\" class=\"r\">Никуда.</span></td><td><span lang=\"ru\" class=\"r\">Мы никуда сегодня не ходили.</span> (<span lang=\"ru\" class=\"r\">ходить</span> → <span lang=\"ru\" class=\"r\">куда?</span>)</td></tr><tr><td><span lang=\"ru\" class=\"r\">Где вы отдыхали?</span></td><td><span lang=\"ru\" class=\"r\">Нигде.</span></td><td><span lang=\"ru\" class=\"r\">Летом мы нигде не отдыхали.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">Куда вы ездили?</span></td><td><span lang=\"ru\" class=\"r\">Никуда.</span></td><td><span lang=\"ru\" class=\"r\">Летом мы никуда не ездили.</span></td></tr></tbody></table></div><p>Linking <span lang=\"ru\" class=\"r\">нигде</span> with the prepositional case (<span lang=\"ru\" class=\"r\">в доме, на ферме</span>) and <span lang=\"ru\" class=\"r\">никуда</span> with the accusative (<span lang=\"ru\" class=\"r\">в дом, на ферму</span>) is a good memory aid: those are the cases <span lang=\"ru\" class=\"r\">где?</span> and <span lang=\"ru\" class=\"r\">куда?</span> take. But the adverbs themselves don’t decline — the verb decides.</p><p><b>Word order is flexible.</b> <span lang=\"ru\" class=\"r\">Он нигде не был в России</span> and <span lang=\"ru\" class=\"r\">Он не был нигде в России</span> are both correct. What never changes: <span lang=\"ru\" class=\"r\">не</span> stays right before the verb.</p><p><span lang=\"ru\" class=\"r\">никогда</span> also works with the imperative: <span lang=\"ru\" class=\"r\">Никогда не покупайте там продукты!</span> (Never buy groceries there!) · <span lang=\"ru\" class=\"r\">Никогда не говори «никогда».</span></p><p class=\"tip\"><b>German hook.</b> This is exactly <i>nirgends / nirgendwo</i> (<span lang=\"ru\" class=\"r\">нигде</span>) vs <i>nirgendwohin</i> (<span lang=\"ru\" class=\"r\">никуда</span>), the same split as <i>wo</i> vs <i>wohin</i>. If German would say <i>wohin</i>, Russian says <span lang=\"ru\" class=\"r\">куда / никуда</span>.</p>"
+    },
+    {
+     "h": "Step 5 · никакой: no … at all",
+     "open": false,
+     "html": "<p><span lang=\"ru\" class=\"r\">никакой</span> (“no …, not any …, none at all”) is a <b>negative adjective</b>. It agrees with its noun in gender, number and case, exactly like <span lang=\"ru\" class=\"r\">какой</span>, and like every <span lang=\"ru\" class=\"r\">ни-</span> word it needs <span lang=\"ru\" class=\"r\">не</span> on the verb. German: <i>kein</i> (but in Russian with an extra <span lang=\"ru\" class=\"r\">не</span>).</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th></th><th>Masc.</th><th>Neut.</th><th>Fem.</th><th>Plural</th></tr></thead><tbody><tr><td>nominative</td><td><span lang=\"ru\" class=\"r\">никакой</span></td><td><span lang=\"ru\" class=\"r\">никакое</span></td><td><span lang=\"ru\" class=\"r\">никакая</span></td><td><span lang=\"ru\" class=\"r\">никакие</span></td></tr><tr><td>genitive</td><td><span lang=\"ru\" class=\"r\">никакого</span></td><td><span lang=\"ru\" class=\"r\">никакого</span></td><td><span lang=\"ru\" class=\"r\">никакой</span></td><td><span lang=\"ru\" class=\"r\">никаких</span></td></tr><tr><td>dative</td><td><span lang=\"ru\" class=\"r\">никакому</span></td><td><span lang=\"ru\" class=\"r\">никакому</span></td><td><span lang=\"ru\" class=\"r\">никакой</span></td><td><span lang=\"ru\" class=\"r\">никаким</span></td></tr><tr><td>accusative (things)</td><td><span lang=\"ru\" class=\"r\">никакой</span></td><td><span lang=\"ru\" class=\"r\">никакое</span></td><td><span lang=\"ru\" class=\"r\">никакую</span></td><td><span lang=\"ru\" class=\"r\">никакие</span></td></tr><tr><td>accusative (people, animals)</td><td><span lang=\"ru\" class=\"r\">никакого</span></td><td><span lang=\"ru\" class=\"r\">никакое</span></td><td><span lang=\"ru\" class=\"r\">никакую</span></td><td><span lang=\"ru\" class=\"r\">никаких</span></td></tr><tr><td>instrumental</td><td><span lang=\"ru\" class=\"r\">никаким</span></td><td><span lang=\"ru\" class=\"r\">никаким</span></td><td><span lang=\"ru\" class=\"r\">никакой</span></td><td><span lang=\"ru\" class=\"r\">никакими</span></td></tr><tr><td>prepositional</td><td><span lang=\"ru\" class=\"r\">ни о каком</span></td><td><span lang=\"ru\" class=\"r\">ни о каком</span></td><td><span lang=\"ru\" class=\"r\">ни о какой</span></td><td><span lang=\"ru\" class=\"r\">ни о каких</span></td></tr></tbody></table></div></div><p><b>Genitive after negation.</b> After <span lang=\"ru\" class=\"r\">не</span> + a transitive verb, and always after <span lang=\"ru\" class=\"r\">нет</span>, the noun phrase goes into the <b>genitive</b>, so you hear <span lang=\"ru\" class=\"r\">никаких / никакого / никакой</span> far more than the accusative:</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Я не видел никаких машин в городе.</span><span class=\"g\">I didn’t see any cars in town. (genitive plural)</span></li><li><span lang=\"ru\" class=\"r\">Там нет никаких ресторанов.</span><span class=\"g\">There are no restaurants there at all. (нет + genitive)</span></li><li><span lang=\"ru\" class=\"r\">Я не встретил никаких друзей в клубе.</span><span class=\"g\">I didn’t meet any friends at the club.</span></li><li><span lang=\"ru\" class=\"r\">Я никаких студентов там не видел.</span><span class=\"g\">I didn’t see any students there.</span></li><li><span lang=\"ru\" class=\"r\">Мы не будем говорить ни о каких проблемах.</span><span class=\"g\">We won’t talk about any problems. (ни о каких — split)</span></li><li><span lang=\"ru\" class=\"r\">Никакие политики не изменят наше мнение.</span><span class=\"g\">No politicians will change our opinion. (nominative: subject)</span></li></ul><p><b>Speech vs textbook.</b> In conversation you will hear <span lang=\"ru\" class=\"r\">Он не купил никакую машину</span> (accusative). It is understood and common in speech, but the textbook form uses the genitive after <span lang=\"ru\" class=\"r\">не</span>: <span lang=\"ru\" class=\"r\">Он не купил никакой машины.</span> When in doubt, use the genitive.</p><p class=\"tip\"><b>German hook.</b> <i>Ich habe keine Autos gesehen</i> → <span lang=\"ru\" class=\"r\">Я не видел никаких машин</span>. German puts the whole negation into <i>kein</i>; Russian needs <span lang=\"ru\" class=\"r\">никакой</span> <b>and</b> <span lang=\"ru\" class=\"r\">не</span>, and switches to the genitive.</p>"
+    },
+    {
+     "h": "Step 6 · Short answers: Никуда. Ни с кем. Ни одного.",
+     "open": false,
+     "html": "<p>In conversation the <span lang=\"ru\" class=\"r\">ни-</span> word often stands alone as the whole answer. With no verb there is <b>no</b> <span lang=\"ru\" class=\"r\">не</span>. The answer keeps the case (and preposition) of the question.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Question</th><th>Short answer</th><th>Meaning</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">Кто звонил?</span></td><td><span lang=\"ru\" class=\"r\">Никто.</span></td><td>Nobody.</td></tr><tr><td><span lang=\"ru\" class=\"r\">Что ты купил?</span></td><td><span lang=\"ru\" class=\"r\">Ничего.</span></td><td>Nothing.</td></tr><tr><td><span lang=\"ru\" class=\"r\">Кому ты звонил?</span></td><td><span lang=\"ru\" class=\"r\">Никому.</span></td><td>Nobody. (dative, like кому)</td></tr><tr><td><span lang=\"ru\" class=\"r\">Куда вы ездили?</span></td><td><span lang=\"ru\" class=\"r\">Никуда.</span></td><td>Nowhere.</td></tr><tr><td><span lang=\"ru\" class=\"r\">Где ты был вчера?</span></td><td><span lang=\"ru\" class=\"r\">Нигде. Я весь день был дома.</span></td><td>Nowhere. I was home all day.</td></tr><tr><td><span lang=\"ru\" class=\"r\">Когда ты был в Москве?</span></td><td><span lang=\"ru\" class=\"r\">Никогда.</span></td><td>Never.</td></tr><tr><td><span lang=\"ru\" class=\"r\">С кем вы встречались сегодня?</span></td><td><span lang=\"ru\" class=\"r\">Ни с кем.</span></td><td>With nobody.</td></tr><tr><td><span lang=\"ru\" class=\"r\">О чём вы говорили с друзьями?</span></td><td><span lang=\"ru\" class=\"r\">Ни о чём особенном.</span></td><td>Nothing special.</td></tr><tr><td><span lang=\"ru\" class=\"r\">В какой ресторан вы собираетесь пойти?</span></td><td><span lang=\"ru\" class=\"r\">Ни в какой.</span></td><td>None (not to any restaurant).</td></tr></tbody></table></div></div><p><span lang=\"ru\" class=\"r\">Ни о чём особенном</span> is prepositional because the question was <span lang=\"ru\" class=\"r\">о чём?</span>: the adjective follows (<span lang=\"ru\" class=\"r\">особенном</span>). To <span lang=\"ru\" class=\"r\">Что нового?</span> you answer in the genitive: <span lang=\"ru\" class=\"r\">Ничего особенного.</span></p><p><b>“How many? — Not a single one.”</b> To answer <span lang=\"ru\" class=\"r\">Сколько у вас…?</span> with zero, Russians rarely say <span lang=\"ru\" class=\"r\">Ноль</span> (that sounds like a math answer). They say <span lang=\"ru\" class=\"r\">ни одного</span> (masculine or neuter) or <span lang=\"ru\" class=\"r\">ни одной</span> (feminine): <span lang=\"ru\" class=\"r\">один</span> in the genitive, because zero quantity takes the genitive.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">Сколько у вас собак?</span> (<span lang=\"ru\" class=\"r\">собака</span>, fem.)</td><td><span lang=\"ru\" class=\"r\">Ни одной.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">Сколько у вас котов?</span> (<span lang=\"ru\" class=\"r\">кот</span>, masc.)</td><td><span lang=\"ru\" class=\"r\">Ни одного.</span> — or, on your farm, <span lang=\"ru\" class=\"r\">Слишком много!</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">Сколько у вас коз?</span> (<span lang=\"ru\" class=\"r\">коза</span>, fem.)</td><td><span lang=\"ru\" class=\"r\">Пока ни одной.</span></td></tr></tbody></table></div><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">У меня нет ни одной собаки.</span><span class=\"g\">I don’t have a single dog.</span></li><li><span lang=\"ru\" class=\"r\">Я не пропустил ни одного урока.</span><span class=\"g\">I didn’t miss a single lesson.</span></li></ul><p class=\"tip\"><b>German hook.</b> <span lang=\"ru\" class=\"r\">ни одного / ни одной</span> = <i>kein einziger / keine einzige</i>. Like German, Russian would rather say “not a single one” than “zero.”</p>"
+    },
+    {
+     "h": "Step 7 · Exceptions and notes",
+     "open": false,
+     "html": "<p>A short box to check before you lock in a form.</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Trap</th><th>Right form</th><th>Why</th></tr></thead><tbody><tr><td>Forgetting <span lang=\"ru\" class=\"r\">не</span></td><td><span lang=\"ru\" class=\"r\">Я никого не видел.</span> (not *<span lang=\"ru\" class=\"r\">Я никого видел</span>)</td><td>Every <span lang=\"ru\" class=\"r\">ни-</span> word needs <span lang=\"ru\" class=\"r\">не</span> on the verb. Only a one-word answer with no verb drops it.</td></tr><tr><td><span lang=\"ru\" class=\"r\">-нибудь / -то</span> after <span lang=\"ru\" class=\"r\">не</span></td><td><span lang=\"ru\" class=\"r\">Я ничего не купил.</span> (not *<span lang=\"ru\" class=\"r\">не купил что-нибудь</span>)</td><td>A negated verb takes the <span lang=\"ru\" class=\"r\">ни-</span> series, not an indefinite.</td></tr><tr><td><span lang=\"ru\" class=\"r\">*с никем, *о ничём</span></td><td><span lang=\"ru\" class=\"r\">ни с кем, ни о чём, ни у кого</span></td><td>The preposition goes in the middle (Step 3).</td></tr><tr><td><span lang=\"ru\" class=\"r\">*ни куда, *ни где</span></td><td><span lang=\"ru\" class=\"r\">никуда, нигде, никогда</span></td><td>The adverbs are written as one word. Only <span lang=\"ru\" class=\"r\">ни</span> + preposition + pronoun is split.</td></tr><tr><td><span lang=\"ru\" class=\"r\">нечего / некого</span> (stressed <span lang=\"ru\" class=\"r\">не́-</span>)</td><td><span lang=\"ru\" class=\"r\">Мне нечего делать.</span> · <span lang=\"ru\" class=\"r\">Мне некого спросить.</span></td><td>A different series: “there is nothing / nobody <b>to</b> …” + infinitive, with the person in the dative and <b>no</b> <span lang=\"ru\" class=\"r\">не</span> on the verb. Compare <span lang=\"ru\" class=\"r\">Я ничего не делаю</span> (I’m not doing anything). Just recognize it for now.</td></tr><tr><td><span lang=\"ru\" class=\"r\">ни … ни …</span></td><td><span lang=\"ru\" class=\"r\">У меня нет ни собаки, ни кошки.</span></td><td>“neither … nor …”. The verb still has <span lang=\"ru\" class=\"r\">не</span> (or <span lang=\"ru\" class=\"r\">нет</span>).</td></tr><tr><td><span lang=\"ru\" class=\"r\">ни разу</span></td><td><span lang=\"ru\" class=\"r\">Я ни разу не был в Москве.</span></td><td>“not once.” Like <span lang=\"ru\" class=\"r\">никогда</span>, it needs <span lang=\"ru\" class=\"r\">не</span>.</td></tr></tbody></table></div></div><p><b>From your notes: maybe, possibly, probably.</b></p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">может быть</span></td><td>maybe — the everyday word</td><td><span lang=\"ru\" class=\"r\">Может быть, я приеду в субботу.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">возможно</span></td><td>possibly, perhaps; also “it’s possible”</td><td><span lang=\"ru\" class=\"r\">Возможно, он прав.</span> · <span lang=\"ru\" class=\"r\">Это возможно.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">вероятно</span></td><td><b>probably</b> (more likely than not)</td><td><span lang=\"ru\" class=\"r\">Он, вероятно, уже дома.</span></td></tr></tbody></table></div><p><span lang=\"ru\" class=\"r\">возможно</span> is not “probably” — it is weaker, like German <i>möglicherweise</i>. <span lang=\"ru\" class=\"r\">вероятно</span> is <i>wahrscheinlich</i>. <span lang=\"ru\" class=\"r\">может быть</span> is <i>vielleicht</i>. All three are set off with commas.</p>"
+    },
+    {
+     "h": "Step 8 · Summary",
+     "open": false,
+     "html": "<p class=\"sum\">The series is <span lang=\"ru\" class=\"r\">никто, ничто (ничего), никогда, нигде, никуда, ниоткуда, никакой</span>: <span lang=\"ru\" class=\"r\">ни-</span> + a question word.</p><p class=\"sum\">Every <span lang=\"ru\" class=\"r\">ни-</span> word needs <span lang=\"ru\" class=\"r\">не</span> on the verb: <span lang=\"ru\" class=\"r\">Я никого не видел.</span> Stack as many as you like: <span lang=\"ru\" class=\"r\">Я никогда никому ничего не говорил.</span> <span lang=\"ru\" class=\"r\">никто</span> as subject takes a masculine singular verb.</p><p class=\"sum\">Decline <span lang=\"ru\" class=\"r\">никто / ничто</span> like <span lang=\"ru\" class=\"r\">кто / что</span>: <span lang=\"ru\" class=\"r\">никого, никому, никем, ни о ком; ничего, ничему, ничем, ни о чём</span>. Use <span lang=\"ru\" class=\"r\">ничего</span> (genitive) for “nothing” as an object.</p><p class=\"sum\">A preposition splits the word: <span lang=\"ru\" class=\"r\">ни с кем, ни о чём, ни у кого, ни в какой</span>.</p><p class=\"sum\"><span lang=\"ru\" class=\"r\">нигде</span> answers <span lang=\"ru\" class=\"r\">где?</span>; <span lang=\"ru\" class=\"r\">никуда</span> answers <span lang=\"ru\" class=\"r\">куда?</span> (motion). <span lang=\"ru\" class=\"r\">никогда</span> = never.</p><p class=\"sum\"><span lang=\"ru\" class=\"r\">никакой</span> agrees like <span lang=\"ru\" class=\"r\">какой</span>; after <span lang=\"ru\" class=\"r\">не</span> / <span lang=\"ru\" class=\"r\">нет</span> use the genitive: <span lang=\"ru\" class=\"r\">никаких машин, никакой машины</span>.</p><p class=\"sum\">Short answers drop <span lang=\"ru\" class=\"r\">не</span>: <span lang=\"ru\" class=\"r\">Никуда. Ни с кем. Ни о чём особенном. Ни в какой. Ни одного / Ни одной.</span></p><p class=\"sum\">German hooks: <i>niemand, nichts, nie, nirgends, nirgendwohin, kein</i> — each plus <span lang=\"ru\" class=\"r\">не</span> in Russian; <i>mit niemandem</i> → <span lang=\"ru\" class=\"r\">ни с кем</span>.</p>"
+    }
+   ],
+   "parts": {
+    "A": "A · никто, ничто + не: pick the case",
+    "B": "B · ни с кем; никогда, нигде, никуда",
+    "C": "C · никакой, ни одного and short answers"
+   },
+   "practice": {
+    "title": "Now use it: write to your tutor",
+    "text": "Answer in chat: What did you NOT do this week? Write 6 sentences: one with никто as the subject, one with никого or никому, one with ничего, one with a split preposition (ни с кем, ни о чём, ни у кого), one with нигде or никуда (check: где or куда?), and one with никаких + genitive plural. Then answer two questions in one word: Куда вы ездили? Сколько у вас коз?",
+    "examples": [
+     "Никто мне не звонил в понедельник.",
+     "Я никому не писал.",
+     "Я ничего не купил.",
+     "Я ни с кем не встречался.",
+     "Мы никуда не ездили.",
+     "На ферме нет никаких коз. — Ни одной!"
+    ]
+   },
+   "exercises": [
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "никто",
+     "s": "Я ___ не звонил.",
+     "base": "никто",
+     "a": "никому",
+     "d": [
+      "никого",
+      "ничему",
+      "кому-нибудь"
+     ],
+     "ex": "звонить кому? takes the dative (indirect object): никому. The verb keeps не. (Steps 1 and 2)",
+     "translation": "I didn’t call anybody.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "никто",
+     "s": "Я ___ не видел в клубе.",
+     "base": "никто",
+     "a": "никого",
+     "d": [
+      "никому",
+      "ничего",
+      "кого-нибудь"
+     ],
+     "ex": "видеть кого? — animate direct object, so the accusative = genitive form никого. Never *не видел кого-нибудь. (Steps 1 and 2)",
+     "translation": "I didn’t see anybody at the club.",
+     "glosses": [
+      "клуб: club"
+     ]
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "ничто",
+     "s": "Я ___ не знаю об этом.",
+     "base": "ничто",
+     "a": "ничего",
+     "d": [
+      "ничто",
+      "ничему",
+      "что-нибудь"
+     ],
+     "ex": "“Nothing” as a direct object after не is the genitive ничего, not ничто. (Step 2)",
+     "translation": "I don’t know anything about it.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg",
+     "w": "никто",
+     "s": "___ мне не звонил вчера.",
+     "base": "никто",
+     "a": "Никто",
+     "d": [
+      "Никого",
+      "Никому",
+      "Кто-нибудь"
+     ],
+     "ex": "никто is the subject, so it stays nominative; the verb is masculine singular and still has не. German: Niemand hat mich angerufen. (Step 1)",
+     "translation": "Nobody called me yesterday.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "никто",
+     "s": "Я ___ не дарил подарки в этом году.",
+     "base": "никто",
+     "a": "никому",
+     "d": [
+      "никого",
+      "никем",
+      "кому-то"
+     ],
+     "ex": "дарить кому? что? — the person receiving is the indirect object (dative): никому. (Step 2)",
+     "translation": "I didn’t give anybody presents this year.",
+     "glosses": [
+      "дарить: to give (as a gift)"
+     ]
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_trap",
+     "w": "не",
+     "s": "Я ничего ___ понимаю в этом коде.",
+     "base": "не",
+     "a": "не",
+     "d": [
+      "ни",
+      "нет",
+      "и"
+     ],
+     "ex": "The double negative: ничего needs не on the verb. ни is only the prefix (or ни … ни …), never the verb’s negation. (Steps 1 and 7)",
+     "translation": "I don’t understand anything in this code.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_trap",
+     "w": "прийти",
+     "s": "Никто из гостей не ___ вовремя.",
+     "base": "прийти",
+     "a": "пришёл",
+     "d": [
+      "пришли",
+      "пришла",
+      "пришло"
+     ],
+     "ex": "никто as the subject takes a masculine singular verb, even for a group: Никто не пришёл. (Step 1)",
+     "translation": "None of the guests came on time.",
+     "glosses": [
+      "вовремя: on time"
+     ]
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "ничто",
+     "s": "Сегодня ___ не случилось.",
+     "base": "ничто",
+     "a": "ничего",
+     "d": [
+      "ничему",
+      "ничем",
+      "что-нибудь"
+     ],
+     "ex": "Everyday Russian says Ничего не случилось (genitive of negation), even though “nothing” is the subject. ничто as a subject is bookish. (Step 2)",
+     "translation": "Nothing happened today.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "ничто",
+     "s": "Он ___ не интересуется, кроме футбола.",
+     "base": "ничто",
+     "a": "ничем",
+     "d": [
+      "ничего",
+      "ничему",
+      "чем-то"
+     ],
+     "ex": "интересоваться чем? takes the instrumental: ничем. (Step 2)",
+     "translation": "He isn’t interested in anything except football.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "ничто",
+     "s": "Я ___ не боюсь.",
+     "base": "ничто",
+     "a": "ничего",
+     "d": [
+      "ничему",
+      "ничем",
+      "ничто"
+     ],
+     "ex": "бояться чего? takes the genitive: ничего. German: Ich habe vor nichts Angst. (Step 2)",
+     "translation": "I’m not afraid of anything.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "никто",
+     "s": "Мы ___ не помогали вчера, у нас было собрание.",
+     "base": "никто",
+     "a": "никому",
+     "d": [
+      "никого",
+      "никем",
+      "кому-нибудь"
+     ],
+     "ex": "помогать кому? takes the dative: никому. (Step 2)",
+     "translation": "We didn’t help anybody yesterday; we had a meeting.",
+     "glosses": [
+      "собрание: meeting"
+     ]
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "ничто",
+     "s": "Она ___ не довольна.",
+     "base": "ничто",
+     "a": "ничем",
+     "d": [
+      "ничего",
+      "ничему",
+      "ни о чём"
+     ],
+     "ex": "довольна чем? takes the instrumental: ничем. She is never satisfied with anything. (Step 2)",
+     "translation": "She isn’t happy with anything.",
+     "glosses": [
+      "довольна: satisfied, pleased (fem.)"
+     ]
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg_decl",
+     "w": "никто",
+     "s": "Я там ___ не знаю.",
+     "base": "никто",
+     "a": "никого",
+     "d": [
+      "никому",
+      "никем",
+      "кого-нибудь"
+     ],
+     "ex": "знать кого? — animate direct object: никого. (Step 2)",
+     "translation": "I don’t know anybody there.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · никто, ничто + не: pick the case",
+     "k": "neg",
+     "w": "никто",
+     "s": "В деревне ___ не говорит по-английски.",
+     "base": "никто",
+     "a": "никто",
+     "d": [
+      "никого",
+      "никому",
+      "кто-нибудь"
+     ],
+     "ex": "Subject → nominative никто, masculine singular verb, plus не. (Steps 1 and 2)",
+     "translation": "Nobody in the village speaks English.",
+     "glosses": [
+      "деревня: village"
+     ]
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_prep",
+     "w": "ничто",
+     "s": "Мы ___ не говорили на встрече.",
+     "base": "ничто",
+     "a": "ни о чём",
+     "d": [
+      "о ничём",
+      "ни о ком",
+      "ни с чем"
+     ],
+     "ex": "говорить о чём? — the preposition о splits the word: ни о чём, never *о ничём. (Step 3)",
+     "translation": "We didn’t talk about anything at the meeting.",
+     "glosses": [
+      "встреча: meeting"
+     ]
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_prep",
+     "w": "никто",
+     "s": "Мы ___ не виделись вчера.",
+     "base": "никто",
+     "a": "ни с кем",
+     "d": [
+      "с никем",
+      "никого",
+      "ни с чем"
+     ],
+     "ex": "видеться с кем? — с + instrumental, split by ни: ни с кем. Never *с никем. (Step 3)",
+     "translation": "We didn’t see anybody yesterday.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_prep",
+     "w": "никто",
+     "s": "Я ___ не был в гостях на этой неделе.",
+     "base": "никто",
+     "a": "ни у кого",
+     "d": [
+      "у никого",
+      "никого",
+      "ни к кому"
+     ],
+     "ex": "быть в гостях у кого? — у + genitive, split: ни у кого. (Step 3)",
+     "translation": "I didn’t visit anybody this week.",
+     "glosses": [
+      "в гостях: visiting, as a guest"
+     ]
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_prep",
+     "w": "никто",
+     "s": "Я ___ не согласен.",
+     "base": "никто",
+     "a": "ни с кем",
+     "d": [
+      "с никем",
+      "никому",
+      "ни о ком"
+     ],
+     "ex": "согласен с кем? — с + instrumental: ни с кем. (Step 3)",
+     "translation": "I don’t agree with anybody.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_adv",
+     "w": "никуда",
+     "s": "Мы ___ сегодня не ходили.",
+     "base": "никуда",
+     "a": "никуда",
+     "d": [
+      "нигде",
+      "ниоткуда",
+      "куда-нибудь"
+     ],
+     "ex": "ходить answers куда? (direction), so никуда. German: nirgendwohin. (Step 4)",
+     "translation": "We didn’t go anywhere today.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_adv",
+     "w": "нигде",
+     "s": "___ не было больших зданий.",
+     "base": "нигде",
+     "a": "Нигде",
+     "d": [
+      "Никуда",
+      "Ничего",
+      "Где-нибудь"
+     ],
+     "ex": "не было answers где? (location): нигде. After не было the noun is genitive: больших зданий. (Step 4)",
+     "translation": "There were no big buildings anywhere.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_adv",
+     "w": "никогда",
+     "s": "___ не покупайте там продукты!",
+     "base": "никогда",
+     "a": "Никогда",
+     "d": [
+      "Нигде",
+      "Никуда",
+      "Когда-нибудь"
+     ],
+     "ex": "“Never” = никогда; it works with the imperative too, still with не. (Step 4)",
+     "translation": "Never buy groceries there!",
+     "glosses": [
+      "продукты: groceries"
+     ]
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_adv",
+     "w": "нигде",
+     "s": "Он не был ___ в России.",
+     "base": "нигде",
+     "a": "нигде",
+     "d": [
+      "никуда",
+      "ниоткуда",
+      "где-нибудь"
+     ],
+     "ex": "быть answers где?, so нигде. Он нигде не был and Он не был нигде are both fine. (Step 4)",
+     "translation": "He hasn’t been anywhere in Russia.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_adv",
+     "w": "никуда",
+     "s": "Летом я ___ не езжу, у меня ферма.",
+     "base": "никуда",
+     "a": "никуда",
+     "d": [
+      "нигде",
+      "ниоткуда",
+      "куда-то"
+     ],
+     "ex": "ездить answers куда? → никуда. (Step 4)",
+     "translation": "In summer I don’t go anywhere; I have a farm.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_adv",
+     "w": "нигде",
+     "s": "— Где ты был вчера? — ___. Я весь день был дома.",
+     "base": "нигде",
+     "a": "Нигде",
+     "d": [
+      "Никуда",
+      "Ниоткуда",
+      "Где-то"
+     ],
+     "ex": "The question is где?, so the answer is нигде. No verb in the answer, so no не. (Steps 4 and 6)",
+     "translation": "“Where were you yesterday?” “Nowhere. I was home all day.”",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_adv",
+     "w": "никогда",
+     "s": "Я ___ не был в Москве, но очень хочу поехать.",
+     "base": "никогда",
+     "a": "никогда",
+     "d": [
+      "нигде",
+      "никуда",
+      "когда-нибудь"
+     ],
+     "ex": "“Never” = никогда + не. (Step 4)",
+     "translation": "I’ve never been to Moscow, but I really want to go.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_decl",
+     "w": "никто",
+     "s": "Я ___ не звоню после десяти вечера.",
+     "base": "никто",
+     "a": "никому",
+     "d": [
+      "никого",
+      "никем",
+      "ни о ком"
+     ],
+     "ex": "звонить кому? → dative никому. (Step 2)",
+     "translation": "I don’t call anybody after ten at night.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · ни с кем; никогда, нигде, никуда",
+     "k": "neg_adv",
+     "w": "никуда",
+     "s": "Она ___ не спешит.",
+     "base": "никуда",
+     "a": "никуда",
+     "d": [
+      "нигде",
+      "никого",
+      "куда-нибудь"
+     ],
+     "ex": "спешить answers куда? (hurrying somewhere) → никуда. (Step 4)",
+     "translation": "She isn’t in a hurry (to go anywhere).",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_adj",
+     "w": "никакой",
+     "s": "Я не встретил ___ друзей в клубе.",
+     "base": "никакой",
+     "a": "никаких",
+     "d": [
+      "никакие",
+      "никакими",
+      "никаким"
+     ],
+     "ex": "After не + verb the object goes into the genitive: никаких друзей (genitive plural). (Step 5)",
+     "translation": "I didn’t meet any friends at the club.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_adj",
+     "w": "никакой",
+     "s": "Я ___ студентов там не видел.",
+     "base": "никакой",
+     "a": "никаких",
+     "d": [
+      "никакие",
+      "никакого",
+      "каких-нибудь"
+     ],
+     "ex": "Genitive of negation, plural: никаких студентов. Word order is free; не stays before the verb. (Step 5)",
+     "translation": "I didn’t see any students there.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_adj",
+     "w": "никакой",
+     "s": "Мы не будем говорить ___ проблемах.",
+     "base": "никакой",
+     "a": "ни о каких",
+     "d": [
+      "о никаких",
+      "ни о какие",
+      "ни о каком"
+     ],
+     "ex": "говорить о чём? — о + prepositional plural, split by ни: ни о каких проблемах. (Steps 3 and 5)",
+     "translation": "We won’t talk about any problems.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_adj",
+     "w": "никакой",
+     "s": "___ политики не изменят наше мнение.",
+     "base": "никакой",
+     "a": "Никакие",
+     "d": [
+      "Никаких",
+      "Никаким",
+      "Какие-нибудь"
+     ],
+     "ex": "политики is the subject, so никакие is nominative plural. (Step 5)",
+     "translation": "No politicians will change our opinion.",
+     "glosses": [
+      "мнение: opinion"
+     ]
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_adj",
+     "w": "никакой",
+     "s": "Там нет ___ ресторанов.",
+     "base": "никакой",
+     "a": "никаких",
+     "d": [
+      "никакие",
+      "никаким",
+      "ни в каких"
+     ],
+     "ex": "нет always takes the genitive: никаких ресторанов. (Step 5)",
+     "translation": "There are no restaurants there at all.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_adj",
+     "w": "никакой",
+     "s": "Он не купил ___ машины.",
+     "base": "никакой",
+     "a": "никакой",
+     "d": [
+      "никакая",
+      "никаким",
+      "никакого"
+     ],
+     "ex": "Textbook genitive after не: никакой машины (feminine genitive). In speech you also hear не купил никакую машину. (Step 5)",
+     "translation": "He didn’t buy any car.",
+     "glosses": [],
+     "alt": [
+      "никакую"
+     ]
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_short",
+     "w": "никакой",
+     "s": "— В какой ресторан вы собираетесь пойти? — ___.",
+     "base": "никакой",
+     "a": "Ни в какой",
+     "d": [
+      "В никакой",
+      "Никакой",
+      "Ни в каком"
+     ],
+     "ex": "The answer keeps the question’s preposition and case (в + accusative), split by ни: Ни в какой. (Steps 3 and 6)",
+     "translation": "“Which restaurant are you planning to go to?” “None.”",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_short",
+     "w": "никуда",
+     "s": "— Куда вы ездили? — ___.",
+     "base": "никуда",
+     "a": "Никуда",
+     "d": [
+      "Нигде",
+      "Ни куда",
+      "Куда-то"
+     ],
+     "ex": "куда? → никуда, written as one word. (Steps 4 and 6)",
+     "translation": "“Where did you go?” “Nowhere.”",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_short",
+     "w": "никто",
+     "s": "— С кем вы встречались сегодня? — ___.",
+     "base": "никто",
+     "a": "Ни с кем",
+     "d": [
+      "С никем",
+      "Никем",
+      "Никого"
+     ],
+     "ex": "с кем? → Ни с кем: preposition in the middle. (Steps 3 and 6)",
+     "translation": "“Who did you meet with today?” “Nobody.”",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_short",
+     "w": "особенный",
+     "s": "— О чём вы говорили с друзьями? — Ни о чём ___.",
+     "base": "особенный",
+     "a": "особенном",
+     "d": [
+      "особенное",
+      "особенного",
+      "особенным"
+     ],
+     "ex": "ни о чём is prepositional, so the adjective is prepositional too: ни о чём особенном. Compare Ничего особенного (genitive). (Step 6)",
+     "translation": "“What did you talk about with your friends?” “Nothing special.”",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_short",
+     "w": "ни один",
+     "s": "— Сколько у вас собак? — ___.",
+     "base": "ни один",
+     "a": "Ни одной",
+     "d": [
+      "Ни одного",
+      "Ни один",
+      "Ни одна"
+     ],
+     "ex": "собака is feminine, so “not a single one” = ни одной (genitive). Natives prefer this to Ноль. (Step 6)",
+     "translation": "“How many dogs do you have?” “Not a single one.”",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_short",
+     "w": "ни один",
+     "s": "— Сколько у вас поросят? — ___. Может быть, купим весной.",
+     "base": "ни один",
+     "a": "Ни одного",
+     "d": [
+      "Ни одной",
+      "Ни один",
+      "Ни одним"
+     ],
+     "ex": "поросёнок is masculine, so ни одного (genitive). (Step 6)",
+     "translation": "“How many piglets do you have?” “Not a single one. Maybe we’ll buy some in the spring.”",
+     "glosses": [
+      "поросята: piglets"
+     ]
+    },
+    {
+     "part": "C",
+     "sub": "C · никакой, ни одного and short answers",
+     "k": "neg_short",
+     "w": "ничто",
+     "s": "— Что ты купил на рынке? — ___, всё было дорого.",
+     "base": "ничто",
+     "a": "Ничего",
+     "d": [
+      "Ничто",
+      "Ничем",
+      "Что-нибудь"
+     ],
+     "ex": "купить что? — “nothing” as an object is ничего. (Steps 2 and 6)",
+     "translation": "“What did you buy at the market?” “Nothing; everything was expensive.”",
      "glosses": []
     }
    ]

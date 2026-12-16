@@ -58,7 +58,7 @@ def bare_form(a):
     return a
 
 
-NEG_PRON = {"ничто": "что", "никто": "кто"}
+NEG_PRON = {"ничто": "что", "никто": "кто", "никакой": "какой"}
 
 def strip_indef(a):
     """Bare pronoun/adverb inside -то / -нибудь / -либо / кое- forms, including mid-preposition кое с кем and ни о чём."""
