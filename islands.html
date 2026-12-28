@@ -239,7 +239,7 @@ body.locked{overflow:hidden}
   <p><b>Listen &amp; shadow:</b> play the phrase (Normal or Slow) as many times as you like and say it out loud along with the voice. Then tap <i>I repeated it</i>.</p>
   <p><b>Recall:</b> you see only the English. Type the Russian (or tap 🎤 and say it). The mic keeps listening through pauses, so you can take a breath or think; it accepts the phrase as soon as it is right, and otherwise waits until you tap the mic again or press Check. Capital letters, punctuation, extra spaces and ё/е don't count against you. Wrong or missing words are highlighted.</p>
   <p><b>Again / Good / Easy:</b> Again brings the phrase back tomorrow and once more today; Good and Easy push it further out (1, 2, 4, 7, 15, 30, 60 days).</p>
-  <p>Each day's 10 are reviews that are due first, then new phrases. The island picker chooses where new phrases come from. Progress is saved in this browser.</p>
+  <p>Each day's 10 are reviews that are due first, then new phrases. Picking an island jumps straight to that island: its due reviews first, then its new phrases. Progress is saved in this browser.</p>
   <p>Tap any Russian word to hear it; long-press for slow.</p>
   <button class="btn quiet" id="resetI" type="button">Reset Islands progress</button>
 </details>
@@ -499,19 +499,25 @@ function counts(){
   var scope=S.island==="all"?ORDER:ISL[S.island].ids,nw=scope.filter(function(id){return !S.cards[id]}).length;
   return {due:due,learned:learned,nw:nw};
 }
-function buildSession(extra){
-  var t=today(),items=[],have={};
-  var due=Object.keys(S.cards).filter(function(id){return P[id]&&isDue(S.cards[id],t)})
-    .sort(function(a,b){return S.cards[a].due<S.cards[b].due?-1:S.cards[a].due>S.cards[b].due?1:ORDER.indexOf(a)-ORDER.indexOf(b)});
-  due.slice(0,SIZE).forEach(function(id){items.push({id:id,kind:"review"});have[id]=1});
-  var scope=S.island==="all"?ORDER:ISL[S.island].ids;
-  for(var i=0;i<scope.length&&items.length<SIZE;i++){var id=scope[i];if(!S.cards[id]&&!have[id]){items.push({id:id,kind:"new"});have[id]=1}}
-  if(extra&&items.length<SIZE){ // nothing new left: review learned phrases early, soonest due first
-    Object.keys(S.cards).filter(function(id){return P[id]&&!have[id]&&S.cards[id].reps>0})
-      .sort(function(a,b){return S.cards[a].due<S.cards[b].due?-1:1}).slice(0,SIZE-items.length)
-      .forEach(function(id){items.push({id:id,kind:"review"})});
+function scopeIds(){return S.island==="all"?ORDER:ISL[S.island].ids}
+function byDue(a,b){return S.cards[a].due<S.cards[b].due?-1:S.cards[a].due>S.cards[b].due?1:ORDER.indexOf(a)-ORDER.indexOf(b)}
+// Fill `add` from the chosen island (or all islands): due reviews first, then new phrases.
+// early=true also allows learned phrases that are not due yet (soonest due first), used for
+// "Practice more" and when a chosen island has nothing due and nothing new left.
+function fillFrom(add,have,target,early){
+  var t=today(),scope=scopeIds();
+  scope.filter(function(id){return !have[id]&&isDue(S.cards[id],t)}).sort(byDue)
+    .forEach(function(id){if(add.length<target){add.push({id:id,kind:"review"});have[id]=1}});
+  for(var i=0;i<scope.length&&add.length<target;i++){var id=scope[i];if(!S.cards[id]&&!have[id]){add.push({id:id,kind:"new"});have[id]=1}}
+  if(early&&add.length<target){
+    scope.filter(function(id){return !have[id]&&S.cards[id]&&S.cards[id].reps>0}).sort(byDue).slice(0,target-add.length)
+      .forEach(function(id){add.push({id:id,kind:"review"});have[id]=1});
   }
-  S.session={date:t,items:items,i:0,stage:items.length?stageFor(items[0]):"done",extra:!!extra,answer:null};
+}
+function buildSession(extra){
+  var items=[];
+  fillFrom(items,{},SIZE,!!extra);
+  S.session={date:today(),items:items,i:0,stage:items.length?stageFor(items[0]):"done",extra:!!extra,answer:null};
   save();
 }
 function stageFor(it){return it.kind==="new"?"shadow":"recall"}
@@ -541,13 +547,14 @@ function header(){
   var ss=S.session,n=ss?ss.items.length:0,i=ss?Math.min(ss.i,n):0;
   $("iBar").style.width=(n?Math.round(100*i/n):0)+"%";
   $("iProg").textContent=ss&&n?(ss.extra?"Extra practice: ":"Today: ")+i+" / "+n+" phrases":"";
-  var sel=$("islandSel");sel.innerHTML='<option value="all">New phrases from: all islands, in order<\/option>'+DATA.islands.map(function(isl){
+  var sel=$("islandSel");sel.innerHTML='<option value="all">All islands (in order)<\/option>'+DATA.islands.map(function(isl){
     var l=isl.ids.filter(function(id){return S.cards[id]&&S.cards[id].reps>0}).length;
     return '<option value="'+isl.id+'">'+esc(isl.icon+" "+isl.en+" · "+isl.ru+" ("+l+"/"+isl.ids.length+")")+'<\/option>'}).join("");
   sel.value=S.island;
 }
+var micAbort=null; // stops a listening mic without grading (set while a Recall card is shown)
 function render(){
-  header();var ss=S.session;
+  micAbort=null;header();var ss=S.session;
   if(!ss||ss.stage==="done"||!ss.items.length)return renderDone();
   var it=ss.items[ss.i];if(!it||!P[it.id]){ss.i++;ss.stage=ss.i<ss.items.length?stageFor(ss.items[ss.i]):"done";save();return render()}
   if(ss.stage==="shadow")renderShadow(it);else renderRecall(it);
@@ -586,6 +593,10 @@ function renderRecall(it){
     var v=giveUp?"":inp.value;if(!giveUp&&!v.trim()){inp.focus();return}
     ss.answer={text:v,spoken:!!spoken};save();showResult(p,v,spoken,false);
   }
+  micAbort=function(){ // island switched mid-listen: drop the mic quietly, never grade
+    micGen++;micOn=false;micStopping=false;micDone=true;micAfter=null;clearTimeout(micTimer);
+    var r=rec;rec=null;if(r){try{r.abort?r.abort():r.stop()}catch(e){}}
+  };
   // Mic: keeps listening across pauses (a breath or a thinking pause never ends the attempt).
   // It accepts the phrase by itself only when what was heard is correct; otherwise it waits
   // until you tap the mic again or press Check, and only then grades.
@@ -735,16 +746,18 @@ load();
 if(!S.session||S.session.date!==today())buildSession(false);
 $("islandSel").addEventListener("change",function(){
   S.island=this.value;var ss=S.session;
-  // keep what's already been done or started; refill the rest from the chosen island
+  if(micAbort){micAbort();micAbort=null}
+  // Jump straight to the chosen island: keep what's already done (and a card already answered,
+  // so it can be graded), replace the current unanswered card and everything after it.
   if(ss&&ss.stage!=="done"){
-    var keep=ss.items.slice(0,ss.i+1),have={};keep.forEach(function(x){have[x.id]=1});
-    var rest=ss.items.slice(ss.i+1).filter(function(x){return x.kind!=="new"});
-    rest.forEach(function(x){have[x.id]=1});
-    var scope=S.island==="all"?ORDER:ISL[S.island].ids,target=Math.max(SIZE,keep.length+rest.length),add=[];
-    if(ss.items[ss.i]&&ss.items[ss.i].kind==="new"&&ss.stage==="shadow"&&!ss.answer){keep.pop();delete have[ss.items[ss.i].id]}
-    for(var i=0;i<scope.length&&keep.length+rest.length+add.length<target;i++){var id=scope[i];if(!S.cards[id]&&!have[id]){add.push({id:id,kind:"new"});have[id]=1}}
-    ss.items=keep.concat(rest,add);
-    if(ss.i>=ss.items.length)ss.stage="done";else ss.stage=ss.answer?ss.stage:stageFor(ss.items[ss.i]);
+    var answered=!!ss.answer;
+    var keep=ss.items.slice(0,ss.i+(answered?1:0)),have={};keep.forEach(function(x){have[x.id]=1});
+    var target=Math.max(SIZE,keep.length),add=[];
+    fillFrom(add,have,target-keep.length,false);
+    if(S.island!=="all"&&!add.length&&keep.length<target)fillFrom(add,have,target-keep.length,true); // learned island, nothing due: early review
+    ss.items=keep.concat(add);
+    if(ss.i>=ss.items.length)ss.stage="done";
+    else if(!answered){ss.answer=null;ss.stage=stageFor(ss.items[ss.i])}
   }else if(ss&&ss.stage==="done"){/* picker applies to the next round */}
   save();render();
 });
