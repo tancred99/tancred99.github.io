@@ -160,21 +160,112 @@ function renderRecall(it){
     var v=giveUp?"":inp.value;if(!giveUp&&!v.trim()){inp.focus();return}
     ss.answer={text:v,spoken:!!spoken};save();showResult(p,v,spoken,false);
   }
-  var rec=null;
-  function listen(){
-    var b=$("micBtn");if(rec){try{rec.stop()}catch(e){}return}
-    try{rec=new SR()}catch(e){toast("Speech recognition isn’t available here.");return}
-    rec.lang="ru-RU";rec.interimResults=false;rec.maxAlternatives=5;
-    b.classList.add("on");$("heard").classList.remove("hidden");$("heard").textContent="Listening… say the phrase in Russian.";
-    rec.onresult=function(e){
-      var alts=[],r=e.results[0];for(var k=0;k<r.length;k++)alts.push(r[k].transcript);
-      var pick=alts.filter(function(a){return check(a,p).ok})[0]||alts[0]||"";
-      inp.value=pick;$("heard").textContent="Heard: «"+pick+"»";doCheck(true);
-    };
-    rec.onerror=function(e){$("heard").textContent=e.error==="not-allowed"?"Microphone access was blocked. Allow it in the browser settings, or just type.":"Didn’t catch that — try again or type it."};
-    rec.onend=function(){rec=null;b.classList.remove("on")};
-    try{rec.start()}catch(e){rec=null;b.classList.remove("on")}
+  // Mic: keeps listening across pauses (a breath or a thinking pause never ends the attempt).
+  // It accepts the phrase by itself only when what was heard is correct; otherwise it waits
+  // until you tap the mic again or press Check, and only then grades.
+  var rec=null,micOn=false,micDone=false,micGen=0,micSegs=[],micCur=[],micTyped="",micRapid=0,micTimer=null,micFatal=false,micBase=0;
+  var micStopping=false,micStopGrade=false,micStartedAt=0;
+  function micJoin(a,b){a=String(a||"").trim();b=String(b||"").trim();return a&&b?a+" "+b:(a||b)}
+  function micCombos(segs){
+    var out=[""];
+    segs.forEach(function(alts){
+      var nx=[];
+      out.forEach(function(pre){alts.slice(0,5).forEach(function(x){nx.push(micJoin(pre,x))})});
+      out=nx.length>60?nx.slice(0,60):nx;
+    });
+    return out;
   }
+  function micAll(){return micSegs.concat(micCur)}
+  function micShow(listening){
+    var segs=micAll(),combos=micCombos(segs),pick=combos.filter(function(c){return check(micJoin(micTyped,c),p).ok})[0];
+    if(pick==null)pick=segs.map(function(x){return x[0]}).join(" ");
+    var full=micJoin(micTyped,pick);
+    if(full)inp.value=full;
+    var h=$("heard");h.classList.remove("hidden");
+    if(listening)h.textContent=(full?"Heard so far: «"+full+"». ":"Listening… ")+"Take your time — pauses are fine. Tap the mic again or press Check when you’re done.";
+    else if(!micFatal)h.textContent=full?"Heard: «"+full+"»":"Stopped listening. Tap the mic to try again, or type it.";
+    return full;
+  }
+  function micFinish(){
+    clearTimeout(micTimer);
+    var wasStopping=micStopping,grade=micStopGrade;
+    micStopping=false;micDone=true;micOn=false;rec=null;micGen++;
+    var b=$("micBtn");if(b){b.classList.remove("on");b.setAttribute("aria-label","Say it (speech check)")}
+    if(micCur.length){micSegs=micSegs.concat(micCur);micCur=[]}
+    var full=micShow(false),after=micAfter;micAfter=null;
+    if($("rcRes").innerHTML)return;
+    if(after==="show")show0();
+    else if(after==="check"){if(full.trim()&&inp.value.trim()===full.trim())doCheck(true);else chk();}
+    else if(wasStopping&&grade&&full.trim())doCheck(true);
+  }
+  // grade=true: the user (or a correct phrase) ended it, so check what was heard.
+  function micStop(grade){
+    if(!micOn||micStopping)return;
+    micStopping=true;micStopGrade=!!grade;micOn=false;clearTimeout(micTimer);
+    var r=rec;
+    if(r){
+      try{r.stop()}catch(e){}
+      // wait for the recognizer's last result + onend, but don't wait forever
+      micTimer=setTimeout(function(){if(micStopping){try{r.abort&&r.abort()}catch(e){}micFinish()}},700);
+    }else micFinish(); // between automatic restarts: nothing more is coming
+  }
+  function micStart(){
+    var gen=++micGen,r;
+    try{r=new SR()}catch(e){micFatal=true;toast("Speech recognition isn’t available here.");micStopping=true;micStopGrade=false;micFinish();return}
+    rec=r;micCur=[];micBase=micSegs.length;micStartedAt=Date.now();
+    r.lang="ru-RU";r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
+    r.onresult=function(e){
+      if(gen!==micGen)return;
+      var fin=[],inter=[];
+      for(var i=0;i<e.results.length;i++){
+        var rr=e.results[i],alts=[];for(var k=0;k<rr.length;k++)alts.push(rr[k].transcript);
+        (rr.isFinal?fin:inter).push(alts);
+      }
+      micSegs=micSegs.slice(0,micBase).concat(fin);micCur=inter;
+      micRapid=0;
+      var full=micShow(!micStopping);
+      if(!micStopping&&full.trim()&&check(full,p).ok)micStop(true); // whole phrase correct: accept right away
+    };
+    r.onerror=function(e){
+      if(gen!==micGen)return;
+      if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture"){
+        micFatal=true;
+        $("heard").classList.remove("hidden");
+        $("heard").textContent=e.error==="audio-capture"?"No microphone was found. You can just type it.":"Microphone access was blocked. Allow it in the browser settings, or just type.";
+      }
+      // "no-speech", "aborted", "network": onend follows; keep going unless the user finished
+    };
+    r.onend=function(){
+      if(gen!==micGen)return;
+      rec=null;
+      if(micCur.length){micSegs=micSegs.concat(micCur);micCur=[]}
+      if(micStopping){micFinish();return}
+      if(micDone||!micOn)return;
+      // ended almost immediately without hearing anything: count it, and give up only if it keeps happening
+      if(Date.now()-micStartedAt<500)micRapid++;else micRapid=0;
+      if(micFatal||micRapid>=12){micStopping=true;micStopGrade=false;micFinish();if(!micFatal&&!$("rcIn").value.trim()){$("heard").textContent="Didn’t catch that — tap the mic to try again, or type it."}return}
+      // the browser stopped on its own after a pause: keep what was heard and listen again
+      micShow(true);
+      micTimer=setTimeout(function(){if(micOn&&!micDone&&!micStopping)micStart()},150);
+    };
+    try{r.start()}catch(e){rec=null;if(++micRapid<12)micTimer=setTimeout(function(){if(micOn&&!micDone&&!micStopping)micStart()},300);else{micStopping=true;micStopGrade=false;micFinish()}}
+  }
+  function listen(){
+    if(micOn){micStop(true);return} // second tap = "I'm done"
+    if(micStopping||$("rcRes").innerHTML)return;
+    micOn=true;micDone=false;micFatal=false;micSegs=[];micCur=[];micRapid=0;
+    micTyped="";
+    var b=$("micBtn");b.classList.add("on");b.setAttribute("aria-label","Stop listening and check");
+    $("heard").classList.remove("hidden");$("heard").textContent="Listening… say the phrase in Russian. Take your time — pauses are fine.";
+    micStart();
+  }
+  // Check / Enter / "show me" while the mic is on: stop it, wait for its last words, then act.
+  var micAfter=null;
+  var chk=$("checkBtn").onclick;
+  $("checkBtn").onclick=function(){if(micOn||micStopping){micAfter="check";micStop(false);return}chk()};
+  var show0=$("showBtn").onclick;
+  $("showBtn").onclick=function(){if(micOn||micStopping){micAfter="show";micStop(false);return}show0()};
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&(micOn||micStopping)){e.preventDefault();e.stopImmediatePropagation();micAfter="check";micStop(false)}},true);
 }
 function wordsHtml(list,used,cls){return list.map(function(t,k){return '<span class="w '+(used[k]?"ok":cls)+'">'+esc(t.raw)+'</span>'}).join(" ")}
 function showResult(p,text,spoken,restored){
