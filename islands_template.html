@@ -39,6 +39,9 @@
 .grades .btn:not(.sugg){background:transparent;color:var(--accent);border:1.5px solid var(--line);font-weight:500}
 .grades .btn.again.sugg{background:var(--bad)}
 .heard{font-size:14px;color:var(--muted);margin:6px 0 0}
+.clearbtn:not(.hidden){display:flex;align-items:center;justify-content:center;margin:8px 0 2px}
+.clearbtn{font:inherit;font-size:15px;min-height:44px;min-width:76px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--accent);cursor:pointer}
+.btn.retrybtn{background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--accent);font-weight:600;margin-top:12px}
 .done h2{margin:4px 0 6px;font-size:22px}
 .ilist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .irow{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
@@ -68,7 +71,7 @@
 <details>
   <summary>How it works</summary>
   <p><b>Listen &amp; shadow:</b> play the phrase (Normal or Slow) as many times as you like and say it out loud along with the voice. Then tap <i>I repeated it</i>.</p>
-  <p><b>Recall:</b> you see only the English. Type the Russian (or tap 🎤 and say it). The mic keeps listening through pauses, so you can take a breath or think; it accepts the phrase as soon as it is right, and otherwise waits until you tap the mic again or press Check. Capital letters, punctuation, extra spaces and ё/е don't count against you. Wrong or missing words are highlighted.</p>
+  <p><b>Recall:</b> you see only the English. Type the Russian (or tap 🎤 and say it). The mic keeps listening through pauses, so you can take a breath or think; it accepts the phrase as soon as it is right, and otherwise waits until you tap the mic again or press Check. Capital letters, punctuation, extra spaces and ё/е don't count against you. Wrong or missing words are highlighted. If the mic mishears you, tap <i>Clear</i> to wipe the answer and keep listening; you can also use it to clear typed text. If an answer is marked wrong, tap <i>Try again</i> to say or type it again before picking a grade. Neither action records a grade.</p>
   <p><b>Again / Good / Easy:</b> Again brings the phrase back tomorrow and once more today; Good and Easy push it further out (1, 2, 4, 7, 15, 30, 60 days).</p>
   <p>Each day's 10 are reviews that are due first, then new phrases. Picking an island jumps straight to that island: its due reviews first, then its new phrases. Progress is saved in this browser.</p>
   <p>Tap any Russian word to hear it; long-press for slow.</p>

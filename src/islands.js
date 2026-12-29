@@ -153,6 +153,7 @@ function renderRecall(it){
     '<div class="rcrow"><input type="text" id="rcIn" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the Russian…" aria-label="Your Russian">'+
     (SR?'<button class="mic" id="micBtn" type="button" aria-label="Say it (speech check)" title="Say it">🎤</button>':'')+'</div>'+
     '<div class="heard hidden" id="heard"></div>'+
+    '<button class="clearbtn hidden" id="clearBtn" type="button" aria-label="Clear answer and start over">Clear</button>'+
     '<button class="btn" id="checkBtn" type="button">Check</button>'+
     '<button class="linkbtn" id="showBtn" type="button">I don’t know — show me</button>'+
     '<div id="rcRes"></div>';
@@ -187,6 +188,11 @@ function renderRecall(it){
     return out;
   }
   function micAll(){return micSegs.concat(micCur)}
+  var clearBtn=$("clearBtn");
+  function syncClear(){
+    var show=!$("rcRes").innerHTML&&!ss.answer&&!micStopping&&(micOn||!!inp.value.trim());
+    clearBtn.classList.toggle("hidden",!show);
+  }
   function micShow(listening){
     var segs=micAll(),combos=micCombos(segs),pick=combos.filter(function(c){return check(micJoin(micTyped,c),p).ok})[0];
     if(pick==null)pick=segs.map(function(x){return x[0]}).join(" ");
@@ -195,6 +201,7 @@ function renderRecall(it){
     var h=$("heard");h.classList.remove("hidden");
     if(listening)h.textContent=(full?"Heard so far: «"+full+"». ":"Listening… ")+"Take your time — pauses are fine. Tap the mic again or press Check when you’re done.";
     else if(!micFatal)h.textContent=full?"Heard: «"+full+"»":"Stopped listening. Tap the mic to try again, or type it.";
+    syncClear();
     return full;
   }
   function micFinish(){
@@ -212,7 +219,7 @@ function renderRecall(it){
   // grade=true: the user (or a correct phrase) ended it, so check what was heard.
   function micStop(grade){
     if(!micOn||micStopping)return;
-    micStopping=true;micStopGrade=!!grade;micOn=false;clearTimeout(micTimer);
+    micStopping=true;micStopGrade=!!grade;micOn=false;clearTimeout(micTimer);syncClear();
     var r=rec;
     if(r){
       try{r.stop()}catch(e){}
@@ -268,8 +275,27 @@ function renderRecall(it){
     micTyped="";
     var b=$("micBtn");b.classList.add("on");b.setAttribute("aria-label","Stop listening and check");
     $("heard").classList.remove("hidden");$("heard").textContent="Listening… say the phrase in Russian. Take your time — pauses are fine.";
-    micStart();
+    micStart();syncClear();
   }
+  // Clear discards the current attempt without grading; a fresh recognizer keeps old transcripts out.
+  inp.addEventListener("input",syncClear);
+  clearBtn.onclick=function(){
+    if($("rcRes").innerHTML||ss.answer||micStopping)return;
+    var listening=micOn;
+    micGen++;clearTimeout(micTimer);
+    var r=rec;rec=null;if(r){try{r.abort?r.abort():r.stop()}catch(e){}}
+    micSegs=[];micCur=[];micTyped="";micAfter=null;micBase=0;micRapid=0;micFatal=false;
+    inp.value="";
+    var h=$("heard");
+    if(listening){
+      h.classList.remove("hidden");
+      h.textContent="Listening… say the phrase in Russian. Take your time — pauses are fine.";
+      micStart();syncClear();
+    }else{
+      h.textContent="";h.classList.add("hidden");
+      syncClear();inp.focus();
+    }
+  };
   // Check / Enter / "show me" while the mic is on: stop it, wait for its last words, then act.
   var micAfter=null;
   var chk=$("checkBtn").onclick;
@@ -282,6 +308,7 @@ function wordsHtml(list,used,cls){return list.map(function(t,k){return '<span cl
 function showResult(p,text,spoken,restored){
   var r=check(text,p),box=$("rcRes"),giveUp=!text.trim();
   $("checkBtn").classList.add("hidden");$("showBtn").classList.add("hidden");$("rcIn").readOnly=true;
+  if($("clearBtn"))$("clearBtn").classList.add("hidden");
   if($("micBtn"))$("micBtn").disabled=true;
   var h='<div class="fb '+(r.ok?"ok":"bad")+'" id="rcFb"><strong>'+(r.ok?"Верно! ✓":giveUp?"Here it is:":"Не совсем — almost!")+'</strong>';
   if(!r.ok&&!giveUp){
@@ -293,11 +320,19 @@ function showResult(p,text,spoken,restored){
   if(p.note)h+='<div class="note">'+esc(p.note)+'</div>';
   h+='<div class="plays"><button class="btn" id="playN2" type="button">▶ Normal</button><button class="btn quiet" id="playS2" type="button">🐢 Slow</button></div></div>';
   var sug=r.ok?"good":"again";
+  if(!r.ok)h+='<button class="btn quiet retrybtn" id="retryBtn" type="button">↻ Try again</button>';
   h+='<div class="grades" role="group" aria-label="How well did you know it?">'+
     '<button class="btn again'+(sug==="again"?" sugg":"")+'" id="gAgain" type="button">Again<small>tomorrow + later today</small></button>'+
     '<button class="btn'+(sug==="good"?" sugg":"")+'" id="gGood" type="button">Good<small>'+ivl("good",p.id)+'</small></button>'+
     '<button class="btn" id="gEasy" type="button">Easy<small>'+ivl("easy",p.id)+'</small></button></div>';
   box.innerHTML=h;
+  if($("retryBtn"))$("retryBtn").onclick=function(){
+    var now=S.session;
+    if(!now||!now.answer)return;
+    if(micAbort){micAbort();micAbort=null}
+    try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
+    now.answer=null;save();render();
+  };
   $("playN2").onclick=function(){speak(p.ru,1)};$("playS2").onclick=function(){speak(p.ru,SLOW)};
   $("gAgain").onclick=function(){grade("again")};$("gGood").onclick=function(){grade("good")};$("gEasy").onclick=function(){grade("easy")};
   if(!restored)speak(p.ru,1);
