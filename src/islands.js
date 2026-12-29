@@ -166,6 +166,7 @@ function renderRecall(it){
   if(SR)$("micBtn").onclick=listen;
   function doCheck(spoken,giveUp){
     var v=giveUp?"":inp.value;if(!giveUp&&!v.trim()){inp.focus();return}
+    if(!giveUp&&micPausedText&&v.trim()===micPausedText)spoken=true;
     ss.answer={text:v,spoken:!!spoken};save();showResult(p,v,spoken,false);
   }
   micAbort=function(){ // island switched mid-listen: drop the mic quietly, never grade
@@ -174,9 +175,9 @@ function renderRecall(it){
   };
   // Mic: keeps listening across pauses (a breath or a thinking pause never ends the attempt).
   // It accepts the phrase by itself only when what was heard is correct; otherwise it waits
-  // until you tap the mic again or press Check, and only then grades.
+  // for Check or Enter to grade. Pausing the mic or editing the text never grades.
   var rec=null,micOn=false,micDone=false,micGen=0,micSegs=[],micCur=[],micTyped="",micRapid=0,micTimer=null,micFatal=false,micBase=0;
-  var micStopping=false,micStopGrade=false,micStartedAt=0;
+  var micStopping=false,micStopGrade=false,micStartedAt=0,micPausedText="";
   function micJoin(a,b){a=String(a||"").trim();b=String(b||"").trim();return a&&b?a+" "+b:(a||b)}
   function micCombos(segs){
     var out=[""];
@@ -197,10 +198,14 @@ function renderRecall(it){
     var segs=micAll(),combos=micCombos(segs),pick=combos.filter(function(c){return check(micJoin(micTyped,c),p).ok})[0];
     if(pick==null)pick=segs.map(function(x){return x[0]}).join(" ");
     var full=micJoin(micTyped,pick);
-    if(full)inp.value=full;
+    if(full&&pick.trim())micPausedText=full;
+    if(full&&inp.value!==full){
+      // Keep the text the user already had exactly as it was until new speech arrives.
+      if(pick.trim()||inp.value.trim()!==full)inp.value=full;
+    }
     var h=$("heard");h.classList.remove("hidden");
-    if(listening)h.textContent=(full?"Heard so far: «"+full+"». ":"Listening… ")+"Take your time — pauses are fine. Tap the mic again or press Check when you’re done.";
-    else if(!micFatal)h.textContent=full?"Heard: «"+full+"»":"Stopped listening. Tap the mic to try again, or type it.";
+    if(listening)h.textContent=(full?"Heard so far: «"+full+"». ":"Listening… ")+"Take your time — pauses are fine. Tap the mic to pause, or press Check when you’re done.";
+    else if(!micFatal)h.textContent=full?"Paused: «"+full+"». Edit, tap the mic to keep speaking, or press Check.":"Stopped listening. Tap the mic to try again, or type it.";
     syncClear();
     return full;
   }
@@ -216,7 +221,7 @@ function renderRecall(it){
     else if(after==="check"){if(full.trim()&&inp.value.trim()===full.trim())doCheck(true);else chk();}
     else if(wasStopping&&grade&&full.trim())doCheck(true);
   }
-  // grade=true: the user (or a correct phrase) ended it, so check what was heard.
+  // grade=true: a correct full phrase was heard; false: just pause.
   function micStop(grade){
     if(!micOn||micStopping)return;
     micStopping=true;micStopGrade=!!grade;micOn=false;clearTimeout(micTimer);syncClear();
@@ -269,22 +274,48 @@ function renderRecall(it){
     try{r.start()}catch(e){rec=null;if(++micRapid<12)micTimer=setTimeout(function(){if(micOn&&!micDone&&!micStopping)micStart()},300);else{micStopping=true;micStopGrade=false;micFinish()}}
   }
   function listen(){
-    if(micOn){micStop(true);return} // second tap = "I'm done"
+    if(micOn){micStop(false);return} // second tap = pause, don't grade
     if(micStopping||$("rcRes").innerHTML)return;
     micOn=true;micDone=false;micFatal=false;micSegs=[];micCur=[];micRapid=0;
-    micTyped="";
-    var b=$("micBtn");b.classList.add("on");b.setAttribute("aria-label","Stop listening and check");
-    $("heard").classList.remove("hidden");$("heard").textContent="Listening… say the phrase in Russian. Take your time — pauses are fine.";
+    micTyped=inp.value.trim();
+    var b=$("micBtn");b.classList.add("on");b.setAttribute("aria-label","Pause listening");
+    $("heard").classList.remove("hidden");
+    $("heard").textContent=(micTyped?"Heard so far: «"+micTyped+"». ":"Listening… say the phrase in Russian. ")+"Take your time — pauses are fine. Tap the mic to pause, or press Check when you’re done.";
     micStart();syncClear();
   }
+  // Editing the text while listening turns the mic off quietly and keeps the user's edit.
   // Clear discards the current attempt without grading; a fresh recognizer keeps old transcripts out.
-  inp.addEventListener("input",syncClear);
+  inp.addEventListener("input",function(){
+    var h=$("heard");
+    micPausedText="";
+    if(micOn||micStopping){
+      micGen++;clearTimeout(micTimer);
+      micOn=false;micStopping=false;micDone=true;micAfter=null;micSegs=[];micCur=[];
+      micTyped=inp.value.trim();micBase=0;micFatal=false;
+      var r=rec;rec=null;if(r){try{r.abort?r.abort():r.stop()}catch(e){}}
+      var b=$("micBtn");if(b){b.classList.remove("on");b.setAttribute("aria-label","Say it (speech check)")}
+      if(inp.value.trim()){
+        h.classList.remove("hidden");
+        h.textContent="Mic paused while editing. Tap the mic to keep speaking, or press Check.";
+      }else{
+        h.textContent="";h.classList.add("hidden");
+      }
+    }else if(!ss.answer&&!$("rcRes").innerHTML&&!h.classList.contains("hidden")){
+      // Further manual edits: don't leave a stale transcript in the hint.
+      if(inp.value.trim()){
+        if(!micFatal)h.textContent="Mic paused while editing. Tap the mic to keep speaking, or press Check.";
+      }else{
+        h.textContent="";h.classList.add("hidden");
+      }
+    }
+    syncClear();
+  });
   clearBtn.onclick=function(){
     if($("rcRes").innerHTML||ss.answer||micStopping)return;
     var listening=micOn;
     micGen++;clearTimeout(micTimer);
     var r=rec;rec=null;if(r){try{r.abort?r.abort():r.stop()}catch(e){}}
-    micSegs=[];micCur=[];micTyped="";micAfter=null;micBase=0;micRapid=0;micFatal=false;
+    micSegs=[];micCur=[];micTyped="";micAfter=null;micBase=0;micRapid=0;micFatal=false;micPausedText="";
     inp.value="";
     var h=$("heard");
     if(listening){
@@ -308,6 +339,11 @@ function wordsHtml(list,used,cls){return list.map(function(t,k){return '<span cl
 function showResult(p,text,spoken,restored){
   var r=check(text,p),box=$("rcRes"),giveUp=!text.trim();
   $("checkBtn").classList.add("hidden");$("showBtn").classList.add("hidden");$("rcIn").readOnly=true;
+  var heard=$("heard");
+  if(heard&&!heard.classList.contains("hidden")){
+    heard.textContent=/^(Paused:|Mic paused while editing)/.test(heard.textContent)?(spoken?"Heard: «"+text.trim()+"»":""):heard.textContent;
+    if(!heard.textContent)heard.classList.add("hidden");
+  }
   if($("clearBtn"))$("clearBtn").classList.add("hidden");
   if($("micBtn"))$("micBtn").disabled=true;
   var h='<div class="fb '+(r.ok?"ok":"bad")+'" id="rcFb"><strong>'+(r.ok?"Верно! ✓":giveUp?"Here it is:":"Не совсем — almost!")+'</strong>';
