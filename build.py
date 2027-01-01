@@ -14,6 +14,7 @@ numjs=open('src/numbers.js').read()
 assert '/*__NUMDATA__*/null' in numjs
 s=s.replace('/*__NUMBERS__*/',safe(numjs.replace('/*__NUMDATA__*/null',numdata)))
 s=s.replace('/*__APP__*/',safe(open('src/app.js').read()))
+s=s.replace('/*__SRS__*/',safe(open('src/srs.js').read()))
 s=s.replace('/*__FBCONFIG__*/',safe(open('src/firebase-config.js').read()))
 s=s.replace('/*__CLOUD__*/',safe(open('src/cloud.js').read()))
 open('index.html','w').write(s)

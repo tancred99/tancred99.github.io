@@ -28,8 +28,8 @@ var listeners=[],started=false;
 function changed(kind){listeners.forEach(function(f){try{f(kind)}catch(e){}})}
 function saveLocal(){try{store.cat=st.cat;store.mode=st.mode;store.level=st.level;store.tab=st.tab;store.vtheme=st.vtheme;store.vdrill=st.vdrill;store.nview=st.nview;store.ndrill=st.ndrill;store.nrange=st.nrange;store.ntheme=st.ntheme;store.setSize=st.size;store.tts=st.tts;localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
 function save(){saveLocal();changed("drills")}
-function saveLessons(){try{localStorage.setItem(LSL,JSON.stringify(lprog))}catch(e){}changed("lessons")}
-function saveWords(){try{localStorage.setItem(LSW,JSON.stringify({version:1,words:WORDS}))}catch(e){alert("Couldn't save words in this browser (storage full or blocked).")}changed("words")}
+function saveLessons(){try{localStorage.setItem(LSL,JSON.stringify(lprog))}catch(e){}changed("lessons");if(window.RuSRS)window.RuSRS.renderToday()}
+function saveWords(){try{localStorage.setItem(LSW,JSON.stringify({version:1,words:WORDS}))}catch(e){alert("Couldn't save words in this browser (storage full or blocked).")}changed("words");if(window.RuSRS){window.RuSRS.renderToday();window.RuSRS.renderVocabCramBar()}}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(s){return String(s).replace(/\u0301/g,"").toLowerCase().replace(/ё/g,"е").replace(/[.,!?;:«»"]/g,"").replace(/\s+/g," ").trim()}
@@ -121,9 +121,11 @@ function subsFor(){
 
 function renderControls(){
   Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.setAttribute("aria-selected",String(b.dataset.tab===st.tab))});
+  var isSrs=st.tab==="srs";
   var lex=st.tab==="lessons"&&st.lview==="ex";
   var isNum=st.tab==="numbers",nPrac=isNum&&st.nview==="practice";
-  $("drillArea").classList.toggle("hidden",st.tab==="words"||(st.tab==="lessons"&&!lex)||(isNum&&!nPrac));
+  if($("srsArea"))$("srsArea").classList.toggle("hidden",!isSrs);
+  $("drillArea").classList.toggle("hidden",isSrs||st.tab==="words"||(st.tab==="lessons"&&!lex)||(isNum&&!nPrac));
   $("numbersArea").classList.toggle("hidden",!isNum||nPrac);
   $("numNav").classList.toggle("hidden",!isNum);
   $("sizeRow").classList.toggle("hidden",isNum);$("numMore").classList.toggle("hidden",!nPrac);
@@ -134,6 +136,7 @@ function renderControls(){
   $("gramCtl").classList.toggle("hidden",st.tab!=="grammar");
   $("vocCtl").classList.toggle("hidden",st.tab!=="vocab");
   $("sub").classList.toggle("hidden",st.tab==="lessons"||isNum);
+  if(isSrs){if(window.RuSRS)window.RuSRS.render();return}
   if(st.tab==="words"){renderWords();return}
   $("sizes").innerHTML=SIZES.map(function(z){return '<button class="chip" data-size="'+z[0]+'" aria-pressed="'+(st.size===z[0])+'">'+z[1]+'</button>'}).join("");
   if(st.tab==="lessons"){$("modes").innerHTML=MODES.map(function(m){return '<button class="chip" data-mode="'+m[0]+'" aria-pressed="'+(st.mode===m[0])+'">'+m[1]+'</button>'}).join("");if(!lex)renderLessons();return}
@@ -147,6 +150,7 @@ function renderControls(){
     var th=themes();if(st.vtheme!=="all"&&th.indexOf(st.vtheme)<0)st.vtheme="all";
     $("vtheme").innerHTML='<option value="all">All my words · '+WORDS.length+'</option>'+th.map(function(x){return '<option value="'+esc(x)+'"'+(st.vtheme===x?" selected":"")+'>'+esc(x)+' · '+themeWords(x).length+'</option>'}).join("");
     $("vdrills").innerHTML=VDRILLS.map(function(d){return '<button class="chip" data-vdrill="'+d[0]+'" aria-pressed="'+(st.vdrill===d[0])+'">'+d[1]+'</button>'}).join("");
+    if(window.RuSRS)window.RuSRS.renderVocabCramBar();
   }
   var subs=subsFor();if(subs.indexOf(st.sub)<0)st.sub="all";
   var subN={};
@@ -556,7 +560,7 @@ function start(d,v,les){
   var saved=load(LSW);WORDS=(saved&&Array.isArray(saved.words))?saved.words:clone(STARTER);
   addNewStarterThemes();
   if(!lvl().length)st.level="A1-A2";if(!lvl().some(function(e){return st.cat==="all"||e.cat===st.cat}))st.cat="all";
-  started=true;syncTts();renderControls();newSession();
+  started=true;syncTts();renderControls();if(st.tab!=="srs")newSession();if(window.RuSRS)window.RuSRS.renderToday();
 }
 // New built-in themes reach people who already have a saved word list (once per theme, so deleting one sticks).
 var OLD_THEMES=["At the grocery store","At the checkout","At church","At the restaurant","At the border","Travel"];
@@ -585,10 +589,16 @@ window.RuApp={
     if(started){WORDS=(snap.words&&Array.isArray(snap.words.words))?snap.words.words:clone(STARTER);setTimeout(addNewStarterThemes,0)}
     cyc=load(LSC);if(!cyc||typeof cyc!=="object")cyc={};
     applyPrefs();st.editing=null;st.importing=null;
-    if(started){if(st.tab==="lessons"&&st.lview==="ex"&&st.cur)render();else{renderControls();newSession()}}
+    if(started){if(st.tab==="lessons"&&st.lview==="ex"&&st.cur)render();else{renderControls();if(st.tab!=="srs")newSession()}if(window.RuSRS)window.RuSRS.renderToday()}
   },
   clearLocal:function(){cyc={};[LS,LSL,LSW,LSC].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})},
-  onChange:function(f){listeners.push(f)}
+  onChange:function(f){listeners.push(f)},
+  getWords:function(){return WORDS},
+  getCourse:function(){return COURSE},
+  getLessonProgress:function(){return lprog},
+  getCycles:function(){return cyc},
+  openTab:function(t){st.tab=t;st.sub="all";save();renderControls();if(t!=="srs")newSession();window.scrollTo(0,0)},
+  openLesson:function(id){st.tab="lessons";st.lid=id;st.lview="read";save();renderControls();st.queue=[];st.cur=null;st.answered=false;window.scrollTo(0,0)}
 };
 var emb={exercises:[],vocab:[],lessons:null};try{emb=JSON.parse($("embedded").textContent)}catch(e){}
 function getJSON(u,fb){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){return Array.isArray(x)&&x.length?x:fb}).catch(function(){return fb})}

@@ -2,13 +2,16 @@
 const SDK = "https://www.gstatic.com/firebasejs/13.2.0/";
 const LSC = "ruDrills.cloud.v1", GUEST = "ruDrills.guest";
 const ISLMETA = "ruDrills.islands.cloud.v1";
+const SRSMETA = "ruDrills.srs.cloud.v1";
 function clearIslandsLocal() { try { localStorage.removeItem("ruDrills.islands.v1"); localStorage.removeItem(ISLMETA); localStorage.removeItem("ruDrills.islands.syncmeta.v1"); } catch (e) {} }
+function clearSrsLocal() { if (window.RuSRS && window.RuSRS.clearLocal) window.RuSRS.clearLocal(); try { localStorage.removeItem("ruDrills.srs.v1"); localStorage.removeItem("ruDrills.srs.syncmeta.v1"); localStorage.removeItem(SRSMETA); } catch (e) {} }
 const $ = (id) => document.getElementById(id);
 const App = window.RuApp;
 const cfg = window.RU_FIREBASE_CONFIG;
 const ov = $("authOv");
 let fb = null, auth = null, db = null, user = null, pendingName = "";
 let docExists = null, pushTimer = null, gen = 0, ackGen = 0, live = false, offlineNote = false;
+let srsTimer = null, srsLive = false, srsDirty = false;
 
 function lj(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 function sj(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -166,6 +169,7 @@ async function loadCloud() {
   if (!snap.exists()) {
     docExists = false; live = true; setMeta({ uid: user.uid, dirty: true });
     await push();
+    await loadSrsCloud();
     if (localHas) toast("Your progress on this device is now saved to your account.");
     return;
   }
@@ -181,7 +185,57 @@ async function loadCloud() {
   live = true; setMeta({ uid: user.uid, dirty: needPush });
   if (needPush) { gen++; await push(); if (firstHere) toast("Merged this device's progress into your account."); }
   else sync(snap.metadata.fromCache ? "· offline copy" : "· ✓ synced", snap.metadata.fromCache ? "warn" : "ok");
+  await loadSrsCloud();
 }
+
+// ---------- Vocab SRS cloud sync (users/{uid}/vocab/srs) ----------
+function srsRef() { return fb.doc(db, "users", user.uid, "vocab", "srs"); }
+function srsMeta() { return lj(SRSMETA) || {}; }
+function setSrsMeta(m) { sj(SRSMETA, Object.assign(srsMeta(), m)); }
+function scheduleSrs() {
+  if (!user || !srsLive || !window.RuSRS) return;
+  srsDirty = true; setSrsMeta({ uid: user.uid, dirty: true });
+  clearTimeout(srsTimer); srsTimer = setTimeout(pushSrs, 1500);
+}
+async function pushSrs() {
+  if (!user || !srsLive || !window.RuSRS) return;
+  clearTimeout(srsTimer);
+  const uid = user.uid;
+  try {
+    await fb.setDoc(srsRef(), { v: 1, data: JSON.stringify(window.RuSRS.withMeta()), updatedAt: fb.serverTimestamp() });
+    if (!user || user.uid !== uid) return;
+    srsDirty = false; setSrsMeta({ uid, dirty: false, synced: Date.now() });
+  } catch (e) { console.warn("srs save failed", e); }
+}
+function flushSrs() { if (user && srsLive && srsDirty) pushSrs(); }
+async function loadSrsCloud() {
+  if (!window.RuSRS || !user) return;
+  srsLive = false;
+  const sm = srsMeta(), m = meta();
+  if ((sm.uid && sm.uid !== user.uid) || (!sm.uid && m.uid && m.uid !== user.uid)) clearSrsLocal();
+  let snap;
+  try { snap = await fb.getDoc(srsRef()); }
+  catch (e) { console.warn("srs load failed", e); srsLive = true; srsDirty = window.RuSRS.hasProgress() || !!sm.dirty; return; }
+  const localHas = window.RuSRS.hasProgress();
+  const firstHere = sm.uid !== user.uid, dirty = !!sm.dirty;
+  if (!snap.exists()) {
+    srsLive = true;
+    if (localHas) { srsDirty = true; setSrsMeta({ uid: user.uid, dirty: true }); await pushSrs(); }
+    else setSrsMeta({ uid: user.uid, dirty: false });
+    return;
+  }
+  let cloudData = {};
+  try { const raw = snap.data(); cloudData = raw && raw.data ? JSON.parse(raw.data) : {}; } catch (e) { cloudData = {}; }
+  let merged = cloudData, needPush = false;
+  if ((firstHere && localHas) || (!firstHere && dirty)) {
+    merged = window.RuSRS.merge(window.RuSRS.withMeta(), cloudData);
+    needPush = true;
+  }
+  window.RuSRS.apply(merged);
+  srsLive = true; srsDirty = needPush; setSrsMeta({ uid: user.uid, dirty: needPush });
+  if (needPush) await pushSrs();
+}
+
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.remove("hidden"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add("hidden"), 5000); }
 
 // ---------- actions ----------
@@ -215,7 +269,8 @@ async function doForgot() {
 }
 async function doSignOut() {
   if (!user) { sessionStorage.removeItem(GUEST); setMode("in"); showOv("avForm"); return; }
-  clearTimeout(pushTimer);
+  clearTimeout(pushTimer); clearTimeout(srsTimer);
+  if (srsDirty) await pushSrs();
   if (meta().dirty) {
     await push();
     const ok = await Promise.race([fb.waitForPendingWrites(db).then(() => true), new Promise((r) => setTimeout(() => r(false), 3000))]);
@@ -226,6 +281,7 @@ async function doSignOut() {
   try { await fb.terminate(db); await fb.clearIndexedDbPersistence(db); } catch (e) {}
   App.clearLocal(); try { localStorage.removeItem(LSC); } catch (e) {}
   clearIslandsLocal(); // Islands progress is cleared on sign-out too, like the main progress
+  clearSrsLocal();
   location.reload();
 }
 function guest() { sessionStorage.setItem(GUEST, "1"); hideOv(); bar(); }
@@ -240,7 +296,10 @@ function wire() {
   $("fRetry").onclick = () => location.reload();
   $("uOut").onclick = doSignOut;
   App.onChange(() => schedule());
-  window.addEventListener("online", () => { if (user && docExists === null) loadCloud(); else if (user && meta().dirty) push(); });
+  if (window.RuSRS && window.RuSRS.onChange) window.RuSRS.onChange(() => scheduleSrs());
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSrs(); });
+  window.addEventListener("pagehide", flushSrs);
+  window.addEventListener("online", () => { if (user && docExists === null) loadCloud(); else { if (user && meta().dirty) push(); if (user && srsDirty) pushSrs(); } });
 }
 async function boot() {
   wire();
@@ -264,7 +323,7 @@ async function boot() {
     fb.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
     fb.connectFirestoreEmulator(db, "127.0.0.1", 8080);
   }
-  window.RuCloud = { get user() { return user; }, push, merge: { mergeDrills, mergeLessons, mergeWords } };
+  window.RuCloud = { get user() { return user; }, push, pushSrs, flushSrs, merge: { mergeDrills, mergeLessons, mergeWords } };
   fb.onAuthStateChanged(auth, async (u) => {
     user = u;
     if (u) { sessionStorage.removeItem(GUEST); hideOv(); bar(); await loadCloud(); }
