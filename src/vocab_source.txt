@@ -560,3 +560,61 @@
 подкаст|podcast|m|thing||подкаста|подкасту|подкаст|подкастом|подкасте|подкасты|подкастов
 артист|artist, performer, actor|m|person|anim|артиста|артисту|артиста|артистом|артисте|артисты|артистов
 кино|cinema; movies|n|thing|indecl note=Indeclinable:_смотреть_кино,_российское_кино._Фильм_«Брат»_—_российское_кино.|-|-|-|-|-|-|-
+@At the dacha (На даче)
+дача|dacha, country house|f|place|pp=на enprep=at note=На_даче_=_at_the_dacha;_ехать_на_дачу_=_to_go_to_the_dacha_(на,_not_в).|дачи|даче|дачу|дачей|даче|дачи|дач
+огород|vegetable garden|m|place|pp=на enprep=in note=На_огороде_=_in_the_vegetable_garden_(на)._Сад_=_a_garden_with_fruit_trees_and_flowers_(в_саду).|огорода|огороду|огород|огородом|огороде|огороды|огородов
+грядка|garden bed|f|place|pp=на enprep=in gpl=грядок note=На_грядке_=_in_the_garden_bed._Полить_грядки_=_to_water_the_beds.|грядки|грядке|грядку|грядкой|грядке|грядки|грядок
+колодец|well (for water)|m|thing|fleet note=Fleeting_е:_колодца,_колодцы._Вода_из_колодца_=_water_from_the_well.|колодца|колодцу|колодец|колодцем|колодце|колодцы|колодцев
+баня|banya, bathhouse|f|place|pp=в note=В_бане_=_in_the_banya._Затопить_баню_=_to_heat_up_the_banya._After_the_banya_people_say_«С_лёгким_паром!»|бани|бане|баню|баней|бане|бани|бань
+парилка|steam room (in the banya)|f|place|pp=в gpl=парилок|парилки|парилке|парилку|парилкой|парилке|парилки|парилок
+веник|bath broom (banya); broom|m|thing|note=In_the_banya:_a_bundle_of_birch_or_oak_twigs_used_to_beat_the_body._Берёзовый_веник_=_birch_broom.|веника|венику|веник|веником|венике|веники|веников
+пар|steam|m|thing|mass note=В_парилке_много_пара._Поддать_пару_=_to_throw_water_on_the_hot_stones.|пара|пару|пар|паром|паре|-|-
+полок|steam bench (in the banya)|m|thing|fleet note=The_wooden_bench_in_the_steam_room:_лежать_на_полке._Fleeting_о:_полка,_на_полке._Don't_confuse_with_полка_(shelf).|полка|полку|полок|полком|полке|полки|полков
+париться|to steam oneself, take a steam bath (impf.)|verb|impf 1s=парюсь 2s=паришься 3s=парится 1p=паримся 2p=паритесь 3p=парятся f1p=По_субботам_мы_{}_в_бане. note=Reflexive:_парюсь,_паришься._Pf.:_попариться.
+шашлык|shashlik, kebab|m|food|note=Meat_grilled_on_skewers._Жарить_шашлык_=_to_grill_shashlik.|шашлыка|шашлыку|шашлык|шашлыком|шашлыке|шашлыки|шашлыков
+мангал|grill, barbecue (brazier)|m|thing|note=The_metal_box_for_charcoal:_жарить_шашлык_на_мангале.|мангала|мангалу|мангал|мангалом|мангале|мангалы|мангалов
+уголь|charcoal, coal|m|thing|mass fleet es note=Fleeting_о_and_stressed_endings:_угля,_углём._Разжечь_угли_=_to_light_the_charcoal.|угля|углю|уголь|углём|угле|-|-
+шампур|skewer|m|thing|note=Нанизать_мясо_на_шампуры_=_to_put_the_meat_on_the_skewers.|шампура|шампуру|шампур|шампуром|шампуре|шампуры|шампуров
+дрова|firewood|pl|thing|gen=дров dat=дровам acc=дрова ins=дровами prep=дровах gpl=дров note=Plural_only,_like_деньги:_нарубить_дров,_топить_дровами.|дров|дровам|дрова|дровами|дровах|дрова|дров
+костёр|campfire, bonfire|m|thing|fleet note=Fleeting_ё:_костра,_у_костра._Развести_костёр_=_to_light_a_campfire.|костра|костру|костёр|костром|костре|костры|костров
+жарить|to grill, fry (impf.)|verb|impf 1s=жарю 2s=жаришь 3s=жарит 1p=жарим 2p=жарите 3p=жарят f1p=Мы_{}_шашлык_на_мангале. note=жарю,_жаришь._Pf.:_пожарить_/_зажарить.
+мариновать|to marinate (impf.)|verb|impf 1s=мариную 2s=маринуешь 3s=маринует 1p=маринуем 2p=маринуете 3p=маринуют f1s=Я_{}_мясо_для_шашлыка. note=мариновать_→_мариную_(like_танцевать_→_танцую)._Pf.:_замариновать.
+Поехали на дачу!|Let's go to the dacha!|phrase|note=Поехали!_=_Let's_go!_(literally_“we_went”,_past_tense_used_as_an_invitation)._На_дачу:_куда?_→_на_+_accusative.
+Затопим баню?|Shall we heat up the banya?|phrase|note=Затопить_=_to_light_the_stove._Future_tense_as_a_suggestion:_“shall_we…?”
+С лёгким паром!|Enjoy your steam! (said after the banya)|phrase|note=Said_to_someone_coming_out_of_the_banya._с_+_instrumental:_лёгкий_→_лёгким,_пар_→_паром.
+Шашлык готов!|The shashlik is ready!|phrase|note=готов_=_ready_(short_adjective,_masculine_to_agree_with_шашлык).
+Передай, пожалуйста, шампуры.|Pass the skewers, please.|phrase|note=передай_=_pass_(informal_imperative_of_передать);_polite:_передайте.
+
+@At the gas station (На заправке)
+бензин|gasoline, petrol|m|thing|mass note=Девяносто_пятый_(бензин)_=_95-octane_gasoline.|бензина|бензину|бензин|бензином|бензине|-|-
+дизель|diesel (fuel)|m|thing|mass noFleet note=Diesel_fuel;_also_a_diesel_engine_or_car_(then_plural_дизели).|дизеля|дизелю|дизель|дизелем|дизеле|-|-
+колонка|pump (gas station)|f|thing|gpl=колонок note=Колонка_номер_три_=_pump_number_three._Also_a_speaker_or_a_column.|колонки|колонке|колонку|колонкой|колонке|колонки|колонок
+бак|tank (fuel tank)|m|thing|note=Полный_бак_=_a_full_tank._Бензобак_=_gas_tank.|бака|баку|бак|баком|баке|баки|баков
+литр|liter|m|unit||литра|литру|литр|литром|литре|литры|литров
+шина|tire|f|thing|note=Подкачать_шины_=_to_put_air_in_the_tires;_давление_в_шинах_=_tire_pressure.|шины|шине|шину|шиной|шине|шины|шин
+давление|pressure|n|thing|mass note=Давление_в_шинах_=_tire_pressure._Also_blood_pressure.|давления|давлению|давление|давлением|давлении|-|-
+мойка|car wash|f|place|pp=на gpl=моек note=На_мойке_=_at_the_car_wash._Also_автомойка.|мойки|мойке|мойку|мойкой|мойке|мойки|моек
+заправлять / заправить|to fill up, refuel: impf. / pf.|verb|note=Заправлять_машину_=_to_fill_up_the_car._Заправьте,_пожалуйста,_полный_бак._Pf._future:_заправлю,_заправишь,_заправят.
+Полный бак, пожалуйста.|Fill it up, please.|phrase|note=Literally_“a_full_tank,_please”._Also:_Залейте_полный_бак.
+Девяносто пятый, колонка номер три.|95-octane, pump number three.|phrase|note=Девяносто_пятый_(бензин)_=_95-octane_gasoline._After_номер_the_number_stays_in_the_nominative:_номер_три.
+Где можно подкачать шины?|Where can I put air in the tires?|phrase|note=подкачать_=_to_pump_up_(a_little)._Можно_+_infinitive.
+Где ближайшая заправка?|Where is the nearest gas station?|phrase|note=ближайшая_=_nearest_(feminine,_agrees_with_заправка).
+Можно оплатить картой?|Can I pay by card?|phrase|note=картой_=_by_card_(instrumental_of_карта,_“by_means_of”)._Shorter:_Можно_картой?
+
+@At the museum (В музее)
+выставка|exhibition|f|event|gpl=выставок note=На_выставке_=_at_the_exhibition_(на)._Выставка_картин_=_an_exhibition_of_paintings.|выставки|выставке|выставку|выставкой|выставке|выставки|выставок
+экспонат|exhibit, museum piece|m|thing|note=One_item_on_display:_«Руками_экспонаты_не_трогать!»|экспоната|экспонату|экспонат|экспонатом|экспонате|экспонаты|экспонатов
+экскурсовод|tour guide|m|person|anim note=The_person_who_leads_a_guided_tour_(экскурсия)._Animate:_я_вижу_экскурсовода.|экскурсовода|экскурсоводу|экскурсовода|экскурсоводом|экскурсоводе|экскурсоводы|экскурсоводов
+гардероб|coat check, cloakroom|m|place|pp=в note=В_гардеробе_=_in_the_coat_check._Also_a_wardrobe.|гардероба|гардеробу|гардероб|гардеробом|гардеробе|гардеробы|гардеробов
+аудиогид|audio guide|m|thing|note=Взять_аудиогид_на_английском_=_to_get_an_audio_guide_in_English.|аудиогида|аудиогиду|аудиогид|аудиогидом|аудиогиде|аудиогиды|аудиогидов
+скульптура|sculpture|f|thing||скульптуры|скульптуре|скульптуру|скульптурой|скульптуре|скульптуры|скульптур
+художник|artist, painter|m|person|anim note=Animate:_я_люблю_этого_художника._A_female_artist_is_художница.|художника|художнику|художника|художником|художнике|художники|художников
+картинная галерея|art gallery|f|place|pp=в nonum gen=картинной_галереи dat=картинной_галерее acc=картинную_галерею ins=картинной_галереей prep=картинной_галерее npl=картинные_галереи gpl=картинных_галерей note=Both_words_change:_в_картинной_галерее,_картинные_галереи.|картинной галереи|картинной галерее|картинную галерею|картинной галереей|картинной галерее|картинные галереи|картинных галерей
+вход|entrance|m|thing|note=У_входа_=_by_the_entrance;_входной_билет_=_admission_ticket._Opposite:_выход.|входа|входу|вход|входом|входе|входы|входов
+выход|exit|m|thing|note=Где_выход?_=_Where_is_the_exit?_Opposite:_вход._Don't_confuse_with_выходные_(weekend).|выхода|выходу|выход|выходом|выходе|выходы|выходов
+фотографировать|to take photos, photograph (impf.)|verb|impf 1s=фотографирую 2s=фотографируешь 3s=фотографирует 1p=фотографируем 2p=фотографируете 3p=фотографируют f3s=Турист_{}_картины. note=фотографировать_→_фотографирую._Pf.:_сфотографировать.
+Сколько стоит входной билет?|How much is an admission ticket?|phrase|note=Сколько_стоит…?_=_How_much_does_…_cost?_входной_=_entrance_(adjective_from_вход).
+Здесь можно фотографировать?|Is photography allowed here?|phrase|note=Literally_“Can_one_take_photos_here?”_Можно_+_imperfective_infinitive_asks_permission.
+Во сколько закрывается музей?|What time does the museum close?|phrase|note=Во_сколько?_=_at_what_time?_закрывается_=_closes_(reflexive:_“closes_itself”).
+Где гардероб?|Where is the coat check?|phrase
+Можно взять аудиогид на английском?|Can I get an audio guide in English?|phrase|note=на_английском_(языке)_=_in_English._Взять_=_to_take,_get_(perfective).

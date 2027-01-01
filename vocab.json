@@ -5767,5 +5767,543 @@
   "kind": "thing",
   "indecl": true,
   "note": "Indeclinable: смотреть кино, российское кино. Фильм «Брат» — российское кино."
+ },
+ {
+  "ru": "дача",
+  "en": "dacha, country house",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "place",
+  "pp": "на",
+  "enprep": "at",
+  "note": "На даче = at the dacha; ехать на дачу = to go to the dacha (на, not в)."
+ },
+ {
+  "ru": "огород",
+  "en": "vegetable garden",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "place",
+  "pp": "на",
+  "enprep": "in",
+  "note": "На огороде = in the vegetable garden (на). Сад = a garden with fruit trees and flowers (в саду)."
+ },
+ {
+  "ru": "грядка",
+  "en": "garden bed",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "place",
+  "pp": "на",
+  "enprep": "in",
+  "note": "На грядке = in the garden bed. Полить грядки = to water the beds.",
+  "forms": {
+   "gpl": "грядок"
+  }
+ },
+ {
+  "ru": "колодец",
+  "en": "well (for water)",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "fleet": true,
+  "note": "Fleeting е: колодца, колодцы. Вода из колодца = water from the well."
+ },
+ {
+  "ru": "баня",
+  "en": "banya, bathhouse",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "place",
+  "pp": "в",
+  "note": "В бане = in the banya. Затопить баню = to heat up the banya. After the banya people say «С лёгким паром!»"
+ },
+ {
+  "ru": "парилка",
+  "en": "steam room (in the banya)",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "place",
+  "pp": "в",
+  "forms": {
+   "gpl": "парилок"
+  }
+ },
+ {
+  "ru": "веник",
+  "en": "bath broom (banya); broom",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "note": "In the banya: a bundle of birch or oak twigs used to beat the body. Берёзовый веник = birch broom."
+ },
+ {
+  "ru": "пар",
+  "en": "steam",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "mass": true,
+  "note": "В парилке много пара. Поддать пару = to throw water on the hot stones."
+ },
+ {
+  "ru": "полок",
+  "en": "steam bench (in the banya)",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "fleet": true,
+  "note": "The wooden bench in the steam room: лежать на полке. Fleeting о: полка, на полке. Don't confuse with полка (shelf)."
+ },
+ {
+  "ru": "париться",
+  "en": "to steam oneself, take a steam bath (impf.)",
+  "theme": "At the dacha (На даче)",
+  "pos": "verb",
+  "asp": "impf",
+  "note": "Reflexive: парюсь, паришься. Pf.: попариться.",
+  "conj": {
+   "1s": "парюсь",
+   "2s": "паришься",
+   "3s": "парится",
+   "1p": "паримся",
+   "2p": "паритесь",
+   "3p": "парятся"
+  },
+  "frames": {
+   "1p": "По субботам мы {} в бане."
+  }
+ },
+ {
+  "ru": "шашлык",
+  "en": "shashlik, kebab",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "food",
+  "note": "Meat grilled on skewers. Жарить шашлык = to grill shashlik."
+ },
+ {
+  "ru": "мангал",
+  "en": "grill, barbecue (brazier)",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "note": "The metal box for charcoal: жарить шашлык на мангале."
+ },
+ {
+  "ru": "уголь",
+  "en": "charcoal, coal",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "mass": true,
+  "fleet": true,
+  "es": true,
+  "note": "Fleeting о and stressed endings: угля, углём. Разжечь угли = to light the charcoal."
+ },
+ {
+  "ru": "шампур",
+  "en": "skewer",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "note": "Нанизать мясо на шампуры = to put the meat on the skewers."
+ },
+ {
+  "ru": "дрова",
+  "en": "firewood",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "pl",
+  "kind": "thing",
+  "note": "Plural only, like деньги: нарубить дров, топить дровами.",
+  "forms": {
+   "gen": "дров",
+   "dat": "дровам",
+   "acc": "дрова",
+   "ins": "дровами",
+   "prep": "дровах",
+   "gpl": "дров"
+  }
+ },
+ {
+  "ru": "костёр",
+  "en": "campfire, bonfire",
+  "theme": "At the dacha (На даче)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "fleet": true,
+  "note": "Fleeting ё: костра, у костра. Развести костёр = to light a campfire."
+ },
+ {
+  "ru": "жарить",
+  "en": "to grill, fry (impf.)",
+  "theme": "At the dacha (На даче)",
+  "pos": "verb",
+  "asp": "impf",
+  "note": "жарю, жаришь. Pf.: пожарить / зажарить.",
+  "conj": {
+   "1s": "жарю",
+   "2s": "жаришь",
+   "3s": "жарит",
+   "1p": "жарим",
+   "2p": "жарите",
+   "3p": "жарят"
+  },
+  "frames": {
+   "1p": "Мы {} шашлык на мангале."
+  }
+ },
+ {
+  "ru": "мариновать",
+  "en": "to marinate (impf.)",
+  "theme": "At the dacha (На даче)",
+  "pos": "verb",
+  "asp": "impf",
+  "note": "мариновать → мариную (like танцевать → танцую). Pf.: замариновать.",
+  "conj": {
+   "1s": "мариную",
+   "2s": "маринуешь",
+   "3s": "маринует",
+   "1p": "маринуем",
+   "2p": "маринуете",
+   "3p": "маринуют"
+  },
+  "frames": {
+   "1s": "Я {} мясо для шашлыка."
+  }
+ },
+ {
+  "ru": "Поехали на дачу!",
+  "en": "Let's go to the dacha!",
+  "theme": "At the dacha (На даче)",
+  "pos": "phrase",
+  "note": "Поехали! = Let's go! (literally “we went”, past tense used as an invitation). На дачу: куда? → на + accusative."
+ },
+ {
+  "ru": "Затопим баню?",
+  "en": "Shall we heat up the banya?",
+  "theme": "At the dacha (На даче)",
+  "pos": "phrase",
+  "note": "Затопить = to light the stove. Future tense as a suggestion: “shall we…?”"
+ },
+ {
+  "ru": "С лёгким паром!",
+  "en": "Enjoy your steam! (said after the banya)",
+  "theme": "At the dacha (На даче)",
+  "pos": "phrase",
+  "note": "Said to someone coming out of the banya. с + instrumental: лёгкий → лёгким, пар → паром."
+ },
+ {
+  "ru": "Шашлык готов!",
+  "en": "The shashlik is ready!",
+  "theme": "At the dacha (На даче)",
+  "pos": "phrase",
+  "note": "готов = ready (short adjective, masculine to agree with шашлык)."
+ },
+ {
+  "ru": "Передай, пожалуйста, шампуры.",
+  "en": "Pass the skewers, please.",
+  "theme": "At the dacha (На даче)",
+  "pos": "phrase",
+  "note": "передай = pass (informal imperative of передать); polite: передайте."
+ },
+ {
+  "ru": "бензин",
+  "en": "gasoline, petrol",
+  "theme": "At the gas station (На заправке)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "mass": true,
+  "note": "Девяносто пятый (бензин) = 95-octane gasoline."
+ },
+ {
+  "ru": "дизель",
+  "en": "diesel (fuel)",
+  "theme": "At the gas station (На заправке)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "mass": true,
+  "noFleet": true,
+  "note": "Diesel fuel; also a diesel engine or car (then plural дизели)."
+ },
+ {
+  "ru": "колонка",
+  "en": "pump (gas station)",
+  "theme": "At the gas station (На заправке)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "thing",
+  "note": "Колонка номер три = pump number three. Also a speaker or a column.",
+  "forms": {
+   "gpl": "колонок"
+  }
+ },
+ {
+  "ru": "бак",
+  "en": "tank (fuel tank)",
+  "theme": "At the gas station (На заправке)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "note": "Полный бак = a full tank. Бензобак = gas tank."
+ },
+ {
+  "ru": "литр",
+  "en": "liter",
+  "theme": "At the gas station (На заправке)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "unit"
+ },
+ {
+  "ru": "шина",
+  "en": "tire",
+  "theme": "At the gas station (На заправке)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "thing",
+  "note": "Подкачать шины = to put air in the tires; давление в шинах = tire pressure."
+ },
+ {
+  "ru": "давление",
+  "en": "pressure",
+  "theme": "At the gas station (На заправке)",
+  "pos": "noun",
+  "g": "n",
+  "kind": "thing",
+  "mass": true,
+  "note": "Давление в шинах = tire pressure. Also blood pressure."
+ },
+ {
+  "ru": "мойка",
+  "en": "car wash",
+  "theme": "At the gas station (На заправке)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "place",
+  "pp": "на",
+  "note": "На мойке = at the car wash. Also автомойка.",
+  "forms": {
+   "gpl": "моек"
+  }
+ },
+ {
+  "ru": "заправлять / заправить",
+  "en": "to fill up, refuel: impf. / pf.",
+  "theme": "At the gas station (На заправке)",
+  "pos": "verb",
+  "note": "Заправлять машину = to fill up the car. Заправьте, пожалуйста, полный бак. Pf. future: заправлю, заправишь, заправят."
+ },
+ {
+  "ru": "Полный бак, пожалуйста.",
+  "en": "Fill it up, please.",
+  "theme": "At the gas station (На заправке)",
+  "pos": "phrase",
+  "note": "Literally “a full tank, please”. Also: Залейте полный бак."
+ },
+ {
+  "ru": "Девяносто пятый, колонка номер три.",
+  "en": "95-octane, pump number three.",
+  "theme": "At the gas station (На заправке)",
+  "pos": "phrase",
+  "note": "Девяносто пятый (бензин) = 95-octane gasoline. After номер the number stays in the nominative: номер три."
+ },
+ {
+  "ru": "Где можно подкачать шины?",
+  "en": "Where can I put air in the tires?",
+  "theme": "At the gas station (На заправке)",
+  "pos": "phrase",
+  "note": "подкачать = to pump up (a little). Можно + infinitive."
+ },
+ {
+  "ru": "Где ближайшая заправка?",
+  "en": "Where is the nearest gas station?",
+  "theme": "At the gas station (На заправке)",
+  "pos": "phrase",
+  "note": "ближайшая = nearest (feminine, agrees with заправка)."
+ },
+ {
+  "ru": "Можно оплатить картой?",
+  "en": "Can I pay by card?",
+  "theme": "At the gas station (На заправке)",
+  "pos": "phrase",
+  "note": "картой = by card (instrumental of карта, “by means of”). Shorter: Можно картой?"
+ },
+ {
+  "ru": "выставка",
+  "en": "exhibition",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "event",
+  "note": "На выставке = at the exhibition (на). Выставка картин = an exhibition of paintings.",
+  "forms": {
+   "gpl": "выставок"
+  }
+ },
+ {
+  "ru": "экспонат",
+  "en": "exhibit, museum piece",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "note": "One item on display: «Руками экспонаты не трогать!»"
+ },
+ {
+  "ru": "экскурсовод",
+  "en": "tour guide",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "person",
+  "anim": true,
+  "note": "The person who leads a guided tour (экскурсия). Animate: я вижу экскурсовода."
+ },
+ {
+  "ru": "гардероб",
+  "en": "coat check, cloakroom",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "place",
+  "pp": "в",
+  "note": "В гардеробе = in the coat check. Also a wardrobe."
+ },
+ {
+  "ru": "аудиогид",
+  "en": "audio guide",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "note": "Взять аудиогид на английском = to get an audio guide in English."
+ },
+ {
+  "ru": "скульптура",
+  "en": "sculpture",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "thing"
+ },
+ {
+  "ru": "художник",
+  "en": "artist, painter",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "person",
+  "anim": true,
+  "note": "Animate: я люблю этого художника. A female artist is художница."
+ },
+ {
+  "ru": "картинная галерея",
+  "en": "art gallery",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "f",
+  "kind": "place",
+  "pp": "в",
+  "nonum": true,
+  "note": "Both words change: в картинной галерее, картинные галереи.",
+  "forms": {
+   "gen": "картинной галереи",
+   "dat": "картинной галерее",
+   "acc": "картинную галерею",
+   "ins": "картинной галереей",
+   "prep": "картинной галерее",
+   "npl": "картинные галереи",
+   "gpl": "картинных галерей"
+  }
+ },
+ {
+  "ru": "вход",
+  "en": "entrance",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "note": "У входа = by the entrance; входной билет = admission ticket. Opposite: выход."
+ },
+ {
+  "ru": "выход",
+  "en": "exit",
+  "theme": "At the museum (В музее)",
+  "pos": "noun",
+  "g": "m",
+  "kind": "thing",
+  "note": "Где выход? = Where is the exit? Opposite: вход. Don't confuse with выходные (weekend)."
+ },
+ {
+  "ru": "фотографировать",
+  "en": "to take photos, photograph (impf.)",
+  "theme": "At the museum (В музее)",
+  "pos": "verb",
+  "asp": "impf",
+  "note": "фотографировать → фотографирую. Pf.: сфотографировать.",
+  "conj": {
+   "1s": "фотографирую",
+   "2s": "фотографируешь",
+   "3s": "фотографирует",
+   "1p": "фотографируем",
+   "2p": "фотографируете",
+   "3p": "фотографируют"
+  },
+  "frames": {
+   "3s": "Турист {} картины."
+  }
+ },
+ {
+  "ru": "Сколько стоит входной билет?",
+  "en": "How much is an admission ticket?",
+  "theme": "At the museum (В музее)",
+  "pos": "phrase",
+  "note": "Сколько стоит…? = How much does … cost? входной = entrance (adjective from вход)."
+ },
+ {
+  "ru": "Здесь можно фотографировать?",
+  "en": "Is photography allowed here?",
+  "theme": "At the museum (В музее)",
+  "pos": "phrase",
+  "note": "Literally “Can one take photos here?” Можно + imperfective infinitive asks permission."
+ },
+ {
+  "ru": "Во сколько закрывается музей?",
+  "en": "What time does the museum close?",
+  "theme": "At the museum (В музее)",
+  "pos": "phrase",
+  "note": "Во сколько? = at what time? закрывается = closes (reflexive: “closes itself”)."
+ },
+ {
+  "ru": "Где гардероб?",
+  "en": "Where is the coat check?",
+  "theme": "At the museum (В музее)",
+  "pos": "phrase"
+ },
+ {
+  "ru": "Можно взять аудиогид на английском?",
+  "en": "Can I get an audio guide in English?",
+  "theme": "At the museum (В музее)",
+  "pos": "phrase",
+  "note": "на английском (языке) = in English. Взять = to take, get (perfective)."
  }
 ]
