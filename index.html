@@ -1791,6 +1791,8 @@ if(location.protocol.indexOf("http")===0&&window.fetch&&window.Promise){
 // Accounts + cloud-saved progress (Firebase Auth + Firestore). Loaded as an ES module.
 const SDK = "https://www.gstatic.com/firebasejs/13.2.0/";
 const LSC = "ruDrills.cloud.v1", GUEST = "ruDrills.guest";
+const ISLMETA = "ruDrills.islands.cloud.v1";
+function clearIslandsLocal() { try { localStorage.removeItem("ruDrills.islands.v1"); localStorage.removeItem(ISLMETA); localStorage.removeItem("ruDrills.islands.syncmeta.v1"); } catch (e) {} }
 const $ = (id) => document.getElementById(id);
 const App = window.RuApp;
 const cfg = window.RU_FIREBASE_CONFIG;
@@ -1937,6 +1939,9 @@ async function loadCloud() {
   live = false;
   const m = meta();
   if (m.uid && m.uid !== user.uid) { App.clearLocal(); App.apply({ drills: {}, lessons: null, words: null }); }
+  // Islands progress belongs to the same account: drop another account's Islands copy too.
+  const im = lj(ISLMETA);
+  if ((im && im.uid && im.uid !== user.uid) || (!im && m.uid && m.uid !== user.uid)) clearIslandsLocal();
   sync("· loading…", "");
   let snap;
   try { snap = await fb.getDoc(ref()); }
@@ -2010,6 +2015,7 @@ async function doSignOut() {
   try { await fb.signOut(auth); } catch (e) {}
   try { await fb.terminate(db); await fb.clearIndexedDbPersistence(db); } catch (e) {}
   App.clearLocal(); try { localStorage.removeItem(LSC); } catch (e) {}
+  clearIslandsLocal(); // Islands progress is cleared on sign-out too, like the main progress
   location.reload();
 }
 function guest() { sessionStorage.setItem(GUEST, "1"); hideOv(); bar(); }

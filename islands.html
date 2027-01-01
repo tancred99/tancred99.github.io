@@ -215,6 +215,9 @@ body.locked{overflow:hidden}
 .ilist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .irow{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
 .irow span:last-child{color:var(--muted);white-space:nowrap}
+.isync{font-size:13px;color:var(--muted);margin:2px 0 0;min-height:18px}
+.isync.ok{color:var(--ok)}.isync.warn{color:#a6701b}.isync.bad{color:var(--bad)}
+.isync a{color:var(--accent)}
 .linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:15px;padding:8px 0;min-height:40px;cursor:pointer}
 </style>
 </head>
@@ -223,6 +226,7 @@ body.locked{overflow:hidden}
 <div class="wrap">
 <header>
   <a class="back" href="index.html" id="backLink">← Back to drills</a>
+  <div class="isync" id="iSync" role="status">· saved on this device only · <a href="index.html">Sign in on the main page</a></div>
   <h1>Языковые островки · Language Islands</h1>
   <p>Ready-made phrases you can say on the spot. Each day: 10 phrases. Listen and shadow, then say them from memory. Reviews come back on a spaced schedule.</p>
 </header>
@@ -242,7 +246,7 @@ body.locked{overflow:hidden}
   <p><b>Listen &amp; shadow:</b> play the phrase (Normal or Slow) as many times as you like and say it out loud along with the voice. Then tap <i>I repeated it</i>.</p>
   <p><b>Recall:</b> you see only the English. Type the Russian (or tap 🎤 and say it). The mic keeps listening through pauses, so you can take a breath or think; it accepts the phrase as soon as it is right. Tap the mic again to pause without grading. Editing the text box also pauses the mic; tap the mic again to add what you say to the text you kept. Press Check (or Enter) to grade when you’re ready. Capital letters, punctuation, extra spaces and ё/е don't count against you. Wrong or missing words are highlighted. If the mic mishears you, tap <i>Clear</i> to wipe the answer and keep listening; you can also use it to clear typed text. If an answer is marked wrong, tap <i>Try again</i> to say or type it again before picking a grade. Neither action records a grade.</p>
   <p><b>Again / Good / Easy:</b> Again brings the phrase back tomorrow and once more today; Good and Easy push it further out (1, 2, 4, 7, 15, 30, 60 days).</p>
-  <p>Each day's 10 are reviews that are due first, then new phrases. Picking an island jumps straight to that island: its due reviews first, then its new phrases. Progress is saved in this browser.</p>
+  <p>Each day's 10 are reviews that are due first, then new phrases. Picking an island jumps straight to that island: its due reviews first, then its new phrases. Progress syncs across your devices when you’re signed in on the main page; otherwise it is saved on this device only.</p>
   <p>Tap any Russian word to hear it; long-press for slow.</p>
   <button class="btn quiet" id="resetI" type="button">Reset Islands progress</button>
 </details>
@@ -447,9 +451,71 @@ function addDays(s,n){var a=s.split("-").map(Number),d=new Date(Date.UTC(a[0],a[
 function blank(){return {cards:{},streak:{last:"",count:0},island:"all",session:null,history:{}}}
 var S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
-  if(!S||typeof S!=="object")S=blank();var b=blank();for(var k in b)if(!(k in S))S[k]=b[k];
-  if(S.island!=="all"&&!ISL[S.island])S.island="all";}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  S=normState(S);}
+var saveHooks=[],applying=false;
+// Sync timestamps live in a separate localStorage key (MKEY), not inside the Islands state, so the
+// saved state keeps exactly the same shape as before sync existed. updatedAt (ms) is stamped on
+// every user-driven save so sync can tell which copy of the state / today's session is newer.
+// Applying cloud data (apply) does not stamp or notify.
+var MKEY="ruDrills.islands.syncmeta.v1";
+function getMeta(){try{return JSON.parse(localStorage.getItem(MKEY)||"null")||{}}catch(e){return {}}}
+function setMeta(m){try{localStorage.setItem(MKEY,JSON.stringify(m))}catch(e){}}
+function save(){if(!applying){var m=getMeta();m.updatedAt=Date.now();setMeta(m)}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!applying)saveHooks.forEach(function(f){try{f()}catch(e){}})}
+function normState(x){var b=blank();if(!x||typeof x!=="object")x={};var o={};for(var k in x)o[k]=x[k];for(var k2 in b)if(!(k2 in o))o[k2]=b[k2];
+  if(o.island!=="all"&&!ISL[o.island])o.island="all";
+  if(!o.cards||typeof o.cards!=="object")o.cards={};if(!o.history||typeof o.history!=="object")o.history={};
+  if(!o.streak||typeof o.streak!=="object")o.streak={last:"",count:0};return o}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+// State plus the sync timestamps (for cloud sync only).
+function withMeta(x){var m=getMeta(),o=clone(x);if(m.updatedAt)o.updatedAt=m.updatedAt;if(m.resetAt)o.resetAt=m.resetAt;return o}
+// True when this device holds any real Islands progress (used to decide whether to merge).
+function hasProgress(x){x=x||S;return !!(Object.keys(x.cards||{}).length||Object.keys(x.history||{}).length||(x.streak&&x.streak.count)||getMeta().resetAt)}
+
+// ---------- merging local and cloud progress (never lose progress) ----------
+// Cards, per phrase id: keep the card that has been reviewed more times (higher reps);
+// on equal reps keep the one reviewed later (later "last" date); on a further tie keep the
+// one due later; otherwise keep the cloud copy. A phrase present on only one side is kept.
+function pickCard(a,b){
+  if(!a)return b;if(!b)return a;
+  if((a.reps||0)!==(b.reps||0))return (a.reps||0)>(b.reps||0)?a:b;
+  if(String(a.last||"")!==String(b.last||""))return String(a.last||"")>String(b.last||"")?a:b;
+  if(String(a.due||"")!==String(b.due||""))return String(a.due||"")>String(b.due||"")?a:b;
+  return b;
+}
+// Streak: the record with the later "last" practice day is the current one; if both were
+// last practised on the same day, keep the higher count. An older, higher streak is not
+// revived, because by the later date it may already have been broken.
+function pickStreak(a,b){
+  a=a||{last:"",count:0};b=b||{last:"",count:0};
+  if(!a.last)return b;if(!b.last)return a;
+  if(a.last!==b.last)return a.last>b.last?a:b;
+  return (a.count||0)>(b.count||0)?a:b;
+}
+function sessProgress(s){return s?(s.i||0)+(s.stage==="done"?0.5:0)+(s.answer?0.25:0):-1}
+// Today's session and the chosen island come from whichever state was saved last (updatedAt).
+// If neither has a timestamp (old data), keep the session with more progress. A session from
+// another day is ignored when the other side has today's.
+function mergeIslands(local,cloud){
+  if(!local)return normState(clone(cloud));if(!cloud)return normState(clone(local));
+  var l=normState(clone(local)),c=normState(clone(cloud)),lu=l.updatedAt||0,cu=c.updatedAt||0;
+  // A reset ("Reset Islands progress") newer than the other side's last save wipes that side.
+  if((l.resetAt||0)>cu&&(l.resetAt||0)>=(c.resetAt||0))return l;
+  if((c.resetAt||0)>lu&&(c.resetAt||0)>=(l.resetAt||0))return c;
+  var out=clone(cu>lu?c:l),cards={},hist={};
+  Object.keys(c.cards).forEach(function(id){cards[id]=c.cards[id]});
+  Object.keys(l.cards).forEach(function(id){cards[id]=pickCard(l.cards[id],c.cards[id])});
+  Object.keys(c.history).forEach(function(d){hist[d]=c.history[d]});
+  Object.keys(l.history).forEach(function(d){hist[d]=Math.max(l.history[d]||0,hist[d]||0)}); // union of days, higher count
+  out.cards=cards;out.history=hist;out.streak=pickStreak(l.streak,c.streak);
+  var t=today(),ls=l.session,cs=c.session,ld=ls&&ls.date===t,cd=cs&&cs.date===t,newer;
+  if(lu||cu)newer=lu>cu?l:c;else newer=sessProgress(ls)>=sessProgress(cs)?l:c;
+  if(ld&&!cd)newer=l;else if(cd&&!ld)newer=c;
+  out.session=newer.session||null;out.island=newer.island;
+  out.updatedAt=Math.max(lu,cu)||undefined;if(!out.updatedAt)delete out.updatedAt;
+  var rs=Math.max(l.resetAt||0,c.resetAt||0);if(rs)out.resetAt=rs;
+  return out;
+}
 
 // ---------- text checking ----------
 function toks(s){
@@ -817,7 +883,9 @@ function renderDone(){
 
 // ---------- wiring ----------
 load();
+applying=true; // a session built automatically at startup is not a change made by the learner
 if(!S.session||S.session.date!==today())buildSession(false);
+applying=false;
 $("islandSel").addEventListener("change",function(){
   S.island=this.value;var ss=S.session;
   if(micAbort){micAbort();micAbort=null}
@@ -835,10 +903,179 @@ $("islandSel").addEventListener("change",function(){
   }else if(ss&&ss.stage==="done"){/* picker applies to the next round */}
   save();render();
 });
-$("resetI").addEventListener("click",function(){if(confirm("Reset all Language Islands progress on this device?")){S=blank();buildSession(false);render()}});
+$("resetI").addEventListener("click",function(){if(confirm("Reset all Language Islands progress"+(window.IslandsCloud&&IslandsCloud.signedIn()?" (on this device and in your account)?":" on this device?"))){S=blank();var rm=getMeta();rm.resetAt=Date.now();setMeta(rm);buildSession(false);render()}});
 render();
 window.IslandsDebug={state:function(){return S},today:today};
+// Bridge for islands-cloud.js (account sync). Unused while signed out.
+window.IslandsApp={
+  key:KEY,
+  snapshot:function(){return withMeta(S)},
+  hasLocalProgress:function(){return hasProgress(S)},
+  merge:mergeIslands,
+  // Replace the state with synced data, save it locally (without stamping/notifying) and redraw.
+  apply:function(st){
+    if(micAbort){micAbort();micAbort=null}
+    applying=true;
+    try{var c=clone(st)||{},m={};if(c.updatedAt)m.updatedAt=c.updatedAt;if(c.resetAt)m.resetAt=c.resetAt;
+      delete c.updatedAt;delete c.resetAt;setMeta(m);
+      S=normState(c);if(!S.session||S.session.date!==today())buildSession(false);else save();}
+    finally{applying=false}
+    render();
+  },
+  // True while the learner is in the middle of answering, so a late cloud load waits.
+  busy:function(){
+    var inp=$("rcIn"),mic=$("micBtn");
+    return !!((inp&&inp.value.trim())||(mic&&mic.classList.contains("on")));
+  },
+  onChange:function(f){saveHooks.push(f)}
+};
 })();
+
+</script>
+<script>
+// Public Firebase web config (safe to publish). Set to null to run without accounts.
+window.RU_FIREBASE_CONFIG = {
+ "apiKey": "AIzaSyDEkQw9eHi-ffaVjyFwjicGJPDfcbRPR_A",
+ "authDomain": "russian-drills.firebaseapp.com",
+ "projectId": "russian-drills",
+ "storageBucket": "russian-drills.firebasestorage.app",
+ "messagingSenderId": "474542354608",
+ "appId": "1:474542354608:web:8eb00e8ebe8db8ecb7cb75"
+};
+
+</script>
+<script type="module">
+// Language Islands account sync (Firebase Auth + Firestore). Loaded as an ES module on islands.html.
+// Signed out: does nothing except show "saved on this device only" (Islands stays localStorage-only).
+// Signed in (sign-in happens on the main page; Firebase Auth persists on this origin):
+//   loads users/{uid}/islands/progress, merges it with this device's progress, and saves changes
+//   back (debounced). A subcollection doc is used because the current rules only allow the fixed
+//   set of fields on users/{uid} itself (hasOnly), while owner-only subcollection docs are allowed.
+const SDK = "https://www.gstatic.com/firebasejs/13.2.0/";
+const KEY = "ruDrills.islands.v1", META = "ruDrills.islands.cloud.v1", MAINMETA = "ruDrills.cloud.v1";
+const App = window.IslandsApp;
+const cfg = window.RU_FIREBASE_CONFIG;
+const el = document.getElementById("iSync");
+let fb = null, auth = null, db = null, user = null;
+let live = false, dirty = false, timer = null, gen = 0, ackGen = 0, pushing = null, retryTimer = null, retries = 0;
+
+function lj(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function sj(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function meta() { return lj(META) || {}; }
+function setMeta(m) { sj(META, Object.assign(meta(), m)); }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function status(text, kind, link) {
+  if (!el) return;
+  el.innerHTML = text + (link ? ' · <a href="index.html">Sign in on the main page<\/a>' : "");
+  el.className = "isync " + (kind || "");
+}
+function who() { return "👤 " + esc(user.displayName || user.email || "Signed in"); }
+function ref() { return fb.doc(db, "users", user.uid, "islands", "progress"); }
+function markDirty(d) { dirty = d; setMeta({ uid: user ? user.uid : meta().uid, dirty: d }); }
+
+function schedule() {
+  if (!user || !live) { if (user) markDirty(true); return; } // changed before the cloud load finished: merged later
+  gen++; markDirty(true);
+  status(who() + " · saving…", "");
+  clearTimeout(timer); timer = setTimeout(push, 1500);
+}
+async function push() {
+  clearTimeout(timer);
+  if (!user || !live) return;
+  if (pushing) { try { await pushing; } catch (e) {} if (!dirty) return; }
+  const my = gen, uid = user.uid;
+  const data = { v: 1, data: JSON.stringify(App.snapshot()), updatedAt: fb.serverTimestamp() };
+  status(who() + " · saving…", "");
+  const slow = setTimeout(() => { if (ackGen < my) status(who() + " · offline, saved on this device", "warn"); }, 4000);
+  pushing = fb.setDoc(ref(), data);
+  try {
+    await pushing; clearTimeout(slow); pushing = null;
+    if (!user || user.uid !== uid) return;
+    ackGen = Math.max(ackGen, my);
+    if (ackGen >= gen) { markDirty(false); retries = 0; status(who() + " · ✓ synced", "ok"); }
+  } catch (e) {
+    clearTimeout(slow); pushing = null;
+    console.warn("Islands cloud save failed", e);
+    status(who() + " · couldn't save to cloud, saved on this device", "bad");
+    clearTimeout(retryTimer); retryTimer = setTimeout(push, Math.min(60000, 5000 * Math.pow(2, retries++)));
+  }
+}
+function flush() { if (user && live && dirty) push(); }
+
+async function loadCloud() {
+  live = false;
+  const m = meta(), main = lj(MAINMETA) || {};
+  // Another account used this browser last (same check cloud.js does for the main progress):
+  // don't mix its Islands progress into this account.
+  const lastUid = m.uid || main.uid;
+  if (lastUid && lastUid !== user.uid) { try { localStorage.removeItem(KEY); localStorage.removeItem("ruDrills.islands.syncmeta.v1"); } catch (e) {} App.apply({}); }
+  status(who() + " · loading…", "");
+  let snap;
+  try { snap = await fb.getDoc(ref()); }
+  catch (e) {
+    console.warn("Islands cloud load failed", e);
+    live = true; setMeta({ uid: user.uid, dirty: true });
+    status(who() + " · offline, saved on this device", "warn");
+    clearTimeout(retryTimer); retryTimer = setTimeout(() => { if (user && !live) loadCloud(); else if (user && dirty) { live = true; push(); } }, 15000);
+    return;
+  }
+  // If the learner is mid-answer, wait until the card is done before swapping state in.
+  while (App.busy()) await new Promise((r) => setTimeout(r, 1000));
+  const local = App.snapshot();
+  let merged, needPush = true;
+  if (!snap.exists()) {
+    merged = local; // first sync for this account: upload what this device has
+  } else {
+    let cloud = null;
+    try { cloud = JSON.parse(snap.data().data); } catch (e) { cloud = null; }
+    if (!cloud) merged = local;
+    else {
+      merged = App.merge(local, cloud);
+      needPush = JSON.stringify(merged) !== JSON.stringify(cloud) || !!m.dirty && m.uid === user.uid;
+      // also push if local changes happened while loading
+      if (dirty && m.uid === user.uid) needPush = true;
+    }
+  }
+  App.apply(merged);
+  live = true; setMeta({ uid: user.uid });
+  if (needPush || dirty) { gen++; markDirty(true); await push(); }
+  else { markDirty(false); status(who() + (snap.metadata.fromCache ? " · offline copy" : " · ✓ synced"), snap.metadata.fromCache ? "warn" : "ok"); }
+}
+
+async function boot() {
+  if (!App) return;
+  status("· saved on this device only", "", true);
+  if (!cfg) return;
+  try {
+    const [a, b, c] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js"), import(SDK + "firebase-firestore.js")]);
+    fb = Object.assign({}, a, b, c);
+  } catch (e) { console.warn("SDK load failed", e); return; } // stays "saved on this device only"
+  const app = fb.getApps().length ? fb.getApp() : fb.initializeApp(cfg);
+  auth = fb.getAuth(app);
+  try { db = fb.initializeFirestore(app, { localCache: fb.persistentLocalCache({ tabManager: fb.persistentMultipleTabManager() }) }); }
+  catch (e) { db = fb.getFirestore(app); }
+  const emu = new URLSearchParams(location.search).get("emu");
+  if (emu && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    fb.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+    fb.connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  }
+  App.onChange(schedule);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+  window.addEventListener("pagehide", flush);
+  window.addEventListener("online", () => { if (user && dirty) { if (!live) loadCloud(); else push(); } });
+  window.IslandsCloud = { get user() { return user; }, signedIn: () => !!user, push, flush, merge: App.merge };
+  fb.onAuthStateChanged(auth, async (u) => {
+    const was = user; user = u;
+    if (u) { await loadCloud(); }
+    else {
+      live = false; clearTimeout(timer);
+      // Signed out on the main page, which clears the main progress from this device too.
+      if (was) { try { localStorage.removeItem(KEY); localStorage.removeItem(META); localStorage.removeItem("ruDrills.islands.syncmeta.v1"); } catch (e) {} App.apply({}); }
+      status("· saved on this device only", "", true);
+    }
+  });
+}
+boot();
 
 </script>
 </body>

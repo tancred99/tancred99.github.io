@@ -18,9 +18,71 @@ function addDays(s,n){var a=s.split("-").map(Number),d=new Date(Date.UTC(a[0],a[
 function blank(){return {cards:{},streak:{last:"",count:0},island:"all",session:null,history:{}}}
 var S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
-  if(!S||typeof S!=="object")S=blank();var b=blank();for(var k in b)if(!(k in S))S[k]=b[k];
-  if(S.island!=="all"&&!ISL[S.island])S.island="all";}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  S=normState(S);}
+var saveHooks=[],applying=false;
+// Sync timestamps live in a separate localStorage key (MKEY), not inside the Islands state, so the
+// saved state keeps exactly the same shape as before sync existed. updatedAt (ms) is stamped on
+// every user-driven save so sync can tell which copy of the state / today's session is newer.
+// Applying cloud data (apply) does not stamp or notify.
+var MKEY="ruDrills.islands.syncmeta.v1";
+function getMeta(){try{return JSON.parse(localStorage.getItem(MKEY)||"null")||{}}catch(e){return {}}}
+function setMeta(m){try{localStorage.setItem(MKEY,JSON.stringify(m))}catch(e){}}
+function save(){if(!applying){var m=getMeta();m.updatedAt=Date.now();setMeta(m)}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!applying)saveHooks.forEach(function(f){try{f()}catch(e){}})}
+function normState(x){var b=blank();if(!x||typeof x!=="object")x={};var o={};for(var k in x)o[k]=x[k];for(var k2 in b)if(!(k2 in o))o[k2]=b[k2];
+  if(o.island!=="all"&&!ISL[o.island])o.island="all";
+  if(!o.cards||typeof o.cards!=="object")o.cards={};if(!o.history||typeof o.history!=="object")o.history={};
+  if(!o.streak||typeof o.streak!=="object")o.streak={last:"",count:0};return o}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+// State plus the sync timestamps (for cloud sync only).
+function withMeta(x){var m=getMeta(),o=clone(x);if(m.updatedAt)o.updatedAt=m.updatedAt;if(m.resetAt)o.resetAt=m.resetAt;return o}
+// True when this device holds any real Islands progress (used to decide whether to merge).
+function hasProgress(x){x=x||S;return !!(Object.keys(x.cards||{}).length||Object.keys(x.history||{}).length||(x.streak&&x.streak.count)||getMeta().resetAt)}
+
+// ---------- merging local and cloud progress (never lose progress) ----------
+// Cards, per phrase id: keep the card that has been reviewed more times (higher reps);
+// on equal reps keep the one reviewed later (later "last" date); on a further tie keep the
+// one due later; otherwise keep the cloud copy. A phrase present on only one side is kept.
+function pickCard(a,b){
+  if(!a)return b;if(!b)return a;
+  if((a.reps||0)!==(b.reps||0))return (a.reps||0)>(b.reps||0)?a:b;
+  if(String(a.last||"")!==String(b.last||""))return String(a.last||"")>String(b.last||"")?a:b;
+  if(String(a.due||"")!==String(b.due||""))return String(a.due||"")>String(b.due||"")?a:b;
+  return b;
+}
+// Streak: the record with the later "last" practice day is the current one; if both were
+// last practised on the same day, keep the higher count. An older, higher streak is not
+// revived, because by the later date it may already have been broken.
+function pickStreak(a,b){
+  a=a||{last:"",count:0};b=b||{last:"",count:0};
+  if(!a.last)return b;if(!b.last)return a;
+  if(a.last!==b.last)return a.last>b.last?a:b;
+  return (a.count||0)>(b.count||0)?a:b;
+}
+function sessProgress(s){return s?(s.i||0)+(s.stage==="done"?0.5:0)+(s.answer?0.25:0):-1}
+// Today's session and the chosen island come from whichever state was saved last (updatedAt).
+// If neither has a timestamp (old data), keep the session with more progress. A session from
+// another day is ignored when the other side has today's.
+function mergeIslands(local,cloud){
+  if(!local)return normState(clone(cloud));if(!cloud)return normState(clone(local));
+  var l=normState(clone(local)),c=normState(clone(cloud)),lu=l.updatedAt||0,cu=c.updatedAt||0;
+  // A reset ("Reset Islands progress") newer than the other side's last save wipes that side.
+  if((l.resetAt||0)>cu&&(l.resetAt||0)>=(c.resetAt||0))return l;
+  if((c.resetAt||0)>lu&&(c.resetAt||0)>=(l.resetAt||0))return c;
+  var out=clone(cu>lu?c:l),cards={},hist={};
+  Object.keys(c.cards).forEach(function(id){cards[id]=c.cards[id]});
+  Object.keys(l.cards).forEach(function(id){cards[id]=pickCard(l.cards[id],c.cards[id])});
+  Object.keys(c.history).forEach(function(d){hist[d]=c.history[d]});
+  Object.keys(l.history).forEach(function(d){hist[d]=Math.max(l.history[d]||0,hist[d]||0)}); // union of days, higher count
+  out.cards=cards;out.history=hist;out.streak=pickStreak(l.streak,c.streak);
+  var t=today(),ls=l.session,cs=c.session,ld=ls&&ls.date===t,cd=cs&&cs.date===t,newer;
+  if(lu||cu)newer=lu>cu?l:c;else newer=sessProgress(ls)>=sessProgress(cs)?l:c;
+  if(ld&&!cd)newer=l;else if(cd&&!ld)newer=c;
+  out.session=newer.session||null;out.island=newer.island;
+  out.updatedAt=Math.max(lu,cu)||undefined;if(!out.updatedAt)delete out.updatedAt;
+  var rs=Math.max(l.resetAt||0,c.resetAt||0);if(rs)out.resetAt=rs;
+  return out;
+}
 
 // ---------- text checking ----------
 function toks(s){
@@ -388,7 +450,9 @@ function renderDone(){
 
 // ---------- wiring ----------
 load();
+applying=true; // a session built automatically at startup is not a change made by the learner
 if(!S.session||S.session.date!==today())buildSession(false);
+applying=false;
 $("islandSel").addEventListener("change",function(){
   S.island=this.value;var ss=S.session;
   if(micAbort){micAbort();micAbort=null}
@@ -406,7 +470,30 @@ $("islandSel").addEventListener("change",function(){
   }else if(ss&&ss.stage==="done"){/* picker applies to the next round */}
   save();render();
 });
-$("resetI").addEventListener("click",function(){if(confirm("Reset all Language Islands progress on this device?")){S=blank();buildSession(false);render()}});
+$("resetI").addEventListener("click",function(){if(confirm("Reset all Language Islands progress"+(window.IslandsCloud&&IslandsCloud.signedIn()?" (on this device and in your account)?":" on this device?"))){S=blank();var rm=getMeta();rm.resetAt=Date.now();setMeta(rm);buildSession(false);render()}});
 render();
 window.IslandsDebug={state:function(){return S},today:today};
+// Bridge for islands-cloud.js (account sync). Unused while signed out.
+window.IslandsApp={
+  key:KEY,
+  snapshot:function(){return withMeta(S)},
+  hasLocalProgress:function(){return hasProgress(S)},
+  merge:mergeIslands,
+  // Replace the state with synced data, save it locally (without stamping/notifying) and redraw.
+  apply:function(st){
+    if(micAbort){micAbort();micAbort=null}
+    applying=true;
+    try{var c=clone(st)||{},m={};if(c.updatedAt)m.updatedAt=c.updatedAt;if(c.resetAt)m.resetAt=c.resetAt;
+      delete c.updatedAt;delete c.resetAt;setMeta(m);
+      S=normState(c);if(!S.session||S.session.date!==today())buildSession(false);else save();}
+    finally{applying=false}
+    render();
+  },
+  // True while the learner is in the middle of answering, so a late cloud load waits.
+  busy:function(){
+    var inp=$("rcIn"),mic=$("micBtn");
+    return !!((inp&&inp.value.trim())||(mic&&mic.classList.contains("on")));
+  },
+  onChange:function(f){saveHooks.push(f)}
+};
 })();

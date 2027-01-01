@@ -46,6 +46,9 @@
 .ilist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .irow{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
 .irow span:last-child{color:var(--muted);white-space:nowrap}
+.isync{font-size:13px;color:var(--muted);margin:2px 0 0;min-height:18px}
+.isync.ok{color:var(--ok)}.isync.warn{color:#a6701b}.isync.bad{color:var(--bad)}
+.isync a{color:var(--accent)}
 .linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:15px;padding:8px 0;min-height:40px;cursor:pointer}
 </style>
 </head>
@@ -54,6 +57,7 @@
 <div class="wrap">
 <header>
   <a class="back" href="index.html" id="backLink">← Back to drills</a>
+  <div class="isync" id="iSync" role="status">· saved on this device only · <a href="index.html">Sign in on the main page</a></div>
   <h1>Языковые островки · Language Islands</h1>
   <p>Ready-made phrases you can say on the spot. Each day: 10 phrases. Listen and shadow, then say them from memory. Reviews come back on a spaced schedule.</p>
 </header>
@@ -73,7 +77,7 @@
   <p><b>Listen &amp; shadow:</b> play the phrase (Normal or Slow) as many times as you like and say it out loud along with the voice. Then tap <i>I repeated it</i>.</p>
   <p><b>Recall:</b> you see only the English. Type the Russian (or tap 🎤 and say it). The mic keeps listening through pauses, so you can take a breath or think; it accepts the phrase as soon as it is right. Tap the mic again to pause without grading. Editing the text box also pauses the mic; tap the mic again to add what you say to the text you kept. Press Check (or Enter) to grade when you’re ready. Capital letters, punctuation, extra spaces and ё/е don't count against you. Wrong or missing words are highlighted. If the mic mishears you, tap <i>Clear</i> to wipe the answer and keep listening; you can also use it to clear typed text. If an answer is marked wrong, tap <i>Try again</i> to say or type it again before picking a grade. Neither action records a grade.</p>
   <p><b>Again / Good / Easy:</b> Again brings the phrase back tomorrow and once more today; Good and Easy push it further out (1, 2, 4, 7, 15, 30, 60 days).</p>
-  <p>Each day's 10 are reviews that are due first, then new phrases. Picking an island jumps straight to that island: its due reviews first, then its new phrases. Progress is saved in this browser.</p>
+  <p>Each day's 10 are reviews that are due first, then new phrases. Picking an island jumps straight to that island: its due reviews first, then its new phrases. Progress syncs across your devices when you’re signed in on the main page; otherwise it is saved on this device only.</p>
   <p>Tap any Russian word to hear it; long-press for slow.</p>
   <button class="btn quiet" id="resetI" type="button">Reset Islands progress</button>
 </details>
@@ -85,6 +89,12 @@
 </script>
 <script>
 /*__IAPP__*/
+</script>
+<script>
+/*__FBCONFIG__*/
+</script>
+<script type="module">
+/*__ISLANDS_CLOUD__*/
 </script>
 </body>
 </html>

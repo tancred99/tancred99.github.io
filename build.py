@@ -31,6 +31,8 @@ h=h.replace('/*__ISLANDS__*/',safe(json.dumps(islands_data.as_json(),ensure_asci
 h=h.replace('/*__STRESS__*/',safe(open('src/stress.json').read()))
 h=h.replace('/*__SPEECH__*/',safe(open('src/speech.js').read()))
 h=h.replace('/*__IAPP__*/',safe(open('src/islands.js').read()))
+h=h.replace('/*__FBCONFIG__*/',safe(open('src/firebase-config.js').read()))
+h=h.replace('/*__ISLANDS_CLOUD__*/',safe(open('src/islands-cloud.js').read()))
 assert '/*__' not in h
 open('islands.html','w').write(h)
 print('islands',len(islands_data.ISLANDS),'islands',len(islands_data.flat()),'phrases',len(h)//1024,'KB')
