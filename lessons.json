@@ -83,6 +83,11 @@
    "topic": "я никого не видел; никуда; ни с кем"
   },
   {
+   "id": "LP",
+   "title": "Verbs of motion with prefixes",
+   "topic": "пойти/поехать; при-, у-, в-, вы-, за-, до-, пере-, под-, от-, про-, об-"
+  },
+  {
    "n": 10,
    "id": "L10",
    "title": "Adjective agreement",
@@ -9233,6 +9238,764 @@
      ],
      "ex": "купить что? — “nothing” as an object is ничего. (Steps 2 and 6)",
      "translation": "“What did you buy at the market?” “Nothing; everything was expensive.”",
+     "glosses": []
+    }
+   ]
+  },
+  "LP": {
+   "id": "LP",
+   "title": "Verbs of motion with prefixes",
+   "goal": "By the end you'll use пойти / поехать for setting off and future trips, pick all 11 motion prefixes with their prepositions and cases, spell hard-sign forms (въехать, подъехать, отъехать, объехать), distinguish one-time приехать from habitual приезжать, and match в↔из, на↔с, к↔от.",
+   "minutes": "20–25 min to read, then 40 exercises",
+   "sections": [
+    {
+     "h": "Step 1 · Setting off and the future: пойти / поехать",
+     "open": true,
+     "html": "<p>Before the 11 directional prefixes, start with <span lang=\"ru\" class=\"r\">по-</span>: <span lang=\"ru\" class=\"r\">пойти́</span> (on foot) and <span lang=\"ru\" class=\"r\">пое́хать</span> (by vehicle). Adding <span lang=\"ru\" class=\"r\">по-</span> to <span lang=\"ru\" class=\"r\">идти / ехать</span> turns the verb <b>perfective</b> and means <b>to set off, start going</b>, or <b>to go (a one-time future trip)</b>.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Verb</th><th>Role</th><th>Example</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">пойти / поехать</span> (pf.)</td><td><b>set off</b> (past), <b>will go</b> (one-time future), or infinitive after <span lang=\"ru\" class=\"r\">хочу / могу</span></td><td><span lang=\"ru\" class=\"r\">Я поеду в горы.</span> · <span lang=\"ru\" class=\"r\">Она пошла в магазин.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">идти / ехать</span> (impf.)</td><td><b>on the way right now</b> (one-way trip in progress)</td><td><span lang=\"ru\" class=\"r\">Я еду в Брест с другом.</span> · <span lang=\"ru\" class=\"r\">Я еду в кофейню.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">ходить / ездить</span> (impf.)</td><td><b>habit / repeated trips</b>, or a <b>completed round trip</b> in the past (went and came back)</td><td><span lang=\"ru\" class=\"r\">Куда вы ездили вчера? — Я ездил в магазин.</span> · <span lang=\"ru\" class=\"r\">Обычно я езжу на машине.</span></td></tr></tbody></table></div><p><b>Compare the two past tenses:</b></p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">— Марина дома? — Нет, она пошла в магазин.</span><span class=\"g\">She set off for the store and is still there / on the way (пошла).</span></li><li><span lang=\"ru\" class=\"r\">— Его нет дома, он поехал в спортзал.</span><span class=\"g\">He headed off to the gym and isn’t back yet (поехал).</span></li><li><span lang=\"ru\" class=\"r\">— Куда вы ездили вчера? — Я ездил в магазин.</span><span class=\"g\">Round trip yesterday: went there and came back (ездил).</span></li><li><span lang=\"ru\" class=\"r\">Обычно я езжу на машине, но сегодня я поеду на автобусе.</span><span class=\"g\">Habit = езжу; today’s one-time trip = поеду.</span></li></ul><p><b>Weather starting</b> also uses <span lang=\"ru\" class=\"r\">пойти</span> (masculine <span lang=\"ru\" class=\"r\">пошёл</span> for <span lang=\"ru\" class=\"r\">дождь</span> and <span lang=\"ru\" class=\"r\">снег</span>, both masculine nouns):</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Час назад в Минске пошёл дождь.</span><span class=\"g\">An hour ago it started raining in Minsk.</span></li><li><span lang=\"ru\" class=\"r\">Я думаю, через пять минут пойдёт дождь.</span><span class=\"g\">I think it will start raining in 5 minutes.</span></li><li><span lang=\"ru\" class=\"r\">Пять минут назад пошёл снег.</span><span class=\"g\">It started snowing 5 minutes ago.</span></li><li><span lang=\"ru\" class=\"r\">Вчера мы хотели пойти в парк, но пошёл дождь, и мы смотрели телевизор весь вечер.</span><span class=\"g\">Yesterday we wanted to go to the park, but it started raining…</span></li></ul><p><b>With <span lang=\"ru\" class=\"r\">хотеть / мочь</span> and future plans:</b></p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Ты не хочешь сегодня пойти в Ростикс?</span><span class=\"g\">Don’t you want to go to Rostics today?</span></li><li><span lang=\"ru\" class=\"r\">Хочешь пойти с нами? — Извини, я не пойду с вами.</span><span class=\"g\">Want to come with us? — Sorry, I won’t go with you.</span></li><li><span lang=\"ru\" class=\"r\">Я пойду на премьеру фильма с девушкой.</span><span class=\"g\">I’ll go to the movie premiere with my girlfriend.</span></li><li><span lang=\"ru\" class=\"r\">Утром мы поехали в парк, а потом поехали в кино.</span><span class=\"g\">In the morning we went to the park, and then to the movies (a chain of actions uses по-).</span></li></ul><p><b>Natural Russian notes from your lesson:</b> Russians usually say <span lang=\"ru\" class=\"r\">Я еду с другом</span> or <span lang=\"ru\" class=\"r\">со своим другом</span> rather than <span lang=\"ru\" class=\"r\">с моим другом</span> — when the friend is your own, <span lang=\"ru\" class=\"r\">свой</span> is preferred and often dropped. And <span lang=\"ru\" class=\"r\">Я могу поехать с вами?</span> uses <span lang=\"ru\" class=\"r\">вами</span> when speaking to two people (you and your friend); for one friend you call <span lang=\"ru\" class=\"r\">ты</span>, say <span lang=\"ru\" class=\"r\">с тобой</span>.</p>"
+    },
+    {
+     "h": "Step 2 · The 11 motion prefixes (and German separable prefixes)",
+     "open": false,
+     "html": "<p>If you learned German, you already know how this system works. German attaches a directional prefix to <i>gehen</i> or <i>fahren</i> (<i>ankommen, weggehen, hineingehen, hinausgehen, vorbeigehen, umfahren</i>). Russian attaches one of <b>11 directional prefixes</b> to <span lang=\"ru\" class=\"r\">-йти</span> (on foot) or <span lang=\"ru\" class=\"r\">-ехать</span> (by vehicle). Unlike German, the Russian prefix never separates — and it makes the verb <b>perfective</b>.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Prefix</th><th>Meaning (German hook)</th><th>On foot / By vehicle</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">при-</span></td><td>arrive, come (<i>ankommen</i>)</td><td><span lang=\"ru\" class=\"r\">прийти / приехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">у-</span></td><td>leave, go away (<i>weggehen</i>)</td><td><span lang=\"ru\" class=\"r\">уйти / уехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">в- / во-</span></td><td>enter, go in (<i>hineingehen</i>)</td><td><span lang=\"ru\" class=\"r\">войти / въехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">вы-</span></td><td>exit, step out (<i>hinausgehen</i>)</td><td><span lang=\"ru\" class=\"r\">выйти / выехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">за-</span></td><td>stop by on the way (<i>vorbeischauen</i>)</td><td><span lang=\"ru\" class=\"r\">зайти / заехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">до-</span></td><td>reach, get as far as (<i>erreichen</i>)</td><td><span lang=\"ru\" class=\"r\">дойти / доехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">пере-</span></td><td>cross; move home (<i>überqueren / umziehen</i>)</td><td><span lang=\"ru\" class=\"r\">перейти / переехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">под- / подо-</span></td><td>approach, come up to (<i>herangehen</i>)</td><td><span lang=\"ru\" class=\"r\">подойти / подъехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">от- / ото-</span></td><td>move away from (<i>weggehen von</i>)</td><td><span lang=\"ru\" class=\"r\">отойти / отъехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">про-</span></td><td>go past / through / along (<i>vorbeigehen</i>)</td><td><span lang=\"ru\" class=\"r\">пройти / проехать</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">об- / обо-</span></td><td>go around, bypass (<i>umgehen / umfahren</i>)</td><td><span lang=\"ru\" class=\"r\">обойти / объехать</span></td></tr></tbody></table></div><p>Notice the four natural <b>opposite pairs</b>: <span lang=\"ru\" class=\"r\">при- ↔ у-</span> (arrive ↔ leave), <span lang=\"ru\" class=\"r\">в- ↔ вы-</span> (in ↔ out), <span lang=\"ru\" class=\"r\">под- ↔ от-</span> (approach ↔ step away), and <span lang=\"ru\" class=\"r\">пере- / про- / об-</span> (across / through or past / around).</p>"
+    },
+    {
+     "h": "Step 3 · Prefix + preposition + case",
+     "open": false,
+     "html": "<p>Each prefix expects a specific <b>preposition</b> and <b>grammatical case</b>. Learn the prefix and its preposition together as one unit — just as in German you learn <i>in + Akkusativ</i> vs. <i>aus + Dativ</i>.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Prefix</th><th>Preposition + Case</th><th>Examples from your notes</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">при-</span></td><td><span lang=\"ru\" class=\"r\">в, на</span> + <b>accusative</b> (places)<br><span lang=\"ru\" class=\"r\">к</span> + <b>dative</b> (people)</td><td><span lang=\"ru\" class=\"r\">прийти в банк, приехать на работу, прийти к нам</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">у-</span></td><td><span lang=\"ru\" class=\"r\">из, с</span> + <b>genitive</b> (places)<br><span lang=\"ru\" class=\"r\">от</span> + <b>genitive</b> (people)</td><td><span lang=\"ru\" class=\"r\">уйти из банка, уехать с работы</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">в-</span></td><td><span lang=\"ru\" class=\"r\">в, на</span> + <b>accusative</b></td><td><span lang=\"ru\" class=\"r\">войти в комнату, въехать на площадь</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">вы-</span></td><td><span lang=\"ru\" class=\"r\">из, с</span> + <b>genitive</b></td><td><span lang=\"ru\" class=\"r\">выйти из дома, выехать с площади</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">за-</span></td><td><span lang=\"ru\" class=\"r\">в, на</span> + <b>accusative</b> (places)<br><span lang=\"ru\" class=\"r\">к</span> + <b>dative</b> (people)</td><td><span lang=\"ru\" class=\"r\">зайти на работу, заехать в банк, зайти к другу</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">до-</span></td><td><span lang=\"ru\" class=\"r\">до</span> + <b>genitive</b></td><td><span lang=\"ru\" class=\"r\">дойти до парка, доехать до улицы, Как дойти до резиденции Лукашенко?</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">пере-</span></td><td><b>direct object (accusative)</b> — or <span lang=\"ru\" class=\"r\">через</span> + acc.<br>change residence: <span lang=\"ru\" class=\"r\">в, на</span> + <b>accusative</b></td><td><span lang=\"ru\" class=\"r\">перейти улицу, переехать в Москву</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">под-</span></td><td><span lang=\"ru\" class=\"r\">к</span> + <b>dative</b></td><td><span lang=\"ru\" class=\"r\">подойти к банку, подъехать к отелю, Подойди, пожалуйста.</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">от-</span></td><td><span lang=\"ru\" class=\"r\">от</span> + <b>genitive</b></td><td><span lang=\"ru\" class=\"r\">отойти от банка, отъехать от отеля</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">про-</span></td><td><span lang=\"ru\" class=\"r\">мимо</span> + <b>genitive</b> (past)<br><span lang=\"ru\" class=\"r\">по</span> + <b>dative</b> (along)<br><span lang=\"ru\" class=\"r\">через</span> + <b>accusative</b> (through)</td><td><span lang=\"ru\" class=\"r\">пройти мимо дома, проехать мимо банка; пройти по улице, проехать по мосту; пройти через парк, проехать через город</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">об-</span></td><td><b>direct object (accusative)</b></td><td><span lang=\"ru\" class=\"r\">обойти парк, объехать Москву</span></td></tr></tbody></table></div><p><b>Three quick rules to remember:</b></p><ul class='exl'><li><b>Echo prefixes:</b> <span lang=\"ru\" class=\"r\">до-</span> always takes <span lang=\"ru\" class=\"r\">до</span> + genitive; <span lang=\"ru\" class=\"r\">от-</span> takes <span lang=\"ru\" class=\"r\">от</span> + genitive; <span lang=\"ru\" class=\"r\">в-</span> takes <span lang=\"ru\" class=\"r\">в / на</span> + accusative.</li><li><b>Direct object (no preposition):</b> <span lang=\"ru\" class=\"r\">перейти улицу</span> (cross the street) and <span lang=\"ru\" class=\"r\">обойти парк / объехать Москву</span> (go around the park / bypass Moscow) take a plain accusative direct object.</li><li><b><span lang=\"ru\" class=\"r\">про-</span> has three jobs:</b> <span lang=\"ru\" class=\"r\">мимо</span> + genitive (go past), <span lang=\"ru\" class=\"r\">по</span> + dative (go along), and <span lang=\"ru\" class=\"r\">через</span> + accusative (go through).</li></ul>"
+    },
+    {
+     "h": "Step 4 · Spelling and stress traps (ъ, -о-, -йти, вы́-)",
+     "open": false,
+     "html": "<p>Four small spelling and stress rules prevent almost every mistake with prefixed motion verbs:</p><p><b>1. The hard sign <span lang=\"ru\" class=\"r\">ъ</span> before <span lang=\"ru\" class=\"r\">-ехать</span>.</b> Whenever a prefix ends in a <b>consonant</b> (<span lang=\"ru\" class=\"r\">в-, под-, от-, об-</span>), Russian puts a hard sign <span lang=\"ru\" class=\"r\">ъ</span> before the <span lang=\"ru\" class=\"r\">е</span> of <span lang=\"ru\" class=\"r\">-ехать</span> so the consonant stays hard and <span lang=\"ru\" class=\"r\">е</span> keeps its <i>ye</i> sound:</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Prefix</th><th>With -ехать (takes ъ)</th><th>With -йти (inserts -о-, NO ъ)</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">в-</span></td><td><span lang=\"ru\" class=\"r\">въе́хать</span> (drive in)</td><td><span lang=\"ru\" class=\"r\">войти́</span> (walk in)</td></tr><tr><td><span lang=\"ru\" class=\"r\">под-</span></td><td><span lang=\"ru\" class=\"r\">подъе́хать</span> (drive up to)</td><td><span lang=\"ru\" class=\"r\">подойти́</span> (walk up to)</td></tr><tr><td><span lang=\"ru\" class=\"r\">от-</span></td><td><span lang=\"ru\" class=\"r\">отъе́хать</span> (drive away from)</td><td><span lang=\"ru\" class=\"r\">отойти́</span> (step away from)</td></tr><tr><td><span lang=\"ru\" class=\"r\">об-</span></td><td><span lang=\"ru\" class=\"r\">объе́хать</span> (drive around)</td><td><span lang=\"ru\" class=\"r\">обойти́</span> (walk around)</td></tr></tbody></table></div><p><b>2. No hard sign with <span lang=\"ru\" class=\"r\">-йти</span> — instead, insert <span lang=\"ru\" class=\"r\">-о-</span>.</b> Those exact same four consonant prefixes add a buffer vowel <span lang=\"ru\" class=\"r\">-о-</span> before <span lang=\"ru\" class=\"r\">-йти</span>: <span lang=\"ru\" class=\"r\">войти, подойти, отойти, обойти</span> (and in the past: <span lang=\"ru\" class=\"r\">вошёл, подошёл, отошёл, обошёл</span>).</p><p><b>3. <span lang=\"ru\" class=\"r\">-йти</span> spelling:</b> <span lang=\"ru\" class=\"r\">идти</span> loses its <span lang=\"ru\" class=\"r\">д</span> after every prefix: <span lang=\"ru\" class=\"r\">прийти</span> (never <s>притти</s>), <span lang=\"ru\" class=\"r\">уйти, зайти, дойти, перейти, выйти</span>. In the future tense, <span lang=\"ru\" class=\"r\">прийти</span> drops the <span lang=\"ru\" class=\"r\">й</span> too: <span lang=\"ru\" class=\"r\">приду, придёшь, придёт, придём, придёте, придут</span>.</p><p><b>4. Stress on <span lang=\"ru\" class=\"r\">вы́-</span>:</b> In every perfective verb with <span lang=\"ru\" class=\"r\">вы-</span>, the stress is <b>permanently locked on <span lang=\"ru\" class=\"r\">вы́-</span></b> — infinitive, future, past, and imperative. (In the imperfective partner <span lang=\"ru\" class=\"r\">выходи́ть / выезжа́ть</span>, the stress moves off <span lang=\"ru\" class=\"r\">вы-</span>.)</p><div class=\"rv nostress\"><div class=\"rvbar\"><span class=\"rvh\">Say each word out loud first. Then check the stress:</span><button type=\"button\" class=\"sbtn\" data-rv=\"1\" aria-pressed=\"false\">Show stress ´</button></div><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Infinitive</th><th>Future (я / ты / они)</th><th>Past (он / она / они)</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">вы́йти</span></td><td><span lang=\"ru\" class=\"r\">вы́йду, вы́йдешь, вы́йдут</span></td><td><span lang=\"ru\" class=\"r\">вы́шел, вы́шла, вы́шли</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">вы́ехать</span></td><td><span lang=\"ru\" class=\"r\">вы́еду, вы́едешь, вы́едут</span></td><td><span lang=\"ru\" class=\"r\">вы́ехал, вы́ехала, вы́ехали</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">прийти́</span></td><td><span lang=\"ru\" class=\"r\">приду́, придёшь, приду́т</span></td><td><span lang=\"ru\" class=\"r\">пришёл, пришла́, пришли́</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">въе́хать</span></td><td><span lang=\"ru\" class=\"r\">въе́ду, въе́дешь, въе́дут</span></td><td><span lang=\"ru\" class=\"r\">въе́хал, въе́хала, въе́хали</span></td></tr></tbody></table></div></div>"
+    },
+    {
+     "h": "Step 5 · One-time result vs. habitual: прийти / приходить, приехать / приезжать",
+     "open": false,
+     "html": "<p>We will cover Russian verbal aspect in full in Lesson 11, but you already need one practical distinction right now: every directional prefix creates a <b>pair</b> of verbs.</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Perfective (one-time trip / result / future)</th><th>Imperfective (habitual / repeated / right now)</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">прийти́</span> — arrive once (on foot)</td><td><span lang=\"ru\" class=\"r\">приходи́ть</span> — arrive regularly (on foot)</td></tr><tr><td><span lang=\"ru\" class=\"r\">прие́хать</span> — arrive once (by vehicle)</td><td><span lang=\"ru\" class=\"r\">приезжа́ть</span> — arrive regularly (by vehicle)</td></tr><tr><td><span lang=\"ru\" class=\"r\">зайти́</span> — drop in once</td><td><span lang=\"ru\" class=\"r\">заходи́ть</span> — drop in regularly</td></tr><tr><td><span lang=\"ru\" class=\"r\">уйти́ / уе́хать</span> — leave once</td><td><span lang=\"ru\" class=\"r\">уходи́ть / уезжа́ть</span> — leave regularly</td></tr></tbody></table></div><p>Signal words like <span lang=\"ru\" class=\"r\">часто</span> (often), <span lang=\"ru\" class=\"r\">обычно</span> (usually), and <span lang=\"ru\" class=\"r\">всегда</span> (always) call for the <b>imperfective</b>. A single finished arrival (<span lang=\"ru\" class=\"r\">вчера, только что, три минуты назад</span>) or a single future arrival (<span lang=\"ru\" class=\"r\">сегодня вечером, во вторник, через пять минут</span>) calls for the <b>perfective</b>:</p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Я приехал в Минск вчера.</span><span class=\"g\">One completed arrival → perfective приехал.</span></li><li><span lang=\"ru\" class=\"r\">Я сегодня не приеду. · Я приеду на вокзал во вторник.</span><span class=\"g\">One future trip → perfective приеду.</span></li><li><span lang=\"ru\" class=\"r\">Я только что пришёл / приехал.</span><span class=\"g\">Just arrived (completed result) → perfective.</span></li><li><span lang=\"ru\" class=\"r\">Я часто приезжаю в этот город.</span><span class=\"g\">Repeated habit (часто) → imperfective приезжаю.</span></li><li><span lang=\"ru\" class=\"r\">Он обычно приезжает сюда вечером.</span><span class=\"g\">Habit (обычно) → imperfective приезжает.</span></li><li><span lang=\"ru\" class=\"r\">Я всегда захожу в Старбакс по дороге в офис.</span><span class=\"g\">Habit (всегда) → imperfective захожу.</span></li><li><span lang=\"ru\" class=\"r\">Вы придёте сегодня к нам? — Прости, я не смогу прийти вечером.</span><span class=\"g\">One future visit → придёте / прийти.</span></li><li><span lang=\"ru\" class=\"r\">Я пришёл три минуты назад. · Через пять минут придёт мой друг. · Никто не пришёл к нам домой.</span><span class=\"g\">Single events → пришёл / придёт.</span></li></ul><p><b>Key conjugations to know cold:</b></p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Person</th><th><span lang=\"ru\" class=\"r\">прийти́</span> (pf. future)</th><th><span lang=\"ru\" class=\"r\">прие́хать</span> (pf. future)</th><th><span lang=\"ru\" class=\"r\">приезжа́ть</span> (impf. present)</th><th><span lang=\"ru\" class=\"r\">заходи́ть</span> (impf. present)</th></tr></thead><tbody><tr><td>я</td><td><span lang=\"ru\" class=\"r\">приду́</span></td><td><span lang=\"ru\" class=\"r\">прие́ду</span></td><td><span lang=\"ru\" class=\"r\">приезжа́ю</span></td><td><span lang=\"ru\" class=\"r\">захожу́</span></td></tr><tr><td>ты</td><td><span lang=\"ru\" class=\"r\">придёшь</span></td><td><span lang=\"ru\" class=\"r\">прие́дешь</span></td><td><span lang=\"ru\" class=\"r\">приезжа́ешь</span></td><td><span lang=\"ru\" class=\"r\">захо́дишь</span></td></tr><tr><td>он / она</td><td><span lang=\"ru\" class=\"r\">придёт</span></td><td><span lang=\"ru\" class=\"r\">прие́дет</span></td><td><span lang=\"ru\" class=\"r\">приезжа́ет</span></td><td><span lang=\"ru\" class=\"r\">захо́дит</span></td></tr><tr><td>мы</td><td><span lang=\"ru\" class=\"r\">придём</span></td><td><span lang=\"ru\" class=\"r\">прие́дем</span></td><td><span lang=\"ru\" class=\"r\">приезжа́ем</span></td><td><span lang=\"ru\" class=\"r\">захо́дим</span></td></tr><tr><td>вы</td><td><span lang=\"ru\" class=\"r\">придёте</span></td><td><span lang=\"ru\" class=\"r\">прие́дете</span></td><td><span lang=\"ru\" class=\"r\">приезжа́ете</span></td><td><span lang=\"ru\" class=\"r\">захо́дите</span></td></tr><tr><td>они</td><td><span lang=\"ru\" class=\"r\">приду́т</span></td><td><span lang=\"ru\" class=\"r\">прие́дут</span></td><td><span lang=\"ru\" class=\"r\">приезжа́ют</span></td><td><span lang=\"ru\" class=\"r\">захо́дят</span></td></tr></tbody></table></div><p>Notice the consonant mutation in <span lang=\"ru\" class=\"r\">заходить</span> (and <span lang=\"ru\" class=\"r\">приходить, уходить</span>): <span lang=\"ru\" class=\"r\">д → ж</span> in the <span lang=\"ru\" class=\"r\">я</span> form only (<span lang=\"ru\" class=\"r\">я захожу, прихожу, ухожу</span>), then back to <span lang=\"ru\" class=\"r\">д</span> (<span lang=\"ru\" class=\"r\">ты заходишь, он заходит</span>).</p>"
+    },
+    {
+     "h": "Step 6 · Preposition pairs: to ↔ from (в–из, на–с, к–от)",
+     "open": false,
+     "html": "<p>In Russian, the preposition for <b>where from</b> (<span lang=\"ru\" class=\"r\">отку́да?</span>, always <b>genitive</b>) is locked to the preposition for <b>where to</b> (<span lang=\"ru\" class=\"r\">куда́?</span>). You cannot mix them:</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Where to? (куда?)</th><th>Where from? (откуда? + genitive)</th><th>Example pair</th></tr></thead><tbody><tr><td><span lang=\"ru\" class=\"r\">в</span> + accusative (enclosed places, cities, countries)</td><td><span lang=\"ru\" class=\"r\">из</span> + genitive</td><td><span lang=\"ru\" class=\"r\">в банк ↔ из банка · в Минск ↔ из Минска · в магазин ↔ из магазина</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">на</span> + accusative (events, open places, work, station, farm)</td><td><span lang=\"ru\" class=\"r\">с</span> + genitive</td><td><span lang=\"ru\" class=\"r\">на концерт ↔ с концерта · на работу ↔ с работы · на ферму ↔ с фермы</span></td></tr><tr><td><span lang=\"ru\" class=\"r\">к</span> + dative (people, or approaching a building)</td><td><span lang=\"ru\" class=\"r\">от</span> + genitive</td><td><span lang=\"ru\" class=\"r\">к другу ↔ от друга · к банку ↔ от банка · к врачу ↔ от врача</span></td></tr></tbody></table></div><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">Я еду на концерт. ↔ Я еду с концерта.</span><span class=\"g\">Event takes на (acc.) → return takes с (gen.).</span></li><li><span lang=\"ru\" class=\"r\">Я заехал в банк. ↔ Я уехал из банка.</span><span class=\"g\">Building takes в (acc.) → leaving takes из (gen.).</span></li><li><span lang=\"ru\" class=\"r\">Я подошёл к отелю. ↔ Я отошёл от отеля.</span><span class=\"g\">Approaching takes к (dat.) → moving away takes от (gen.).</span></li></ul><p><b>Shortcut:</b> if a place takes <span lang=\"ru\" class=\"r\">на</span> (<span lang=\"ru\" class=\"r\">на работу, на вокзал, на концерт, на почту, на ферму, на площадь</span>), leaving it ALWAYS takes <span lang=\"ru\" class=\"r\">с</span> (<span lang=\"ru\" class=\"r\">с работы, с вокзала, с концерта, с почты, с фермы, с площади</span>), never <span lang=\"ru\" class=\"r\">из</span>.</p>"
+    },
+    {
+     "h": "Step 7 · Past tense of идти: шёл, шла, шло, шли",
+     "open": false,
+     "html": "<p>The past tense of <span lang=\"ru\" class=\"r\">идти</span> is completely irregular — it uses a different stem, <span lang=\"ru\" class=\"r\">шл-</span> (with a fleeting <span lang=\"ru\" class=\"r\">ё</span> in the masculine singular):</p><div class=\"tw\"><table class=\"lt \"><thead><tr><th>Gender / Number</th><th><span lang=\"ru\" class=\"r\">идти</span></th><th><span lang=\"ru\" class=\"r\">пойти</span></th><th><span lang=\"ru\" class=\"r\">прийти</span></th><th><span lang=\"ru\" class=\"r\">выйти</span> (stress on вы́-!)</th></tr></thead><tbody><tr><td>он (masculine)</td><td><span lang=\"ru\" class=\"r\">шёл</span></td><td><span lang=\"ru\" class=\"r\">пошёл</span></td><td><span lang=\"ru\" class=\"r\">пришёл</span></td><td><span lang=\"ru\" class=\"r\">вы́шел</span></td></tr><tr><td>она (feminine)</td><td><span lang=\"ru\" class=\"r\">шла</span></td><td><span lang=\"ru\" class=\"r\">пошла́</span></td><td><span lang=\"ru\" class=\"r\">пришла́</span></td><td><span lang=\"ru\" class=\"r\">вы́шла</span></td></tr><tr><td>оно (neuter)</td><td><span lang=\"ru\" class=\"r\">шло</span></td><td><span lang=\"ru\" class=\"r\">пошло́</span></td><td><span lang=\"ru\" class=\"r\">пришло́</span></td><td><span lang=\"ru\" class=\"r\">вы́шло</span></td></tr><tr><td>они (plural)</td><td><span lang=\"ru\" class=\"r\">шли</span></td><td><span lang=\"ru\" class=\"r\">пошли́</span></td><td><span lang=\"ru\" class=\"r\">пришли́</span></td><td><span lang=\"ru\" class=\"r\">вы́шли</span></td></tr></tbody></table></div><p>Every single prefixed <span lang=\"ru\" class=\"r\">-йти</span> verb follows the exact same past pattern: <span lang=\"ru\" class=\"r\">ушёл / ушла / ушли</span>, <span lang=\"ru\" class=\"r\">вошёл / вошла / вошли</span>, <span lang=\"ru\" class=\"r\">зашёл / зашла</span>, <span lang=\"ru\" class=\"r\">дошёл / дошла</span>, <span lang=\"ru\" class=\"r\">перешёл / перешла</span>, <span lang=\"ru\" class=\"r\">подошёл / подошла</span>, <span lang=\"ru\" class=\"r\">отошёл / отошла</span>, <span lang=\"ru\" class=\"r\">прошёл / прошла</span>, <span lang=\"ru\" class=\"r\">обошёл / обошла</span>.</p><p>Why does <span lang=\"ru\" class=\"r\">вы́шел</span> have <span lang=\"ru\" class=\"r\">е</span> instead of <span lang=\"ru\" class=\"r\">ё</span>? Because <span lang=\"ru\" class=\"r\">ё</span> only appears under stress, and <span lang=\"ru\" class=\"r\">вы́-</span> steals the stress!</p><p>By contrast, <span lang=\"ru\" class=\"r\">-ехать</span> is completely regular in the past: <span lang=\"ru\" class=\"r\">поехал, поехала, поехало, поехали</span>; <span lang=\"ru\" class=\"r\">приехал, приехала, приехали</span>; <span lang=\"ru\" class=\"r\">подъехал, объехал</span>.</p>"
+    },
+    {
+     "h": "Step 8 · Dialogues from your lesson + Summary",
+     "open": false,
+     "html": "<p>Read these four dialogues from your tutor session out loud and watch how the prefixes, prepositions, and tenses fit together.</p><p><b>Dialogue 1 · Going to Brest</b></p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">— Куда сегодня пойдёшь? — Я поеду в Брест.</span><span class=\"g\">“Where are you heading today?” “I’ll drive/go to Brest.”</span></li><li><span lang=\"ru\" class=\"r\">— С кем ты едешь в Брест? — Я еду с другом.</span><span class=\"g\">“Who are you going to Brest with?” “I’m going with a friend.” (с другом / со своим другом)</span></li><li><span lang=\"ru\" class=\"r\">— Я могу поехать с вами? — Конечно. Давай.</span><span class=\"g\">“Can I come with you (two)?” “Of course. Come on.”</span></li></ul><p><b>Dialogue 2 · Yesterday’s trip to the store</b></p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">— Куда вы ездили вчера? — Я ездил в магазин.</span><span class=\"g\">Round trip yesterday → ездили / ездил.</span></li><li><span lang=\"ru\" class=\"r\">— Что вы купили там? — Я купил блины и пельмени.</span><span class=\"g\">“What did you buy there?” “I bought blini and pelmeni.”</span></li><li><span lang=\"ru\" class=\"r\">— Отлично. Куда вы заехали по дороге в магазин? — Я заехал в ресторан.</span><span class=\"g\">“Where did you stop by on the way to the store?” “I stopped by a restaurant.”</span></li></ul><p><b>Dialogue 3 · At a conference in Las Vegas</b></p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">— Что вы делаете в Лас-Вегасе? — Я на конференции.</span><span class=\"g\">“What are you doing in Las Vegas?” “I’m at a conference.”</span></li><li><span lang=\"ru\" class=\"r\">— Сколько дней длится конференция? — Ваши коллеги тоже там? — Только я.</span><span class=\"g\">длится (“lasts”) is more natural than будет here.</span></li></ul><p><b>Dialogue 4 · Arriving in Minsk</b></p><ul class=\"exl\"><li><span lang=\"ru\" class=\"r\">— Когда ты приехал? — Я приехал в субботу.</span><span class=\"g\">One completed arrival → приехал.</span></li><li><span lang=\"ru\" class=\"r\">— Сколько дней ты будешь в Минске? — Одиннадцать дней.</span><span class=\"g\">“How many days will you be in Minsk?” “Eleven days.”</span></li><li><span lang=\"ru\" class=\"r\">— Куда ты поедешь потом? — Я поеду в Латвию. Потом в Эстонию.</span><span class=\"g\">Future one-time trips → поедешь / поеду.</span></li><li><span lang=\"ru\" class=\"r\">— С кем ты приехал? — С дочерью.</span><span class=\"g\">с + instrumental: дочь → с дочерью.</span></li><li><span lang=\"ru\" class=\"r\">— Я рекомендую вам зайти в хороший бар по дороге в отель. — Какой? Как называется? — Он называется «Лукашенко». — Спасибо. Увидимся.</span><span class=\"g\">зайти в + accusative = drop into; по дороге в + accusative = on the way to.</span></li></ul><p class='sum'><b>Summary:</b> <span lang=\"ru\" class=\"r\">пойти / поехать</span> = set off / one-time future / weather starting (<span lang=\"ru\" class=\"r\">пошёл дождь</span>); <span lang=\"ru\" class=\"r\">ездил</span> = completed round trip.</p><p class='sum'>The 11 prefixes: <span lang=\"ru\" class=\"r\">при-</span> (arrive), <span lang=\"ru\" class=\"r\">у-</span> (leave), <span lang=\"ru\" class=\"r\">в-</span> (enter), <span lang=\"ru\" class=\"r\">вы-</span> (exit), <span lang=\"ru\" class=\"r\">за-</span> (stop by), <span lang=\"ru\" class=\"r\">до-</span> (reach), <span lang=\"ru\" class=\"r\">пере-</span> (cross / move), <span lang=\"ru\" class=\"r\">под-</span> (approach), <span lang=\"ru\" class=\"r\">от-</span> (move away), <span lang=\"ru\" class=\"r\">про-</span> (past / along / through), <span lang=\"ru\" class=\"r\">об-</span> (around).</p><p class='sum'>Spelling & stress: <span lang=\"ru\" class=\"r\">ъ</span> in <span lang=\"ru\" class=\"r\">въехать, подъехать, отъехать, объехать</span>; <span lang=\"ru\" class=\"r\">-о-</span> in <span lang=\"ru\" class=\"r\">войти, подойти, отойти, обойти</span>; stress always on <span lang=\"ru\" class=\"r\">вы́-</span> (<span lang=\"ru\" class=\"r\">вы́йти, вы́шел</span>); past of <span lang=\"ru\" class=\"r\">идти</span> is <span lang=\"ru\" class=\"r\">шёл, шла, шло, шли</span>.</p><p class='sum'>Preposition pairs: <span lang=\"ru\" class=\"r\">в ↔ из</span>, <span lang=\"ru\" class=\"r\">на ↔ с</span>, <span lang=\"ru\" class=\"r\">к ↔ от</span>. One-time = <span lang=\"ru\" class=\"r\">приехал / зашёл</span>; habitual (<span lang=\"ru\" class=\"r\">часто, обычно, всегда</span>) = <span lang=\"ru\" class=\"r\">приезжаю / захожу</span>.</p>"
+    }
+   ],
+   "parts": {
+    "A": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+    "B": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+    "C": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues"
+   },
+   "practice": {
+    "title": "Now use it: write to your tutor",
+    "text": "Answer in chat: Расскажи о своей последней поездке. Write 6 short sentences: one with поехал / пошёл (setting off), one with ездил (round trip), one with заехал по дороге (stopped by on the way), one with подошёл к / подъехал к, one with прошёл мимо or перешёл, and one with часто приезжаю / всегда захожу (habit).",
+    "examples": [
+     "Вчера утром я поехал в город.",
+     "В субботу мы ездили на рынок.",
+     "По дороге домой я заехал на заправку.",
+     "Я подъехал к магазину в десять.",
+     "Мы проехали мимо церкви.",
+     "Я всегда захожу в кофейню по дороге в офис."
+    ]
+   },
+   "exercises": [
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "поехать",
+     "s": "— Что ты будешь делать завтра? — Я ___ на машине в горы.",
+     "base": "поехать",
+     "a": "поеду",
+     "d": [
+      "еду",
+      "езжу",
+      "поехал"
+     ],
+     "ex": "A one-time future trip by vehicle uses the perfective future of поехать: я поеду. (Step 1)",
+     "translation": "“What will you do tomorrow?” “I’ll drive to the mountains.”",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "поехать",
+     "s": "— Где вы будете отдыхать летом? — Мы ___ в Калифорнию.",
+     "base": "поехать",
+     "a": "поедем",
+     "d": [
+      "едем",
+      "ездим",
+      "пойдём"
+     ],
+     "ex": "Summer trip to California (by vehicle/plane) in the future: мы поедем. (Step 1)",
+     "translation": "“Where will you vacation in summer?” “We’ll go to California.”",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "пойти",
+     "s": "— Марина дома? — Нет, она ___ пешком в магазин.",
+     "base": "пойти",
+     "a": "пошла",
+     "d": [
+      "пришла",
+      "уехала",
+      "ходила"
+     ],
+     "ex": "She set off on foot and is still out: feminine past of пойти = пошла. (Steps 1 and 7)",
+     "translation": "“Is Marina home?” “No, she went to the store on foot.”",
+     "glosses": [
+      "пешком: on foot"
+     ]
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "поехать",
+     "s": "— Можно попросить Ивана к телефону? — Его нет дома, он ___ в спортзал на машине.",
+     "base": "поехать",
+     "a": "поехал",
+     "d": [
+      "ездил",
+      "едет",
+      "приехал"
+     ],
+     "ex": "He drove off to the gym and hasn’t come back yet: поехал. Ездил would mean he went and already returned. (Step 1)",
+     "translation": "“May I speak to Ivan?” “He’s not home, he drove to the gym.”",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "поехать",
+     "s": "Утром мы ___ на машине в парк, а потом в кино.",
+     "base": "поехать",
+     "a": "поехали",
+     "d": [
+      "ездили",
+      "едем",
+      "поедем"
+     ],
+     "ex": "A sequence of completed past trips uses по-: утром мы поехали в парк, а потом в кино. (Step 1)",
+     "translation": "In the morning we drove to the park, and then to the movies.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "поехать",
+     "s": "Обычно я езжу на работу на машине, но сегодня я ___ на автобусе.",
+     "base": "поехать",
+     "a": "поеду",
+     "d": [
+      "езжу",
+      "еду",
+      "ездил"
+     ],
+     "ex": "Habitual = езжу; today’s one-time future trip by bus = поеду. (Step 1)",
+     "translation": "Usually I drive to work, but today I’ll take the bus.",
+     "glosses": [],
+     "alt": [
+      "поехал"
+     ]
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "пойти",
+     "s": "Час назад в Минске ___ дождь.",
+     "base": "пойти",
+     "a": "пошёл",
+     "d": [
+      "шёл",
+      "пошла",
+      "пришёл"
+     ],
+     "ex": "Weather starting (“it started raining”) uses пойти; дождь is masculine → пошёл дождь. (Steps 1 and 7)",
+     "translation": "An hour ago it started raining in Minsk.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "пойти",
+     "s": "Я думаю, через пять минут ___ снег.",
+     "base": "пойти",
+     "a": "пойдёт",
+     "d": [
+      "идёт",
+      "пошёл",
+      "придёт"
+     ],
+     "ex": "Future “it will start snowing” uses perfective future of пойти: пойдёт снег. (Step 1)",
+     "translation": "I think it will start snowing in five minutes.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "пойти",
+     "s": "Ты не хочешь сегодня ___ в Ростикс?",
+     "base": "пойти",
+     "a": "пойти",
+     "d": [
+      "идти",
+      "ходить",
+      "прийти"
+     ],
+     "ex": "After хотеть for a one-time outing on foot, use perfective пойти: хочешь пойти в Ростикс? (Step 1)",
+     "translation": "Don’t you want to go to Rostics today?",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "ездить",
+     "s": "— Куда вы ___ вчера? — Я ездил в магазин.",
+     "base": "ездить",
+     "a": "ездили",
+     "d": [
+      "поехали",
+      "ехали",
+      "приехали"
+     ],
+     "ex": "Asking about a completed round trip yesterday (went and came back) uses ездить: куда вы ездили вчера? (Step 1)",
+     "translation": "“Where did you go yesterday?” “I went to the store.”",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_po",
+     "w": "пойти",
+     "s": "Извини, я не ___ с вами на премьеру фильма.",
+     "base": "пойти",
+     "a": "пойду",
+     "d": [
+      "иду",
+      "хожу",
+      "пошёл"
+     ],
+     "ex": "Refusing a one-time future outing: я не пойду с вами. (Step 1)",
+     "translation": "Sorry, I won’t go with you to the movie premiere.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_past",
+     "w": "идти",
+     "s": "Вчера вечером мы ___ по улице и разговаривали.",
+     "base": "идти",
+     "a": "шли",
+     "d": [
+      "шёл",
+      "шла",
+      "поехали"
+     ],
+     "ex": "Past plural of идти (in progress): мы шли. (Step 7)",
+     "translation": "Yesterday evening we were walking along the street and talking.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_past",
+     "w": "выйти",
+     "s": "Дочь ___ из дома в восемь утра.",
+     "base": "выйти",
+     "a": "вышла",
+     "d": [
+      "вышел",
+      "вышли",
+      "вошла"
+     ],
+     "ex": "Feminine past of выйти: она вышла (stress locked on вы́-). Из дома = out of the house. (Steps 4 and 7)",
+     "translation": "My daughter left the house at eight in the morning.",
+     "glosses": []
+    },
+    {
+     "part": "A",
+     "sub": "A · пойти / поехать, ездить, and past шёл / шла / шли",
+     "k": "pref_past",
+     "w": "прийти",
+     "s": "Друг ___ три минуты назад, мы пьём чай.",
+     "base": "прийти",
+     "a": "пришёл",
+     "d": [
+      "пришла",
+      "пришли",
+      "придёт"
+     ],
+     "ex": "Masculine past of прийти: он пришёл (same stem as шёл). (Step 7)",
+     "translation": "My friend arrived three minutes ago; we’re drinking tea.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "войти",
+     "s": "Мы ___ в комнату и закрыли дверь.",
+     "base": "войти",
+     "a": "вошли",
+     "d": [
+      "вышли",
+      "пришли",
+      "ушли"
+     ],
+     "ex": "В- / во- = enter (into a room: в комнату, accusative). Plural past: вошли. (Steps 2, 3 and 7)",
+     "translation": "We walked into the room and closed the door.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "выйти",
+     "s": "После работы я ___ из банка в шесть часов.",
+     "base": "выйти",
+     "a": "вышел",
+     "d": [
+      "вошёл",
+      "пришёл",
+      "зашёл"
+     ],
+     "ex": "Вы- = exit / step out (+ из + genitive: из банка). Stress stays on вы́-, so вы́шел with е, not ё. (Steps 3, 4 and 7)",
+     "translation": "After work I walked out of the bank at six o’clock.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "заехать",
+     "s": "Куда вы ___ по дороге в магазин? — В ресторан.",
+     "base": "заехать",
+     "a": "заехали",
+     "d": [
+      "уехали",
+      "приехали",
+      "выехали"
+     ],
+     "ex": "За- = stop by / drop in on the way (по дороге). (Steps 2 and 3)",
+     "translation": "“Where did you stop by on the way to the store?” “A restaurant.”",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "дойти",
+     "s": "Как ___ до резиденции Лукашенко?",
+     "base": "дойти",
+     "a": "дойти",
+     "d": [
+      "подойти",
+      "пройти",
+      "перейти"
+     ],
+     "ex": "До- = reach a destination, always paired with до + genitive (до резиденции). (Steps 2 and 3)",
+     "translation": "How do I walk to Lukashenko’s residence?",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "перейти",
+     "s": "Осторожно, здесь нужно ___ улицу.",
+     "base": "перейти",
+     "a": "перейти",
+     "d": [
+      "пройти",
+      "обойти",
+      "дойти"
+     ],
+     "ex": "Пере- = cross from one side to the other; takes a direct object in the accusative: перейти улицу. (Steps 2 and 3)",
+     "translation": "Careful, you need to cross the street here.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "переехать",
+     "s": "В прошлом году они ___ в Москву.",
+     "base": "переехать",
+     "a": "переехали",
+     "d": [
+      "приехали",
+      "уехали",
+      "проехали"
+     ],
+     "ex": "Пере- + в/на + accusative also means to move residence (German: umziehen): переехали в Москву. (Steps 2 and 3)",
+     "translation": "Last year they moved to Moscow.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "подойти",
+     "s": "___, пожалуйста, к окну — посмотри на оленей.",
+     "base": "подойти",
+     "a": "Подойди",
+     "d": [
+      "Отойди",
+      "Зайди",
+      "Дойди"
+     ],
+     "ex": "Под- = approach, come up to (+ к + dative: к окну). Imperative: подойди. (Steps 2 and 3)",
+     "translation": "Come over to the window, please — look at the deer.",
+     "glosses": [
+      "олень: deer"
+     ]
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "подъехать",
+     "s": "Такси ___ прямо к отелю.",
+     "base": "подъехать",
+     "a": "подъехало",
+     "d": [
+      "подехало",
+      "отъехало",
+      "въехало"
+     ],
+     "ex": "Под- + ехать needs the hard sign ъ: подъехать (+ к + dative: к отелю). Такси is neuter → подъехало. (Steps 3 and 4)",
+     "translation": "The taxi drove right up to the hotel.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "отъехать",
+     "s": "Автобус уже ___ от отеля, мы опоздали.",
+     "base": "отъехать",
+     "a": "отъехал",
+     "d": [
+      "подъехал",
+      "отехал",
+      "въехал"
+     ],
+     "ex": "От- = move away from (+ от + genitive: от отеля), and needs the hard sign ъ before е: отъехал. (Steps 3 and 4)",
+     "translation": "The bus already pulled away from the hotel; we’re late.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "проехать",
+     "s": "Мы ___ мимо банка и повернули налево.",
+     "base": "проехать",
+     "a": "проехали",
+     "d": [
+      "переехали",
+      "объехали",
+      "доехали"
+     ],
+     "ex": "Про- + мимо + genitive = drive past (German: vorbeifahren): проехали мимо банка. (Steps 2 and 3)",
+     "translation": "We drove past the bank and turned left.",
+     "glosses": [
+      "повернуть налево: to turn left"
+     ]
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "объехать",
+     "s": "Чтобы не стоять в пробке, мы ___ город по объездной.",
+     "base": "объехать",
+     "a": "объехали",
+     "d": [
+      "обеехали",
+      "переехали",
+      "проехали"
+     ],
+     "ex": "Об- = go around / bypass (+ direct object accusative: город), with hard sign ъ: объехали. (Steps 3 and 4)",
+     "translation": "So we wouldn’t sit in traffic, we drove around the city on the bypass.",
+     "glosses": [
+      "пробка: traffic jam"
+     ]
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "въехать",
+     "s": "Машина ___ на площадь и остановилась.",
+     "base": "въехать",
+     "a": "въехала",
+     "d": [
+      "вехала",
+      "выехала",
+      "уехала"
+     ],
+     "ex": "В- + ехать takes the hard sign ъ: въехать (+ в/на + accusative: на площадь). (Steps 3 and 4)",
+     "translation": "The car drove onto the square and stopped.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "проехать",
+     "s": "Мы медленно ___ по мосту над Березиной.",
+     "base": "проехать",
+     "a": "проехали",
+     "d": [
+      "переехали",
+      "доехали",
+      "отъехали"
+     ],
+     "ex": "Про- + по + dative (по мосту) = go along / over a stretch. (Step 3)",
+     "translation": "We drove slowly across the bridge over the Berezina.",
+     "glosses": []
+    },
+    {
+     "part": "B",
+     "sub": "B · The 11 prefixes, prepositions, cases, and ъ / вы́-",
+     "k": "pref_11",
+     "w": "уйти",
+     "s": "Вечером все гости ___ с работы домой.",
+     "base": "уйти",
+     "a": "ушли",
+     "d": [
+      "пришли",
+      "вошли",
+      "зашли"
+     ],
+     "ex": "У- = leave (+ из/с + genitive: с работы). Plural past of уйти = ушли. (Steps 2, 3 and 7)",
+     "translation": "In the evening all the guests left work for home.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_asp",
+     "w": "приезжать",
+     "s": "Я часто ___ в этот город по работе.",
+     "base": "приезжать",
+     "a": "приезжаю",
+     "d": [
+      "приеду",
+      "приехал",
+      "прихожу"
+     ],
+     "ex": "Часто (often) marks a repeated habit → imperfective приезжаю (by vehicle). (Step 5)",
+     "translation": "I often come to this city for work.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_asp",
+     "w": "приехать",
+     "s": "Я ___ в Минск вчера вечером.",
+     "base": "приехать",
+     "a": "приехал",
+     "d": [
+      "приезжаю",
+      "приеду",
+      "приезжал"
+     ],
+     "ex": "One completed arrival yesterday (вчера) → perfective past приехал. (Step 5)",
+     "translation": "I arrived in Minsk yesterday evening.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_asp",
+     "w": "заходить",
+     "s": "Я всегда ___ в Старбакс по дороге в офис.",
+     "base": "заходить",
+     "a": "захожу",
+     "d": [
+      "зайду",
+      "зашёл",
+      "заходишь"
+     ],
+     "ex": "Всегда (always) marks a habit → imperfective present захожу (note д → ж in the я form). (Step 5)",
+     "translation": "I always stop by Starbucks on the way to the office.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_asp",
+     "w": "прийти",
+     "s": "Вы ___ сегодня к нам на ужин?",
+     "base": "прийти",
+     "a": "придёте",
+     "d": [
+      "приходите",
+      "пришли",
+      "приедем"
+     ],
+     "ex": "One future visit today (on foot): perfective future of прийти = вы придёте (no й in приду/придёте). (Steps 4 and 5)",
+     "translation": "Will you come over to our place for dinner today?",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_asp",
+     "w": "прийти",
+     "s": "Прости, я не смогу ___ вечером — много работы.",
+     "base": "прийти",
+     "a": "прийти",
+     "d": [
+      "притти",
+      "приду",
+      "приходить"
+     ],
+     "ex": "Infinitive after смогу for a single visit: прийти (spelled with й, never *притти). (Steps 4 and 5)",
+     "translation": "Sorry, I won’t be able to come in the evening — lots of work.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_asp",
+     "w": "приезжать",
+     "s": "Он обычно ___ сюда вечером после семи.",
+     "base": "приезжать",
+     "a": "приезжает",
+     "d": [
+      "приедет",
+      "приехал",
+      "придёт"
+     ],
+     "ex": "Обычно (usually) signals a habit → imperfective приезжает. (Step 5)",
+     "translation": "He usually arrives here in the evening after seven.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_asp",
+     "w": "приехать",
+     "s": "Я ___ на вокзал во вторник утром.",
+     "base": "приехать",
+     "a": "приеду",
+     "d": [
+      "приезжаю",
+      "приехал",
+      "приду"
+     ],
+     "ex": "One planned future arrival on Tuesday (by vehicle): perfective future я приеду. (Step 5)",
+     "translation": "I’ll arrive at the train station on Tuesday morning.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_pair",
+     "w": "с",
+     "s": "Я еду на концерт. Через два часа я еду ___ концерта.",
+     "base": "с",
+     "a": "с",
+     "d": [
+      "из",
+      "от",
+      "на"
+     ],
+     "ex": "Preposition pair: на ↔ с (+ genitive). Going to: на концерт; coming back from: с концерта. (Step 6)",
+     "translation": "I’m going to a concert. Two hours later I’m coming back from the concert.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_pair",
+     "w": "из",
+     "s": "Утром он вошёл в банк, а через десять минут вышел ___ банка.",
+     "base": "из",
+     "a": "из",
+     "d": [
+      "с",
+      "от",
+      "в"
+     ],
+     "ex": "Preposition pair: в ↔ из (+ genitive). Entering: в банк; exiting: из банка. (Step 6)",
+     "translation": "In the morning he walked into the bank, and ten minutes later walked out of the bank.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_pair",
+     "w": "от",
+     "s": "Она подошла к врачу, а потом отошла ___ врача.",
+     "base": "от",
+     "a": "от",
+     "d": [
+      "из",
+      "с",
+      "до"
+     ],
+     "ex": "Preposition pair: к ↔ от (+ genitive). Approaching a person: к врачу; moving away: от врача. (Step 6)",
+     "translation": "She walked up to the doctor, and then stepped away from the doctor.",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_dial",
+     "w": "дочь",
+     "s": "— С кем ты приехал в Минск? — Я приехал с ___.",
+     "base": "дочь",
+     "a": "дочерью",
+     "d": [
+      "дочь",
+      "дочери",
+      "дочерей"
+     ],
+     "ex": "С + instrumental: дочь → с дочерью (feminine -ь noun takes -ью). (Step 8)",
+     "translation": "“Who did you arrive in Minsk with?” “I arrived with my daughter.”",
+     "glosses": []
+    },
+    {
+     "part": "C",
+     "sub": "C · One-time vs. habitual, в↔из / на↔с / к↔от, and dialogues",
+     "k": "pref_dial",
+     "w": "длиться",
+     "s": "— Сколько дней ___ конференция в Лас-Вегасе? — Три дня.",
+     "base": "длиться",
+     "a": "длится",
+     "d": [
+      "приходит",
+      "уходит",
+      "едет"
+     ],
+     "ex": "For how long an event lasts, длится (“lasts”) is more natural than будет. (Step 8)",
+     "translation": "“How many days does the conference in Las Vegas last?” “Three days.”",
      "glosses": []
     }
    ]

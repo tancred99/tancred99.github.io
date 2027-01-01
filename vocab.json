@@ -6305,5 +6305,410 @@
   "theme": "At the museum (В музее)",
   "pos": "phrase",
   "note": "на английском (языке) = in English. Взять = to take, get (perfective)."
+ },
+ {
+  "ru": "прийти",
+  "en": "to arrive, come (on foot) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: пришёл, пришла, пришли. Takes в/на + acc. (places) or к + dat. (people). Impf.: приходить.",
+  "conj": {
+   "1s": "приду",
+   "2s": "придёшь",
+   "3s": "придёт",
+   "1p": "придём",
+   "2p": "придёте",
+   "3p": "придут"
+  }
+ },
+ {
+  "ru": "уйти",
+  "en": "to leave, go away (on foot) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: ушёл, ушла, ушли. Takes из/с/от + gen. Impf.: уходить.",
+  "conj": {
+   "1s": "уйду",
+   "2s": "уйдёшь",
+   "3s": "уйдёт",
+   "1p": "уйдём",
+   "2p": "уйдёте",
+   "3p": "уйдут"
+  }
+ },
+ {
+  "ru": "уехать",
+  "en": "to leave, drive away (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: уехал, уехала, уехали. Takes из/с/от + gen. Impf.: уезжать.",
+  "conj": {
+   "1s": "уеду",
+   "2s": "уедешь",
+   "3s": "уедет",
+   "1p": "уедем",
+   "2p": "уедете",
+   "3p": "уедут"
+  }
+ },
+ {
+  "ru": "войти",
+  "en": "to enter, walk in (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: вошёл, вошла, вошли. Note -о- buffer (no ъ). Takes в/на + acc. Impf.: входить.",
+  "conj": {
+   "1s": "войду",
+   "2s": "войдёшь",
+   "3s": "войдёт",
+   "1p": "войдём",
+   "2p": "войдёте",
+   "3p": "войдут"
+  }
+ },
+ {
+  "ru": "въехать",
+  "en": "to drive in, enter by vehicle (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Hard sign ъ before -ехать! Past: въехал, въехала. Takes в/на + acc. Impf.: въезжать.",
+  "conj": {
+   "1s": "въеду",
+   "2s": "въедешь",
+   "3s": "въедет",
+   "1p": "въедем",
+   "2p": "въедете",
+   "3p": "въедут"
+  }
+ },
+ {
+  "ru": "выйти",
+  "en": "to exit, step out (on foot) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Stress always on вы́-: вы́йти, вы́шел, вы́шла. Takes из/с + gen. Impf.: выходи́ть.",
+  "conj": {
+   "1s": "выйду",
+   "2s": "выйдешь",
+   "3s": "выйдет",
+   "1p": "выйдем",
+   "2p": "выйдете",
+   "3p": "выйдут"
+  }
+ },
+ {
+  "ru": "выехать",
+  "en": "to drive out, exit by vehicle (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Stress always on вы́-: вы́ехать, вы́ехал. Takes из/с + gen. Impf.: выезжа́ть.",
+  "conj": {
+   "1s": "выеду",
+   "2s": "выедешь",
+   "3s": "выедет",
+   "1p": "выедем",
+   "2p": "выедете",
+   "3p": "выедут"
+  }
+ },
+ {
+  "ru": "зайти",
+  "en": "to stop by, drop in (on foot) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: зашёл, зашла. Takes в/на + acc. or к + dat. Impf.: заходить.",
+  "conj": {
+   "1s": "зайду",
+   "2s": "зайдёшь",
+   "3s": "зайдёт",
+   "1p": "зайдём",
+   "2p": "зайдёте",
+   "3p": "зайдут"
+  }
+ },
+ {
+  "ru": "заехать",
+  "en": "to stop by, drop in (by vehicle) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: заехал, заехала. Takes в/на + acc. or к + dat. Impf.: заезжать.",
+  "conj": {
+   "1s": "заеду",
+   "2s": "заедешь",
+   "3s": "заедет",
+   "1p": "заедем",
+   "2p": "заедете",
+   "3p": "заедут"
+  }
+ },
+ {
+  "ru": "дойти",
+  "en": "to reach, get as far as (on foot) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: дошёл, дошла. Always takes до + gen.: дойти до парка. Impf.: доходить.",
+  "conj": {
+   "1s": "дойду",
+   "2s": "дойдёшь",
+   "3s": "дойдёт",
+   "1p": "дойдём",
+   "2p": "дойдёте",
+   "3p": "дойдут"
+  }
+ },
+ {
+  "ru": "доехать",
+  "en": "to reach, get as far as (by vehicle) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: доехал, доехала. Takes до + gen.: доехать до улицы. Impf.: доезжать.",
+  "conj": {
+   "1s": "доеду",
+   "2s": "доедешь",
+   "3s": "доедет",
+   "1p": "доедем",
+   "2p": "доедете",
+   "3p": "доедут"
+  }
+ },
+ {
+  "ru": "перейти",
+  "en": "to cross (on foot) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: перешёл, перешла. Takes direct object acc. (перейти улицу) or через + acc. Impf.: переходить.",
+  "conj": {
+   "1s": "перейду",
+   "2s": "перейдёшь",
+   "3s": "перейдёт",
+   "1p": "перейдём",
+   "2p": "перейдёте",
+   "3p": "перейдут"
+  }
+ },
+ {
+  "ru": "переехать",
+  "en": "to cross by vehicle; to move residence (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: переехал, переехала. Move residence: переехать в Москву (в/на + acc.). Impf.: переезжать.",
+  "conj": {
+   "1s": "перееду",
+   "2s": "переедешь",
+   "3s": "переедет",
+   "1p": "переедем",
+   "2p": "переедете",
+   "3p": "переедут"
+  }
+ },
+ {
+  "ru": "подъехать",
+  "en": "to drive up to, pull up to (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Hard sign ъ before -ехать! Past: подъехал. Takes к + dat.: подъехать к отелю. Impf.: подъезжать.",
+  "conj": {
+   "1s": "подъеду",
+   "2s": "подъедешь",
+   "3s": "подъедет",
+   "1p": "подъедем",
+   "2p": "подъедете",
+   "3p": "подъедут"
+  }
+ },
+ {
+  "ru": "отойти",
+  "en": "to step away from, move back (on foot) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: отошёл, отошла. Note -о- buffer (no ъ). Takes от + gen.: отойти от банка. Impf.: отходить.",
+  "conj": {
+   "1s": "отойду",
+   "2s": "отойдёшь",
+   "3s": "отойдёт",
+   "1p": "отойдём",
+   "2p": "отойдёте",
+   "3p": "отойдут"
+  }
+ },
+ {
+  "ru": "отъехать",
+  "en": "to drive away from, pull away (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Hard sign ъ before -ехать! Past: отъехал. Takes от + gen.: отъехать от отеля. Impf.: отъезжать.",
+  "conj": {
+   "1s": "отъеду",
+   "2s": "отъедешь",
+   "3s": "отъедет",
+   "1p": "отъедем",
+   "2p": "отъедете",
+   "3p": "отъедут"
+  }
+ },
+ {
+  "ru": "пройти",
+  "en": "to go past / through / along (on foot) (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: прошёл, прошла. Takes мимо + gen., по + dat., or через + acc. Impf.: проходить.",
+  "conj": {
+   "1s": "пройду",
+   "2s": "пройдёшь",
+   "3s": "пройдёт",
+   "1p": "пройдём",
+   "2p": "пройдёте",
+   "3p": "пройдут"
+  }
+ },
+ {
+  "ru": "проехать",
+  "en": "to drive past / through / along (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: проехал, проехала. Takes мимо + gen., по + dat., or через + acc. Impf.: проезжать.",
+  "conj": {
+   "1s": "проеду",
+   "2s": "проедешь",
+   "3s": "проедет",
+   "1p": "проедем",
+   "2p": "проедете",
+   "3p": "проедут"
+  }
+ },
+ {
+  "ru": "обойти",
+  "en": "to walk around, bypass (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Past: обошёл, обошла. Note -о- buffer (no ъ). Takes direct object acc.: обойти парк. Impf.: обходить.",
+  "conj": {
+   "1s": "обойду",
+   "2s": "обойдёшь",
+   "3s": "обойдёт",
+   "1p": "обойдём",
+   "2p": "обойдёте",
+   "3p": "обойдут"
+  }
+ },
+ {
+  "ru": "объехать",
+  "en": "to drive around, bypass (pf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "pf",
+  "note": "Hard sign ъ before -ехать! Past: объехал. Takes direct object acc.: объехать Москву. Impf.: объезжать.",
+  "conj": {
+   "1s": "объеду",
+   "2s": "объедешь",
+   "3s": "объедет",
+   "1p": "объедем",
+   "2p": "объедете",
+   "3p": "объедут"
+  }
+ },
+ {
+  "ru": "приходить",
+  "en": "to arrive, come regularly (on foot) (impf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "impf",
+  "note": "Imperfective partner of прийти (habit/repeated). Note д→ж in я прихожу.",
+  "conj": {
+   "1s": "прихожу",
+   "2s": "приходишь",
+   "3s": "приходит",
+   "1p": "приходим",
+   "2p": "приходите",
+   "3p": "приходят"
+  }
+ },
+ {
+  "ru": "приезжать",
+  "en": "to arrive, come regularly (by vehicle) (impf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "impf",
+  "note": "Imperfective partner of приехать. «Я часто приезжаю в этот город.»",
+  "conj": {
+   "1s": "приезжаю",
+   "2s": "приезжаешь",
+   "3s": "приезжает",
+   "1p": "приезжаем",
+   "2p": "приезжаете",
+   "3p": "приезжают"
+  }
+ },
+ {
+  "ru": "заходить",
+  "en": "to stop by, drop in regularly (on foot) (impf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "impf",
+  "note": "Imperfective partner of зайти. Note д→ж in я захожу. «Я всегда захожу в Старбакс.»",
+  "conj": {
+   "1s": "захожу",
+   "2s": "заходишь",
+   "3s": "заходит",
+   "1p": "заходим",
+   "2p": "заходите",
+   "3p": "заходят"
+  }
+ },
+ {
+  "ru": "уходить",
+  "en": "to leave, go away regularly (on foot) (impf.)",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "verb",
+  "asp": "impf",
+  "note": "Imperfective partner of уйти. Note д→ж in я ухожу.",
+  "conj": {
+   "1s": "ухожу",
+   "2s": "уходишь",
+   "3s": "уходит",
+   "1p": "уходим",
+   "2p": "уходите",
+   "3p": "уходят"
+  }
+ },
+ {
+  "ru": "по дороге",
+  "en": "on the way",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "phrase",
+  "note": "по + dative (дорога → дороге). «Я заехал в ресторан по дороге в магазин.»"
+ },
+ {
+  "ru": "Как дойти до…?",
+  "en": "How do I walk / get on foot to…?",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "phrase",
+  "note": "дойти до + genitive: Как дойти до парка? For driving, use Как доехать до…?"
+ },
+ {
+  "ru": "Я только что приехал.",
+  "en": "I just arrived (by vehicle).",
+  "theme": "Getting around (prefixed motion verbs)",
+  "pos": "phrase",
+  "note": "только что = just now (takes perfective past: приехал / пришёл)."
  }
 ]

@@ -657,6 +657,21 @@ def check_ln(e):
         errs.append("LN unknown k %s: %s" % (e["k"], s_))
 
 
+def check_lp(e):
+    s_, a = e["s"], e["a"]
+    alts = [nrm(x) for x in e.get("alt") or []]
+    if nrm(a) in alts:
+        errs.append("LP alt repeats answer: " + s_)
+    for d in e["d"]:
+        if nrm(d) == nrm(a) or nrm(d) in alts:
+            errs.append("LP distractor = answer/alt %s: %s" % (d, s_))
+    if e["k"] not in ("pref_po", "pref_past", "pref_11", "pref_asp", "pref_pair", "pref_dial"):
+        errs.append("LP unknown k %s: %s" % (e["k"], s_))
+    for tok in a.split():
+        if not M.word_is_known(tok.lower()):
+            errs.append("LP unknown answer word %s: %s" % (tok, s_))
+
+
 n = 0
 for lid,les in L["lessons"].items():
     for e in les["exercises"]:
@@ -717,6 +732,9 @@ for lid,les in L["lessons"].items():
             continue
         if lid == "LN":
             check_ln(e)
+            continue
+        if lid == "LP":
+            check_lp(e)
             continue
         if e["part"] == "A":
             w = e["s"].split(" — ")[0]

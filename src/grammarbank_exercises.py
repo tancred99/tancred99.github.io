@@ -2280,6 +2280,7 @@ def build():
     build_indef_bank()
     build_set6_bank()
     build_negpron_bank()
+    build_prefixes_bank()
 
 
 def build_l9_bank():
@@ -6679,6 +6680,133 @@ def build_negpron_bank():
         lv, cat, sub, snt, base, a, d, ex, tr, gl = r[:10]
         add(lv, cat, sub, snt, base, a, d, ex, tr, gl)
 
+
+
+def build_prefixes_bank():
+    """Prefixed verbs of motion (all 11 prefixes + по-, hard sign, aspect pairs, preposition pairs).
+    Append-only: called last from build(), so ids 1–2071 stay stable. All items go into the existing B1 motion/prefixed pool."""
+    C, S = "motion", "prefixed"
+    BASE = "prefixed motion"
+    rows = [
+        # --- при- / у- ---
+        ("В субботу я ___ в Минск на одиннадцать дней.", "приехал", ["уехал", "выехал", "заехал"],
+         "При- means arrival at a destination (в Минск, accusative): я приехал в Минск.",
+         "On Saturday I arrived in Minsk for eleven days."),
+        ("Мы ___ с фермы рано утром, чтобы успеть на поезд.", "уехали", ["приехали", "въехали", "заехали"],
+         "У- means leaving / going away (+ из/с + genitive: с фермы): мы уехали с фермы.",
+         "We left the farm early in the morning to catch the train."),
+        ("Никто не ___ к нам домой в тот вечер.", "пришёл", ["ушёл", "вышел", "зашёл"],
+         "При- + к + dative (к нам) = came over. Никто as subject takes masculine singular: пришёл.",
+         "Nobody came over to our house that evening."),
+        ("Через пять минут ___ мой друг, подожди немного.", "придёт", ["уйдёт", "выйдет", "зайдёт"],
+         "One-time future arrival on foot: perfective future of прийти = придёт (no й).",
+         "In five minutes my friend will arrive, wait a bit."),
+        ("Когда гости ___ из дома, на ферме стало тихо.", "ушли", ["пришли", "вошли", "зашли"],
+         "У- + из + genitive (из дома) = left for good / went away. Plural past of уйти = ушли.",
+         "When the guests left the house, it got quiet on the farm."),
+        # --- в- / вы- (including hard sign ъ and stress on вы́-) ---
+        ("Трактор медленно ___ во двор с полным прицепом сена.", "въехал", ["вехал", "выехал", "уехал"],
+         "В- + ехать takes the hard sign ъ after the consonant prefix: въехал (+ в/во + accusative: во двор).",
+         "The tractor slowly drove into the yard with a full trailer of hay.", ["прицеп: trailer"]),
+        ("Кошка тихо ___ в дом через открытую дверь.", "вошла", ["вышла", "ушла", "пришла"],
+         "В- + идти inserts -о- (no hard sign): войти → feminine past вошла (+ в + accusative).",
+         "The cat quietly walked into the house through the open door."),
+        ("Утром я ___ из сарая и увидел оленя у забора.", "вышел", ["вошёл", "пришёл", "ушёл"],
+         "Вы- + из + genitive (из сарая) = stepped out. Stress stays on вы́-, so вы́шел (е, not ё).",
+         "In the morning I stepped out of the barn and saw a deer by the fence."),
+        ("Автобус ___ с площади и поехал в сторону вокзала.", "выехал", ["въехал", "приехал", "уехал"],
+         "Вы- + ехать (+ с + genitive: с площади) = drove out of the square.",
+         "The bus drove out of the square and headed toward the train station."),
+        # --- за- (stop by on the way) ---
+        ("По дороге на ферму я ___ в магазин за кормом.", "заехал", ["уехал", "выехал", "приехал"],
+         "За- = drop in / stop by on the way (по дороге): я заехал в магазин.",
+         "On the way to the farm I stopped by the store for feed.", ["корм: feed"]),
+        ("Я рекомендую вам ___ в хороший бар по дороге в отель.", "зайти", ["уйти", "выйти", "дойти"],
+         "За- = drop into on the way (+ в + accusative: в хороший бар): зайти в бар.",
+         "I recommend you stop by a good bar on the way to the hotel."),
+        # --- до- (reach + до + genitive) ---
+        ("Как ___ до парка отсюда пешком?", "дойти", ["подойти", "пройти", "перейти"],
+         "До- = reach / get as far as, always paired with до + genitive (до парка): дойти до парка.",
+         "How do I walk to the park from here?"),
+        ("От Минска до Березина мы ___ за полтора часа.", "доехали", ["подъехали", "проехали", "переехали"],
+         "До- + ехать (+ до + genitive: до Березина) = reached by vehicle.",
+         "From Minsk to Berezino we drove there in an hour and a half."),
+        ("Вечером мы наконец ___ до старой крепости в Бресте.", "дошли", ["подошли", "прошли", "ушли"],
+         "До- + идти (+ до + genitive: до старой крепости) = reached on foot. Plural past: дошли.",
+         "In the evening we finally reached the old fortress in Brest."),
+        # --- пере- (cross / move residence) ---
+        ("На светофоре мы ___ широкую улицу.", "перешли", ["прошли", "обошли", "дошли"],
+         "Пере- = cross from one side to the other (+ direct object accusative: широкую улицу).",
+         "At the traffic light we crossed the wide street.", ["светофор: traffic light"]),
+        ("Три года назад наша семья ___ в Арканзас.", "переехала", ["приехала", "уехала", "проехала"],
+         "Пере- + в/на + accusative = move residence (German: umziehen): семья переехала в Арканзас.",
+         "Three years ago our family moved to Arkansas."),
+        # --- под- (approach + к + dative, hard sign подъехать) ---
+        ("___, пожалуйста, к доске — посмотри на эту схему.", "Подойди", ["Отойди", "Зайди", "Дойди"],
+         "Под- = approach, come up to (+ к + dative: к доске). Note -о- buffer in подойти → подойди.",
+         "Come up to the board, please — look at this diagram.", ["доска: board"]),
+        ("Пикап ___ прямо к воротам сарая.", "подъехал", ["подехал", "отъехал", "въехал"],
+         "Под- + ехать needs the hard sign ъ: подъехал (+ к + dative: к воротам).",
+         "The pickup drove right up to the barn gates."),
+        ("Мы ___ к банку, но он уже был закрыт.", "подошли", ["отошли", "вошли", "вышли"],
+         "Под- + идти (+ к + dative: к банку) = walked up to the bank. Plural past: подошли.",
+         "We walked up to the bank, but it was already closed."),
+        # --- от- (move away + от + genitive, hard sign отъехать) ---
+        ("Пожалуйста, ___ от забора — там злой петух.", "отойди", ["подойди", "выйди", "зайди"],
+         "От- = step away from (+ от + genitive: от забора). With -йти it inserts -о-: отойти → отойди.",
+         "Please step away from the fence — there’s an angry rooster there."),
+        ("Машина ___ от отеля ровно в семь утра.", "отъехала", ["отехала", "подъехала", "въехала"],
+         "От- + ехать takes the hard sign ъ: отъехала (+ от + genitive: от отеля).",
+         "The car pulled away from the hotel at seven sharp."),
+        ("Поезд медленно ___ от вокзала.", "отошёл", ["подошёл", "пришёл", "вошёл"],
+         "От- + идти (+ от + genitive: от вокзала) = pulled away / departed (trains use идти/отойти).",
+         "The train slowly pulled away from the station."),
+        # --- про- (мимо + gen, по + dat, через + acc) ---
+        ("Каждый день по дороге на работу я ___ мимо старой церкви.", "проезжаю", ["переезжаю", "объезжаю", "доезжаю"],
+         "Про- + мимо + genitive = drive past (habitual каждый день → imperfective проезжаю).",
+         "Every day on the way to work I drive past an old church."),
+        ("Мы ___ через весь парк и вышли к реке.", "прошли", ["перешли", "обошли", "дошли"],
+         "Про- + через + accusative (через весь парк) = walked through the whole park.",
+         "We walked through the whole park and came out by the river."),
+        ("Вечером приятно ___ по тихой улице.", "пройти", ["перейти", "дойти", "уйти"],
+         "Про- + по + dative (по тихой улице) = walk along the quiet street.",
+         "In the evening it’s pleasant to walk along a quiet street."),
+        # --- об- (go around + direct object acc, hard sign объехать) ---
+        ("Из-за ремонта дороги мы ___ центр города.", "объехали", ["обеехали", "переехали", "подъехали"],
+         "Об- = bypass / drive around (+ direct object accusative: центр) with hard sign ъ: объехали.",
+         "Because of road repairs we drove around the city center.", ["ремонт: repair"]),
+        ("Лужа была огромная, и мы ___ её по краю.", "обошли", ["прошли", "перешли", "дошли"],
+         "Об- + идти inserts -о- (no ъ): обойти (+ direct object accusative: её) → обошли.",
+         "The puddle was huge, and we walked around it along the edge.", ["лужа: puddle"]),
+        # --- по- (set off / weather / future) ---
+        ("Вчера мы хотели погулять, но ___ сильный дождь.", "пошёл", ["шёл", "пришёл", "вышёл"],
+         "Weather starting (“it started raining”) takes perfective пойти → masculine past пошёл.",
+         "Yesterday we wanted to go for a walk, but heavy rain started."),
+        ("Летом мы с дочерью ___ в Латвию, а потом в Эстонию.", "поедем", ["ездим", "приедем", "уедем"],
+         "Planned one-time future trip by vehicle: perfective future of поехать = поедем.",
+         "In summer my daughter and I will go to Latvia, and then to Estonia."),
+        # --- aspect pairs (one-time vs habitual) ---
+        ("Я часто ___ в Брест к друзьям.", "приезжаю", ["приеду", "приехал", "прихожу"],
+         "Часто (often) marks a repeated habit by vehicle → imperfective приезжаю.",
+         "I often come to Brest to visit friends."),
+        ("Он обычно ___ в офис в девять утра.", "приходит", ["придёт", "пришёл", "уйдёт"],
+         "Обычно (usually) marks a daily habit on foot → imperfective приходит.",
+         "He usually arrives at the office at nine in the morning."),
+        ("Каждое утро я ___ в кофейню по дороге в офис.", "захожу", ["зайду", "зашёл", "заходишь"],
+         "Каждое утро (every morning) = habit → imperfective захожу (note д → ж in the я form).",
+         "Every morning I stop by the coffee shop on the way to the office."),
+        ("Я только что ___ с работы, сейчас буду ужинать.", "пришёл", ["прихожу", "приду", "ушёл"],
+         "Только что (just now) marks a single completed arrival → perfective past пришёл.",
+         "I just got home from work; I’ll have dinner now."),
+        # --- preposition pairs (в↔из, на↔с, к↔от) ---
+        ("Я еду на конференцию в понедельник, а в пятницу возвращаюсь ___ конференции.", "с", ["из", "от", "на"],
+         "Preposition pair: на ↔ с (+ genitive). Going: на конференцию; returning: с конференции.",
+         "I’m going to the conference on Monday, and on Friday I return from the conference."),
+    ]
+    for i in range(1, len(rows)):
+        assert rows[i][1].lower() != rows[i-1][1].lower(), ("back-to-back answer in prefixes bank", i, rows[i][1])
+    for s, a, d, ex, tr, *rest in rows:
+        addv(B, C, S, s, BASE, a, d, ex, tr, rest[0] if rest else None)
 
 if __name__ == "__main__":
     main()

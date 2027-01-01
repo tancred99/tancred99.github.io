@@ -618,3 +618,31 @@
 Во сколько закрывается музей?|What time does the museum close?|phrase|note=Во_сколько?_=_at_what_time?_закрывается_=_closes_(reflexive:_“closes_itself”).
 Где гардероб?|Where is the coat check?|phrase
 Можно взять аудиогид на английском?|Can I get an audio guide in English?|phrase|note=на_английском_(языке)_=_in_English._Взять_=_to_take,_get_(perfective).
+@Getting around (prefixed motion verbs)
+прийти|to arrive, come (on foot) (pf.)|verb|pf 1s=приду 2s=придёшь 3s=придёт 1p=придём 2p=придёте 3p=придут note=Past:_пришёл,_пришла,_пришли._Takes_в/на_+_acc._(places)_or_к_+_dat._(people)._Impf.:_приходить.
+уйти|to leave, go away (on foot) (pf.)|verb|pf 1s=уйду 2s=уйдёшь 3s=уйдёт 1p=уйдём 2p=уйдёте 3p=уйдут note=Past:_ушёл,_ушла,_ушли._Takes_из/с/от_+_gen._Impf.:_уходить.
+уехать|to leave, drive away (pf.)|verb|pf 1s=уеду 2s=уедешь 3s=уедет 1p=уедем 2p=уедете 3p=уедут note=Past:_уехал,_уехала,_уехали._Takes_из/с/от_+_gen._Impf.:_уезжать.
+войти|to enter, walk in (pf.)|verb|pf 1s=войду 2s=войдёшь 3s=войдёт 1p=войдём 2p=войдёте 3p=войдут note=Past:_вошёл,_вошла,_вошли._Note_-о-_buffer_(no_ъ)._Takes_в/на_+_acc._Impf.:_входить.
+въехать|to drive in, enter by vehicle (pf.)|verb|pf 1s=въеду 2s=въедешь 3s=въедет 1p=въедем 2p=въедете 3p=въедут note=Hard_sign_ъ_before_-ехать!_Past:_въехал,_въехала._Takes_в/на_+_acc._Impf.:_въезжать.
+выйти|to exit, step out (on foot) (pf.)|verb|pf 1s=выйду 2s=выйдешь 3s=выйдет 1p=выйдем 2p=выйдете 3p=выйдут note=Stress_always_on_вы́-:_вы́йти,_вы́шел,_вы́шла._Takes_из/с_+_gen._Impf.:_выходи́ть.
+выехать|to drive out, exit by vehicle (pf.)|verb|pf 1s=выеду 2s=выедешь 3s=выедет 1p=выедем 2p=выедете 3p=выедут note=Stress_always_on_вы́-:_вы́ехать,_вы́ехал._Takes_из/с_+_gen._Impf.:_выезжа́ть.
+зайти|to stop by, drop in (on foot) (pf.)|verb|pf 1s=зайду 2s=зайдёшь 3s=зайдёт 1p=зайдём 2p=зайдёте 3p=зайдут note=Past:_зашёл,_зашла._Takes_в/на_+_acc._or_к_+_dat._Impf.:_заходить.
+заехать|to stop by, drop in (by vehicle) (pf.)|verb|pf 1s=заеду 2s=заедешь 3s=заедет 1p=заедем 2p=заедете 3p=заедут note=Past:_заехал,_заехала._Takes_в/на_+_acc._or_к_+_dat._Impf.:_заезжать.
+дойти|to reach, get as far as (on foot) (pf.)|verb|pf 1s=дойду 2s=дойдёшь 3s=дойдёт 1p=дойдём 2p=дойдёте 3p=дойдут note=Past:_дошёл,_дошла._Always_takes_до_+_gen.:_дойти_до_парка._Impf.:_доходить.
+доехать|to reach, get as far as (by vehicle) (pf.)|verb|pf 1s=доеду 2s=доедешь 3s=доедет 1p=доедем 2p=доедете 3p=доедут note=Past:_доехал,_доехала._Takes_до_+_gen.:_доехать_до_улицы._Impf.:_доезжать.
+перейти|to cross (on foot) (pf.)|verb|pf 1s=перейду 2s=перейдёшь 3s=перейдёт 1p=перейдём 2p=перейдёте 3p=перейдут note=Past:_перешёл,_перешла._Takes_direct_object_acc._(перейти_улицу)_or_через_+_acc._Impf.:_переходить.
+переехать|to cross by vehicle; to move residence (pf.)|verb|pf 1s=перееду 2s=переедешь 3s=переедет 1p=переедем 2p=переедете 3p=переедут note=Past:_переехал,_переехала._Move_residence:_переехать_в_Москву_(в/на_+_acc.)._Impf.:_переезжать.
+подъехать|to drive up to, pull up to (pf.)|verb|pf 1s=подъеду 2s=подъедешь 3s=подъедет 1p=подъедем 2p=подъедете 3p=подъедут note=Hard_sign_ъ_before_-ехать!_Past:_подъехал._Takes_к_+_dat.:_подъехать_к_отелю._Impf.:_подъезжать.
+отойти|to step away from, move back (on foot) (pf.)|verb|pf 1s=отойду 2s=отойдёшь 3s=отойдёт 1p=отойдём 2p=отойдёте 3p=отойдут note=Past:_отошёл,_отошла._Note_-о-_buffer_(no_ъ)._Takes_от_+_gen.:_отойти_от_банка._Impf.:_отходить.
+отъехать|to drive away from, pull away (pf.)|verb|pf 1s=отъеду 2s=отъедешь 3s=отъедет 1p=отъедем 2p=отъедете 3p=отъедут note=Hard_sign_ъ_before_-ехать!_Past:_отъехал._Takes_от_+_gen.:_отъехать_от_отеля._Impf.:_отъезжать.
+пройти|to go past / through / along (on foot) (pf.)|verb|pf 1s=пройду 2s=пройдёшь 3s=пройдёт 1p=пройдём 2p=пройдёте 3p=пройдут note=Past:_прошёл,_прошла._Takes_мимо_+_gen.,_по_+_dat.,_or_через_+_acc._Impf.:_проходить.
+проехать|to drive past / through / along (pf.)|verb|pf 1s=проеду 2s=проедешь 3s=проедет 1p=проедем 2p=проедете 3p=проедут note=Past:_проехал,_проехала._Takes_мимо_+_gen.,_по_+_dat.,_or_через_+_acc._Impf.:_проезжать.
+обойти|to walk around, bypass (pf.)|verb|pf 1s=обойду 2s=обойдёшь 3s=обойдёт 1p=обойдём 2p=обойдёте 3p=обойдут note=Past:_обошёл,_обошла._Note_-о-_buffer_(no_ъ)._Takes_direct_object_acc.:_обойти_парк._Impf.:_обходить.
+объехать|to drive around, bypass (pf.)|verb|pf 1s=объеду 2s=объедешь 3s=объедет 1p=объедем 2p=объедете 3p=объедут note=Hard_sign_ъ_before_-ехать!_Past:_объехал._Takes_direct_object_acc.:_объехать_Москву._Impf.:_объезжать.
+приходить|to arrive, come regularly (on foot) (impf.)|verb|impf 1s=прихожу 2s=приходишь 3s=приходит 1p=приходим 2p=приходите 3p=приходят note=Imperfective_partner_of_прийти_(habit/repeated)._Note_д→ж_in_я_прихожу.
+приезжать|to arrive, come regularly (by vehicle) (impf.)|verb|impf 1s=приезжаю 2s=приезжаешь 3s=приезжает 1p=приезжаем 2p=приезжаете 3p=приезжают note=Imperfective_partner_of_приехать._«Я_часто_приезжаю_в_этот_город.»
+заходить|to stop by, drop in regularly (on foot) (impf.)|verb|impf 1s=захожу 2s=заходишь 3s=заходит 1p=заходим 2p=заходите 3p=заходят note=Imperfective_partner_of_зайти._Note_д→ж_in_я_захожу._«Я_всегда_захожу_в_Старбакс.»
+уходить|to leave, go away regularly (on foot) (impf.)|verb|impf 1s=ухожу 2s=уходишь 3s=уходит 1p=уходим 2p=уходите 3p=уходят note=Imperfective_partner_of_уйти._Note_д→ж_in_я_ухожу.
+по дороге|on the way|phrase|note=по_+_dative_(дорога_→_дороге)._«Я_заехал_в_ресторан_по_дороге_в_магазин.»
+Как дойти до…?|How do I walk / get on foot to…?|phrase|note=дойти_до_+_genitive:_Как_дойти_до_парка?_For_driving,_use_Как_доехать_до…?
+Я только что приехал.|I just arrived (by vehicle).|phrase|note=только_что_=_just_now_(takes_perfective_past:_приехал_/_пришёл).

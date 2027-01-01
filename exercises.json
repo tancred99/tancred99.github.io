@@ -40467,5 +40467,663 @@
   "glosses": [],
   "src": "bank",
   "id": 2071
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "В субботу я ___ в Минск на одиннадцать дней.",
+  "base": "prefixed motion",
+  "a": "приехал",
+  "alt": [],
+  "d": [
+   "уехал",
+   "выехал",
+   "заехал"
+  ],
+  "ex": "При- means arrival at a destination (в Минск, accusative): я приехал в Минск.",
+  "translation": "On Saturday I arrived in Minsk for eleven days.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2072
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Мы ___ с фермы рано утром, чтобы успеть на поезд.",
+  "base": "prefixed motion",
+  "a": "уехали",
+  "alt": [],
+  "d": [
+   "приехали",
+   "въехали",
+   "заехали"
+  ],
+  "ex": "У- means leaving / going away (+ из/с + genitive: с фермы): мы уехали с фермы.",
+  "translation": "We left the farm early in the morning to catch the train.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2073
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Никто не ___ к нам домой в тот вечер.",
+  "base": "prefixed motion",
+  "a": "пришёл",
+  "alt": [],
+  "d": [
+   "ушёл",
+   "вышел",
+   "зашёл"
+  ],
+  "ex": "При- + к + dative (к нам) = came over. Никто as subject takes masculine singular: пришёл.",
+  "translation": "Nobody came over to our house that evening.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2074
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Через пять минут ___ мой друг, подожди немного.",
+  "base": "prefixed motion",
+  "a": "придёт",
+  "alt": [],
+  "d": [
+   "уйдёт",
+   "выйдет",
+   "зайдёт"
+  ],
+  "ex": "One-time future arrival on foot: perfective future of прийти = придёт (no й).",
+  "translation": "In five minutes my friend will arrive, wait a bit.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2075
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Когда гости ___ из дома, на ферме стало тихо.",
+  "base": "prefixed motion",
+  "a": "ушли",
+  "alt": [],
+  "d": [
+   "пришли",
+   "вошли",
+   "зашли"
+  ],
+  "ex": "У- + из + genitive (из дома) = left for good / went away. Plural past of уйти = ушли.",
+  "translation": "When the guests left the house, it got quiet on the farm.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2076
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Трактор медленно ___ во двор с полным прицепом сена.",
+  "base": "prefixed motion",
+  "a": "въехал",
+  "alt": [],
+  "d": [
+   "вехал",
+   "выехал",
+   "уехал"
+  ],
+  "ex": "В- + ехать takes the hard sign ъ after the consonant prefix: въехал (+ в/во + accusative: во двор).",
+  "translation": "The tractor slowly drove into the yard with a full trailer of hay.",
+  "glosses": [
+   "прицеп: trailer"
+  ],
+  "src": "bank",
+  "id": 2077
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Кошка тихо ___ в дом через открытую дверь.",
+  "base": "prefixed motion",
+  "a": "вошла",
+  "alt": [],
+  "d": [
+   "вышла",
+   "ушла",
+   "пришла"
+  ],
+  "ex": "В- + идти inserts -о- (no hard sign): войти → feminine past вошла (+ в + accusative).",
+  "translation": "The cat quietly walked into the house through the open door.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2078
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Утром я ___ из сарая и увидел оленя у забора.",
+  "base": "prefixed motion",
+  "a": "вышел",
+  "alt": [],
+  "d": [
+   "вошёл",
+   "пришёл",
+   "ушёл"
+  ],
+  "ex": "Вы- + из + genitive (из сарая) = stepped out. Stress stays on вы́-, so вы́шел (е, not ё).",
+  "translation": "In the morning I stepped out of the barn and saw a deer by the fence.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2079
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Автобус ___ с площади и поехал в сторону вокзала.",
+  "base": "prefixed motion",
+  "a": "выехал",
+  "alt": [],
+  "d": [
+   "въехал",
+   "приехал",
+   "уехал"
+  ],
+  "ex": "Вы- + ехать (+ с + genitive: с площади) = drove out of the square.",
+  "translation": "The bus drove out of the square and headed toward the train station.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2080
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "По дороге на ферму я ___ в магазин за кормом.",
+  "base": "prefixed motion",
+  "a": "заехал",
+  "alt": [],
+  "d": [
+   "уехал",
+   "выехал",
+   "приехал"
+  ],
+  "ex": "За- = drop in / stop by on the way (по дороге): я заехал в магазин.",
+  "translation": "On the way to the farm I stopped by the store for feed.",
+  "glosses": [
+   "корм: feed"
+  ],
+  "src": "bank",
+  "id": 2081
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Я рекомендую вам ___ в хороший бар по дороге в отель.",
+  "base": "prefixed motion",
+  "a": "зайти",
+  "alt": [],
+  "d": [
+   "уйти",
+   "выйти",
+   "дойти"
+  ],
+  "ex": "За- = drop into on the way (+ в + accusative: в хороший бар): зайти в бар.",
+  "translation": "I recommend you stop by a good bar on the way to the hotel.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2082
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Как ___ до парка отсюда пешком?",
+  "base": "prefixed motion",
+  "a": "дойти",
+  "alt": [],
+  "d": [
+   "подойти",
+   "пройти",
+   "перейти"
+  ],
+  "ex": "До- = reach / get as far as, always paired with до + genitive (до парка): дойти до парка.",
+  "translation": "How do I walk to the park from here?",
+  "glosses": [],
+  "src": "bank",
+  "id": 2083
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "От Минска до Березина мы ___ за полтора часа.",
+  "base": "prefixed motion",
+  "a": "доехали",
+  "alt": [],
+  "d": [
+   "подъехали",
+   "проехали",
+   "переехали"
+  ],
+  "ex": "До- + ехать (+ до + genitive: до Березина) = reached by vehicle.",
+  "translation": "From Minsk to Berezino we drove there in an hour and a half.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2084
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Вечером мы наконец ___ до старой крепости в Бресте.",
+  "base": "prefixed motion",
+  "a": "дошли",
+  "alt": [],
+  "d": [
+   "подошли",
+   "прошли",
+   "ушли"
+  ],
+  "ex": "До- + идти (+ до + genitive: до старой крепости) = reached on foot. Plural past: дошли.",
+  "translation": "In the evening we finally reached the old fortress in Brest.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2085
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "На светофоре мы ___ широкую улицу.",
+  "base": "prefixed motion",
+  "a": "перешли",
+  "alt": [],
+  "d": [
+   "прошли",
+   "обошли",
+   "дошли"
+  ],
+  "ex": "Пере- = cross from one side to the other (+ direct object accusative: широкую улицу).",
+  "translation": "At the traffic light we crossed the wide street.",
+  "glosses": [
+   "светофор: traffic light"
+  ],
+  "src": "bank",
+  "id": 2086
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Три года назад наша семья ___ в Арканзас.",
+  "base": "prefixed motion",
+  "a": "переехала",
+  "alt": [],
+  "d": [
+   "приехала",
+   "уехала",
+   "проехала"
+  ],
+  "ex": "Пере- + в/на + accusative = move residence (German: umziehen): семья переехала в Арканзас.",
+  "translation": "Three years ago our family moved to Arkansas.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2087
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "___, пожалуйста, к доске — посмотри на эту схему.",
+  "base": "prefixed motion",
+  "a": "Подойди",
+  "alt": [],
+  "d": [
+   "Отойди",
+   "Зайди",
+   "Дойди"
+  ],
+  "ex": "Под- = approach, come up to (+ к + dative: к доске). Note -о- buffer in подойти → подойди.",
+  "translation": "Come up to the board, please — look at this diagram.",
+  "glosses": [
+   "доска: board"
+  ],
+  "src": "bank",
+  "id": 2088
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Пикап ___ прямо к воротам сарая.",
+  "base": "prefixed motion",
+  "a": "подъехал",
+  "alt": [],
+  "d": [
+   "подехал",
+   "отъехал",
+   "въехал"
+  ],
+  "ex": "Под- + ехать needs the hard sign ъ: подъехал (+ к + dative: к воротам).",
+  "translation": "The pickup drove right up to the barn gates.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2089
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Мы ___ к банку, но он уже был закрыт.",
+  "base": "prefixed motion",
+  "a": "подошли",
+  "alt": [],
+  "d": [
+   "отошли",
+   "вошли",
+   "вышли"
+  ],
+  "ex": "Под- + идти (+ к + dative: к банку) = walked up to the bank. Plural past: подошли.",
+  "translation": "We walked up to the bank, but it was already closed.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2090
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Пожалуйста, ___ от забора — там злой петух.",
+  "base": "prefixed motion",
+  "a": "отойди",
+  "alt": [],
+  "d": [
+   "подойди",
+   "выйди",
+   "зайди"
+  ],
+  "ex": "От- = step away from (+ от + genitive: от забора). With -йти it inserts -о-: отойти → отойди.",
+  "translation": "Please step away from the fence — there’s an angry rooster there.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2091
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Машина ___ от отеля ровно в семь утра.",
+  "base": "prefixed motion",
+  "a": "отъехала",
+  "alt": [],
+  "d": [
+   "отехала",
+   "подъехала",
+   "въехала"
+  ],
+  "ex": "От- + ехать takes the hard sign ъ: отъехала (+ от + genitive: от отеля).",
+  "translation": "The car pulled away from the hotel at seven sharp.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2092
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Поезд медленно ___ от вокзала.",
+  "base": "prefixed motion",
+  "a": "отошёл",
+  "alt": [],
+  "d": [
+   "подошёл",
+   "пришёл",
+   "вошёл"
+  ],
+  "ex": "От- + идти (+ от + genitive: от вокзала) = pulled away / departed (trains use идти/отойти).",
+  "translation": "The train slowly pulled away from the station.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2093
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Каждый день по дороге на работу я ___ мимо старой церкви.",
+  "base": "prefixed motion",
+  "a": "проезжаю",
+  "alt": [],
+  "d": [
+   "переезжаю",
+   "объезжаю",
+   "доезжаю"
+  ],
+  "ex": "Про- + мимо + genitive = drive past (habitual каждый день → imperfective проезжаю).",
+  "translation": "Every day on the way to work I drive past an old church.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2094
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Мы ___ через весь парк и вышли к реке.",
+  "base": "prefixed motion",
+  "a": "прошли",
+  "alt": [],
+  "d": [
+   "перешли",
+   "обошли",
+   "дошли"
+  ],
+  "ex": "Про- + через + accusative (через весь парк) = walked through the whole park.",
+  "translation": "We walked through the whole park and came out by the river.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2095
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Вечером приятно ___ по тихой улице.",
+  "base": "prefixed motion",
+  "a": "пройти",
+  "alt": [],
+  "d": [
+   "перейти",
+   "дойти",
+   "уйти"
+  ],
+  "ex": "Про- + по + dative (по тихой улице) = walk along the quiet street.",
+  "translation": "In the evening it’s pleasant to walk along a quiet street.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2096
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Из-за ремонта дороги мы ___ центр города.",
+  "base": "prefixed motion",
+  "a": "объехали",
+  "alt": [],
+  "d": [
+   "обеехали",
+   "переехали",
+   "подъехали"
+  ],
+  "ex": "Об- = bypass / drive around (+ direct object accusative: центр) with hard sign ъ: объехали.",
+  "translation": "Because of road repairs we drove around the city center.",
+  "glosses": [
+   "ремонт: repair"
+  ],
+  "src": "bank",
+  "id": 2097
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Лужа была огромная, и мы ___ её по краю.",
+  "base": "prefixed motion",
+  "a": "обошли",
+  "alt": [],
+  "d": [
+   "прошли",
+   "перешли",
+   "дошли"
+  ],
+  "ex": "Об- + идти inserts -о- (no ъ): обойти (+ direct object accusative: её) → обошли.",
+  "translation": "The puddle was huge, and we walked around it along the edge.",
+  "glosses": [
+   "лужа: puddle"
+  ],
+  "src": "bank",
+  "id": 2098
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Вчера мы хотели погулять, но ___ сильный дождь.",
+  "base": "prefixed motion",
+  "a": "пошёл",
+  "alt": [],
+  "d": [
+   "шёл",
+   "пришёл",
+   "вышёл"
+  ],
+  "ex": "Weather starting (“it started raining”) takes perfective пойти → masculine past пошёл.",
+  "translation": "Yesterday we wanted to go for a walk, but heavy rain started.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2099
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Летом мы с дочерью ___ в Латвию, а потом в Эстонию.",
+  "base": "prefixed motion",
+  "a": "поедем",
+  "alt": [],
+  "d": [
+   "ездим",
+   "приедем",
+   "уедем"
+  ],
+  "ex": "Planned one-time future trip by vehicle: perfective future of поехать = поедем.",
+  "translation": "In summer my daughter and I will go to Latvia, and then to Estonia.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2100
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Я часто ___ в Брест к друзьям.",
+  "base": "prefixed motion",
+  "a": "приезжаю",
+  "alt": [],
+  "d": [
+   "приеду",
+   "приехал",
+   "прихожу"
+  ],
+  "ex": "Часто (often) marks a repeated habit by vehicle → imperfective приезжаю.",
+  "translation": "I often come to Brest to visit friends.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2101
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Он обычно ___ в офис в девять утра.",
+  "base": "prefixed motion",
+  "a": "приходит",
+  "alt": [],
+  "d": [
+   "придёт",
+   "пришёл",
+   "уйдёт"
+  ],
+  "ex": "Обычно (usually) marks a daily habit on foot → imperfective приходит.",
+  "translation": "He usually arrives at the office at nine in the morning.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2102
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Каждое утро я ___ в кофейню по дороге в офис.",
+  "base": "prefixed motion",
+  "a": "захожу",
+  "alt": [],
+  "d": [
+   "зайду",
+   "зашёл",
+   "заходишь"
+  ],
+  "ex": "Каждое утро (every morning) = habit → imperfective захожу (note д → ж in the я form).",
+  "translation": "Every morning I stop by the coffee shop on the way to the office.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2103
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Я только что ___ с работы, сейчас буду ужинать.",
+  "base": "prefixed motion",
+  "a": "пришёл",
+  "alt": [],
+  "d": [
+   "прихожу",
+   "приду",
+   "ушёл"
+  ],
+  "ex": "Только что (just now) marks a single completed arrival → perfective past пришёл.",
+  "translation": "I just got home from work; I’ll have dinner now.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2104
+ },
+ {
+  "level": "B1-C1",
+  "cat": "motion",
+  "sub": "prefixed",
+  "s": "Я еду на конференцию в понедельник, а в пятницу возвращаюсь ___ конференции.",
+  "base": "prefixed motion",
+  "a": "с",
+  "alt": [],
+  "d": [
+   "из",
+   "от",
+   "на"
+  ],
+  "ex": "Preposition pair: на ↔ с (+ genitive). Going: на конференцию; returning: с конференции.",
+  "translation": "I’m going to the conference on Monday, and on Friday I return from the conference.",
+  "glosses": [],
+  "src": "bank",
+  "id": 2105
  }
 ]
